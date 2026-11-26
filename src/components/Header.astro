@@ -1,0 +1,26 @@
+---
+import { SITE_TITLE } from '../consts';
+import { url } from '../utils/base';
+
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Notes', href: '/notes/', also: ['/posts/', '/tags/'] },
+  { label: 'Path', href: '/path/', also: [] },
+  { label: 'About', href: '/about/', also: [] },
+];
+const isCurrent = (href: string, also: string[]) => [href, ...also].some((p) => path.startsWith(url(p)));
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={url('/')}>
+      <img src={url('/favicon.svg')} alt="" width="30" height="30" />
+      <span>{SITE_TITLE}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {links.map(({ label, href, also }) => (
+        <a href={url(href)} aria-current={isCurrent(href, also) ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+  </div>
+</header>

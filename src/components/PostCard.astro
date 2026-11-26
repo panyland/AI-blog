@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import StageArt from './art/StageArt.astro';
+import { url } from '../utils/base';
+import { formatDate, readingTime } from '../utils/posts';
+import { artFor, stageOf } from '../utils/stages';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { title, date, description, cover, draft } = post.data;
+const href = url(`/posts/${post.id}/`);
+const onPath = stageOf(post);
+---
+
+<article class:list={['card', 'post-card', { featured }]}>
+  <a class="card-art" href={href} tabindex="-1" aria-hidden="true">
+    {cover ? <Image src={cover} alt="" widths={[480, 960]} sizes="(max-width: 700px) 100vw, 560px" /> : <StageArt kind={artFor(post)} seed={post.id} />}
+  </a>
+  <div class="card-body">
+    <p class="card-meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      <span>{readingTime(post.body)} min read</span>
+      {onPath && <span>{onPath.stage.title}</span>}
+      {draft && <span class="draft">draft</span>}
+    </p>
+    <h3><a href={href}>{title}</a></h3>
+    {description && <p class="card-desc">{description}</p>}
+    {featured && <a class="btn btn-primary" href={href}>Read this note</a>}
+  </div>
+</article>

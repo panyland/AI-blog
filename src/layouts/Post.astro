@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { STAGES } from '../consts';
+import { url } from '../utils/base';
+import { formatDate, readingTime } from '../utils/posts';
+import { stageOf } from '../utils/stages';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  older?: CollectionEntry<'posts'>;
+  newer?: CollectionEntry<'posts'>;
+  next?: CollectionEntry<'posts'>;
+}
+
+const { post, older, newer, next } = Astro.props;
+const { title, date, description, tags, draft } = post.data;
+const onPath = stageOf(post);
+const nextStage = next && stageOf(next);
+---
+
+<Base title={title} description={description}>
+  <article class="post">
+    <header class="narrow post-head">
+      <a class="back" href={url('/notes/')}>All notes</a>
+      <h1>{title}</h1>
+      {description && <p class="post-dek">{description}</p>}
+      <p class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span>{readingTime(post.body)} min read</span>
+        {onPath && (
+          <a href={url(`/path/${onPath.stage.slug}/`)}>
+            Stage {onPath.index + 1} of {STAGES.length}: {onPath.stage.title}
+          </a>
+        )}
+        {tags.map((tag) => <a class="tag" href={url(`/tags/${tag}/`)}>#{tag}</a>)}
+        {draft && <span class="draft">draft</span>}
+      </p>
+    </header>
+    <div class="narrow prose">
+      <slot />
+    </div>
+    {
+      next && nextStage && (
+        <aside class="narrow on-path">
+          <a class="card on-path-card" href={url(`/posts/${next.id}/`)}>
+            <span>Next on the path</span>
+            <strong>{next.data.title}</strong>
+            <span>Stage {nextStage.index + 1}: {nextStage.stage.title}</span>
+          </a>
+        </aside>
+      )
+    }
+    {
+      (older || newer) && (
+        <nav class="narrow pager" aria-label="More notes">
+          {older && (
+            <a class="card pager-older" href={url(`/posts/${older.id}/`)}>
+              <span>Older note</span>
+              {older.data.title}
+            </a>
+          )}
+          {newer && (
+            <a class="card pager-newer" href={url(`/posts/${newer.id}/`)}>
+              <span>Newer note</span>
+              {newer.data.title}
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </article>
+</Base>

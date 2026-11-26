@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import TrailMap from '../../components/TrailMap.astro';
+import StageArt from '../../components/art/StageArt.astro';
+import { STAGES } from '../../consts';
+import { url } from '../../utils/base';
+import { getPosts } from '../../utils/posts';
+import { postsInStage } from '../../utils/stages';
+
+const posts = await getPosts();
+---
+
+<Base title="The path" description="Six stages from the maths underneath to LLMs and AI agents, each building on the last.">
+  <div class="wrap page">
+    <header class="page-head">
+      <h1>The path</h1>
+      <p class="page-lede">
+        Six stages, from the maths underneath to LLMs and AI agents. Each one builds on the stage before it, so start
+        wherever you like, but expect to look back now and then.
+      </p>
+    </header>
+    <TrailMap posts={posts} />
+    <ol class="stage-rows">
+      {
+        STAGES.map((stage, i) => {
+          const notes = postsInStage(posts, stage.slug);
+          const href = url(`/path/${stage.slug}/`);
+          return (
+            <li class="card stage-row">
+              <a class="card-art" href={href} tabindex="-1" aria-hidden="true">
+                <StageArt kind={stage.slug} seed={stage.slug} />
+              </a>
+              <div class="card-body">
+                <p class="card-meta">Stage {i + 1} of {STAGES.length}</p>
+                <h2><a href={href}>{stage.title}</a></h2>
+                <p class="card-desc">{stage.blurb}</p>
+                {notes.length > 0 ? <PostList posts={notes} /> : <p class="empty">No notes here yet.</p>}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</Base>

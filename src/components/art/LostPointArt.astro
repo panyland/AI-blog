@@ -1,0 +1,21 @@
+---
+// 404 illustration: every point fits the line except one.
+import { rng } from '../../utils/stages';
+
+const r = rng('404');
+const pts = Array.from({ length: 18 }, () => {
+  const x = 80 + r() * 290;
+  return { x, y: 214 - (x - 60) * 0.45 + (r() + r() - 1) * 18 };
+});
+---
+
+<svg class="art lost" viewBox="0 0 420 260" role="img" aria-label="A scatter plot where one lone point sits far away from the fitted line">
+  <g filter="url(#pencil)">
+    <path class="ink thin" d="M50 240 H400 M60 250 V20" />
+    <line class="ink" x1="60" y1="214" x2="390" y2="66" />
+    {pts.map((p) => <circle class="dot" cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="4" />)}
+    <circle class="node hot" cx="120" cy="50" r="8" />
+    <circle class="flag" cx="120" cy="50" r="20" />
+    <text class="hand" x="152" y="58">you are here</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+---
+// About illustration: someone explaining Bayes' rule on a whiteboard.
+const bell = (mu: number, s: number, h: number) =>
+  Array.from({ length: 41 }, (_, i) => {
+    const x = 52 + i * 4.6;
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${(196 - h * Math.exp(-((x - mu) ** 2) / (2 * s * s))).toFixed(1)}`;
+  }).join(' ');
+---
+
+<svg class="art whiteboard" viewBox="0 0 420 300" role="img" aria-label="A stick figure writing Bayes' rule on a whiteboard">
+  <g filter="url(#pencil)">
+    <rect class="sheet" x="18" y="22" width="276" height="196" rx="6" />
+    <text class="hand" x="38" y="64">p(θ | x) ∝ p(x | θ) p(θ)</text>
+    <path class="ink thin" d="M46 198 H250 M52 204 V92" />
+    <path class="soft" d={bell(130, 36, 52)} />
+    <path class="ink" d={bell(170, 13, 84)} />
+    <text class="hand small" x="192" y="120">posterior</text>
+    <text class="hand small" x="70" y="140">prior</text>
+    <path class="ink" d="M70 228 H250" />
+    <rect class="eraser" x="200" y="221" width="30" height="8" rx="2" />
+
+    <circle class="sheet" cx="352" cy="108" r="20" />
+    <path class="ink thin" d="M345 104 h0.5 M359 104 h0.5 M345 116 q 7 6, 14 0" />
+    <path class="ink" d="M352 128 V206 M352 206 L332 270 M352 206 L372 270 M352 150 L312 132 M352 150 L380 190" />
+    <rect class="pencil" x="294" y="122" width="22" height="9" rx="2" transform="rotate(-25 305 126)" />
+    <path class="ink thin" d="M300 280 H404" />
+  </g>
+</svg>

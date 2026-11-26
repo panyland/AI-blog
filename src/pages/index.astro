@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import DeskScene from '../components/art/DeskScene.astro';
+import WhiteboardArt from '../components/art/WhiteboardArt.astro';
+import PostCard from '../components/PostCard.astro';
+import TrailMap from '../components/TrailMap.astro';
+import { AUTHOR, STAGES } from '../consts';
+import { url } from '../utils/base';
+import { getPosts } from '../utils/posts';
+
+const posts = await getPosts();
+const [latest, ...older] = posts;
+---
+
+<Base>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1 class="hero-title">All About AI.</h1>
+      <p class="hero-lede">
+        From fundamental mathematics all the way to LLMs and AI agents, worked out step by step and explained in
+        plain words.
+      </p>
+      <div class="actions">
+        {latest && <a class="btn btn-primary" href={url(`/posts/${latest.id}/`)}>Read the latest note</a>}
+        <a class="btn" href={url('/path/')}>Follow the path</a>
+      </div>
+    </div>
+    <DeskScene />
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Latest notes</h2>
+      <a href={url('/notes/')}>See all notes</a>
+    </div>
+    {latest ? <PostCard post={latest} featured /> : <p class="empty">The first note is on its way.</p>}
+    {older.length > 0 && <div class="card-grid">{older.slice(0, 6).map((post) => <PostCard post={post} />)}</div>}
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>The path</h2>
+      <a href={url('/path/')}>See every stage</a>
+    </div>
+    <TrailMap posts={posts} />
+    <div class="actions">
+      <a class="btn" href={url(`/path/${STAGES[0].slug}/`)}>Start at the beginning</a>
+    </div>
+  </section>
+
+  <section class="wrap section about-strip">
+    <WhiteboardArt />
+    <div>
+      <h2>Hi, I'm {AUTHOR}.</h2>
+      <p>
+        I'm learning AI and writing about it as simply as I can. If I can explain something so that anyone can
+        follow, I know I understand it.
+      </p>
+      <div class="actions">
+        <a class="btn" href={url('/about/')}>More about me</a>
+      </div>
+    </div>
+  </section>
+</Base>

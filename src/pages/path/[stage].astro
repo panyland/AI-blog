@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import TrailMap from '../../components/TrailMap.astro';
+import StageArt from '../../components/art/StageArt.astro';
+import { STAGES } from '../../consts';
+import { url } from '../../utils/base';
+import { getPosts } from '../../utils/posts';
+import { postsInStage } from '../../utils/stages';
+
+export function getStaticPaths() {
+  return STAGES.map((stage, index) => ({ params: { stage: stage.slug }, props: { stage, index } }));
+}
+
+const { stage, index } = Astro.props;
+const posts = await getPosts();
+const notes = postsInStage(posts, stage.slug);
+const prev = STAGES[index - 1];
+const next = STAGES[index + 1];
+---
+
+<Base title={stage.title} description={stage.blurb}>
+  <div class="wrap page">
+    <header class="stage-head">
+      <div>
+        <p class="card-meta">Stage {index + 1} of {STAGES.length}</p>
+        <h1>{stage.title}</h1>
+        <p class="page-lede">{stage.blurb}</p>
+      </div>
+      <div class="card-art stage-head-art">
+        <StageArt kind={stage.slug} seed={stage.slug} />
+      </div>
+    </header>
+    <TrailMap posts={posts} current={stage.slug} />
+    {
+      notes.length > 0 ? (
+        <div class="card-grid">{notes.map((post) => <PostCard post={post} />)}</div>
+      ) : (
+        <p class="empty">
+          No notes in this stage yet. In the meantime, try <a href={url('/notes/')}>all notes</a>.
+        </p>
+      )
+    }
+    <nav class="pager" aria-label="Other stages">
+      {
+        prev && (
+          <a class="card pager-older" href={url(`/path/${prev.slug}/`)}>
+            <span>Previous stage</span>
+            {prev.title}
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="card pager-newer" href={url(`/path/${next.slug}/`)}>
+            <span>Next stage</span>
+            {next.title}
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</Base>

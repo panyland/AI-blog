@@ -1,0 +1,61 @@
+---
+// Home page illustration: a notebook with a network sketched on it, a mug and a pencil.
+const layers = [
+  [150, 205, 260].map((y) => ({ x: 165, y })),
+  [125, 180, 235, 290].map((y) => ({ x: 250, y })),
+  [{ x: 335, y: 207 }],
+];
+const edges = layers.slice(1).flatMap((layer, i) => layers[i].flatMap((a) => layer.map((b) => ({ a, b }))));
+const rules = Array.from({ length: 11 }, (_, i) => 108 + i * 24);
+const coils = Array.from({ length: 13 }, (_, i) => 92 + i * 25);
+---
+
+<svg
+  class="art desk"
+  viewBox="0 0 520 430"
+  role="img"
+  aria-label="A notebook with a hand-drawn neural network, next to a coffee mug, a sticky note and a pencil"
+>
+  <g filter="url(#pencil)">
+    <g transform="rotate(-4 240 220)">
+      <rect class="sheet" x="70" y="60" width="340" height="330" rx="4" />
+      {rules.map((y) => <line class="rule" x1="71" y1={y} x2="409" y2={y} />)}
+      <line class="margin" x1="114" y1="61" x2="114" y2="389" />
+      {coils.map((x) => <ellipse class="ink thin" cx={x} cy="60" rx="5" ry="11" />)}
+      {edges.map(({ a, b }, i) => (
+        <line class="edge" x1={a.x} y1={a.y} x2={b.x} y2={b.y} pathLength="1" style={`--i:${i}`} />
+      ))}
+      {layers.flat().map((n, i) => (
+        <circle class:list={['node', 'pop', { hot: n.x === 335 }]} cx={n.x} cy={n.y} r={n.x === 335 ? 17 : 12} style={`--i:${i}`} />
+      ))}
+      <path class="highlight" d="M136 352 C 190 348, 250 354, 312 350" />
+      <text class="hand" x="138" y="358">y = σ(Wx + b)</text>
+    </g>
+
+    <circle class="stain" cx="392" cy="318" r="30" />
+
+    <g transform="rotate(8 80 330)">
+      <rect class="sticky" x="22" y="282" width="112" height="100" />
+      <text class="hand" x="36" y="318">∇L = 0 ?</text>
+      <text class="hand small" x="36" y="346">check it</text>
+      <text class="hand small" x="36" y="366">by hand</text>
+    </g>
+
+    <g>
+      <path class="soft" d="M428 66 c -9 -12, 9 -20, 0 -34 M452 62 c -9 -12, 9 -20, 0 -34" />
+      <path class="ink" d="M488 104 c 28 0, 28 48, 0 48" />
+      <path class="mug" d="M398 88 h90 v76 c 0 14, -10 22, -24 22 h-42 c -14 0, -24 -8, -24 -22 z" />
+      <path class="mug-band" d="M398 118 h90 v14 h-90 z" />
+      <ellipse class="coffee" cx="443" cy="88" rx="45" ry="9" />
+    </g>
+
+    <g transform="translate(292 404) rotate(-26)">
+      <polygon class="wood" points="0,-10 -30,0 0,10" />
+      <polygon class="lead" points="-19,-3.6 -30,0 -19,3.6" />
+      <rect class="pencil" x="0" y="-10" width="160" height="20" />
+      <line class="ink thin" x1="2" y1="0" x2="158" y2="0" />
+      <rect class="ferrule" x="160" y="-10" width="16" height="20" />
+      <rect class="eraser" x="176" y="-10" width="22" height="20" rx="4" />
+    </g>
+  </g>
+</svg>

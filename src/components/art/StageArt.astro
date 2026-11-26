@@ -1,0 +1,241 @@
+---
+// Generated cover art for a stage of the path, varied by `seed`.
+import { rng, type StageSlug } from '../../utils/stages';
+
+interface Props {
+  kind: StageSlug;
+  seed: string;
+}
+
+const { kind, seed } = Astro.props;
+const r = rng(`${kind}:${seed}`);
+const f = (n: number) => n.toFixed(1);
+const gauss = () => r() + r() + r() + r() - 2;
+const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  const h = (da: number) => `${f(x2 - 9 * Math.cos(a + da))} ${f(y2 - 9 * Math.sin(a + da))}`;
+  return `M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} M${h(0.45)} L${f(x2)} ${f(y2)} L${h(-0.45)}`;
+};
+
+// Foundations: a symmetric matrix stretching the unit circle along its eigenvectors.
+const foundations = (() => {
+  const cx = 165, cy = 92, u = 34;
+  const th = -0.3 - r() * 0.9;
+  const l1 = 1.7 + r() * 0.5;
+  const l2 = 0.55 + r() * 0.3;
+  const [c, s] = [Math.cos(th), Math.sin(th)];
+  // A = R diag(l1, l2) R^T
+  const a = l1 * c * c + l2 * s * s;
+  const b = (l1 - l2) * c * s;
+  const d = l1 * s * s + l2 * c * c;
+  const grid = [-3, -2, -1, 0, 1, 2, 3].map((k) => k * u);
+  return {
+    matrix: `matrix(${f(a)} ${f(b)} ${f(b)} ${f(d)} ${cx} ${cy})`,
+    grid,
+    ellipse: { rx: l1 * u, ry: l2 * u, rot: (th * 180) / Math.PI },
+    v1: arrow(cx, cy, cx + c * l1 * u, cy + s * l1 * u),
+    v2: arrow(cx, cy, cx - s * l2 * u, cy + c * l2 * u),
+    cx,
+    cy,
+    u,
+  };
+})();
+
+// Statistics: a sample histogram with the bell curve it came from.
+const statistics = (() => {
+  const mu = 150 + r() * 40;
+  const sd = 30 + r() * 12;
+  const bins = Array.from({ length: 14 }, () => 0);
+  const x0 = 45, bw = 17;
+  for (let i = 0; i < 160; i++) {
+    const k = Math.floor((mu + gauss() * sd * 1.4 - x0) / bw);
+    if (k >= 0 && k < bins.length) bins[k]++;
+  }
+  const peak = Math.max(...bins);
+  const scale = 105 / peak;
+  const pdf = (x: number) => Math.exp(-((x - mu) ** 2) / (2 * (sd * 1.1) ** 2));
+  const xs = Array.from({ length: 49 }, (_, i) => x0 + i * 5);
+  return {
+    bars: bins.map((n, k) => ({ x: x0 + k * bw, h: n * scale })),
+    bw,
+    curve: xs.map((x, i) => `${i ? 'L' : 'M'}${x} ${f(150 - 108 * pdf(x))}`).join(' '),
+    mu,
+  };
+})();
+
+// Optimization: gradient descent zig-zagging down a loss surface.
+const optimization = (() => {
+  const cx = 175 + r() * 60;
+  const cy = 80 + r() * 20;
+  const rot = -35 + r() * 70;
+  const a = r() * Math.PI * 2;
+  const sx = Math.cos(a) * 120;
+  const sy = Math.sin(a) * 58;
+  const steps = Array.from({ length: 7 }, (_, i) => {
+    const k = 0.58 ** i;
+    const side = (i % 2 ? 1 : -1) * 0.3 * k;
+    return { x: sx * k - sy * side, y: sy * k + sx * side };
+  });
+  steps.push({ x: 0, y: 0 });
+  return {
+    transform: `translate(${f(cx)} ${f(cy)}) rotate(${f(rot)})`,
+    rings: [1, 2, 3, 4, 5, 6, 7].map((k) => ({ rx: 21 * k, ry: 10.5 * k })),
+    path: steps.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`).join(' '),
+    steps,
+  };
+})();
+
+// Classical ML: two classes split by a maximum-margin line.
+const classical = (() => {
+  const cx = 165, cy = 90, margin = 15;
+  const phi = -0.9 + r() * 0.6;
+  const [nx, ny] = [Math.cos(phi), Math.sin(phi)];
+  const pts: { x: number; y: number; pos: boolean }[] = [];
+  while (pts.length < 30) {
+    const x = 25 + r() * 280;
+    const y = 18 + r() * 145;
+    const dist = (x - cx) * nx + (y - cy) * ny;
+    if (Math.abs(dist) > margin + 6) pts.push({ x, y, pos: dist > 0 });
+  }
+  const line = (off: number) =>
+    `M${f(cx + nx * off + ny * 220)} ${f(cy + ny * off - nx * 220)} L${f(cx + nx * off - ny * 220)} ${f(cy + ny * off + nx * 220)}`;
+  return { pts, boundary: line(0), upper: line(margin), lower: line(-margin) };
+})();
+
+// Deep learning: a layered network with one highlighted path through it.
+const deep = (() => {
+  const widths = [2 + Math.floor(r() * 2), 4 + Math.floor(r() * 2), 3 + Math.floor(r() * 3), 3 + Math.floor(r() * 2), 1];
+  const layers = widths.map((w, i) =>
+    Array.from({ length: w }, (_, j) => ({ x: 45 + i * 58, y: 90 + (j - (w - 1) / 2) * 30 })),
+  );
+  const pick = layers.map((layer) => layer[Math.floor(r() * layer.length)]);
+  const edges = layers.slice(1).flatMap((layer, i) => layers[i].flatMap((a) => layer.map((b) => ({ a, b }))));
+  return { layers, pick, edges };
+})();
+
+// LLMs and AI agents: one token attending back over the sentence before it.
+const llm = (() => {
+  const words = ['the', 'model', 'reads', 'every', 'token', 'first'];
+  const x0 = 16, w = 42, gap = 6, y = 128;
+  const boxes = words.map((t, i) => ({ t, x: x0 + i * (w + gap), cx: x0 + i * (w + gap) + w / 2 }));
+  const q = 3 + Math.floor(r() * 3);
+  const arcs = boxes.slice(0, q).map((b) => {
+    const h = 18 + (boxes[q].cx - b.cx) * 0.38;
+    const top = f(y - h);
+    return {
+      d: `M${f(boxes[q].cx)} ${y} C ${f(boxes[q].cx)} ${top}, ${f(b.cx)} ${top}, ${f(b.cx)} ${y}`,
+      width: 1 + r() * 4,
+    };
+  });
+  return { boxes, q, arcs, w, y };
+})();
+
+const labels: Record<StageSlug, string> = {
+  foundations: 'A grid stretched by a matrix, with its eigenvectors drawn on',
+  statistics: 'A histogram of samples with a bell curve over it',
+  optimization: 'Contour plot with gradient descent steps converging on the minimum',
+  'classical-ml': 'Two classes of points separated by a line with a margin',
+  'deep-learning': 'A layered neural network with one path through it highlighted',
+  'llms-agents': 'A sentence of tokens with attention arcs from one token back to the others',
+};
+---
+
+<svg class="art stage-art" viewBox="0 0 320 180" role="img" aria-label={labels[kind]}>
+  <g filter="url(#pencil)">
+    {
+      kind === 'foundations' && (
+        <>
+          <g transform={foundations.matrix}>
+            {foundations.grid.map((k) => (
+              <path class="soft" d={`M${k} -110 V110 M-110 ${k} H110`} vector-effect="non-scaling-stroke" />
+            ))}
+          </g>
+          <circle class="ink thin dashed" cx={foundations.cx} cy={foundations.cy} r={foundations.u} />
+          <ellipse
+            class="area"
+            cx={foundations.cx}
+            cy={foundations.cy}
+            rx={f(foundations.ellipse.rx)}
+            ry={f(foundations.ellipse.ry)}
+            transform={`rotate(${f(foundations.ellipse.rot)} ${foundations.cx} ${foundations.cy})`}
+          />
+          <ellipse
+            class="ink"
+            cx={foundations.cx}
+            cy={foundations.cy}
+            rx={f(foundations.ellipse.rx)}
+            ry={f(foundations.ellipse.ry)}
+            transform={`rotate(${f(foundations.ellipse.rot)} ${foundations.cx} ${foundations.cy})`}
+          />
+          <path class="flag-line" d={foundations.v1} fill="none" />
+          <path class="flag-line" d={foundations.v2} fill="none" />
+        </>
+      )
+    }
+    {
+      kind === 'statistics' && (
+        <>
+          {statistics.bars.map((b) => (
+            <rect class="bar" x={b.x} y={f(150 - b.h)} width={statistics.bw} height={f(b.h)} />
+          ))}
+          <path class="ink" d={statistics.curve} />
+          <line class="flag-line dashed" x1={f(statistics.mu)} y1="150" x2={f(statistics.mu)} y2="22" />
+          <text class="hand small" x={f(statistics.mu + 6)} y="30">x̄</text>
+          <path class="ink thin" d="M35 150 H300" />
+        </>
+      )
+    }
+    {
+      kind === 'optimization' && (
+        <g transform={optimization.transform}>
+          {optimization.rings.map((e) => <ellipse class="soft" rx={e.rx} ry={e.ry} />)}
+          <path class="ink" d={optimization.path} />
+          {optimization.steps.slice(0, -1).map((p) => <circle class="dot" cx={f(p.x)} cy={f(p.y)} r="3.5" />)}
+          <circle class="node hot" r="7" />
+        </g>
+      )
+    }
+    {
+      kind === 'classical-ml' && (
+        <>
+          <path class="soft dashed" d={classical.upper} />
+          <path class="soft dashed" d={classical.lower} />
+          <path class="ink" d={classical.boundary} />
+          {classical.pts.map((p) =>
+            p.pos ? (
+              <circle class="node" cx={f(p.x)} cy={f(p.y)} r="4.5" />
+            ) : (
+              <circle class="dot" cx={f(p.x)} cy={f(p.y)} r="4" />
+            ),
+          )}
+        </>
+      )
+    }
+    {
+      kind === 'deep-learning' && (
+        <>
+          {deep.edges.map(({ a, b }) => <line class="edge" x1={a.x} y1={f(a.y)} x2={b.x} y2={f(b.y)} />)}
+          {deep.pick.slice(1).map((b, i) => (
+            <line class="ink" x1={deep.pick[i].x} y1={f(deep.pick[i].y)} x2={b.x} y2={f(b.y)} />
+          ))}
+          {deep.layers.flat().map((n) => (
+            <circle class:list={['node', { hot: deep.pick.includes(n) }]} cx={n.x} cy={f(n.y)} r="8" />
+          ))}
+        </>
+      )
+    }
+    {
+      kind === 'llms-agents' && (
+        <>
+          {llm.arcs.map((a) => <path class="attn" d={a.d} style={`stroke-width:${f(a.width)}`} />)}
+          {llm.boxes.map((b, i) => (
+            <>
+              <rect class:list={['token', { hot: i === llm.q }]} x={b.x} y={llm.y} width={llm.w} height="24" rx="4" />
+              <text class:list={['token-text', { 'on-hot': i === llm.q }]} x={b.cx} y={llm.y + 17}>{b.t}</text>
+            </>
+          ))}
+        </>
+      )
+    }
+  </g>
+</svg>

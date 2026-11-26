@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../utils/posts';
+
+const posts = await getPosts();
+const byYear = Map.groupBy(posts, (post) => post.data.date.getFullYear());
+---
+
+<Base title="All notes">
+  <div class="narrow page">
+    <header class="page-head">
+      <h1>All notes</h1>
+      <p class="page-lede">{posts.length === 0 ? 'The first note is on its way.' : posts.length === 1 ? 'One note so far.' : `${posts.length} notes so far, newest first.`}</p>
+    </header>
+    {
+      [...byYear].map(([year, yearPosts]) => (
+        <section class="year">
+          <h2>{year}</h2>
+          <PostList posts={yearPosts} />
+        </section>
+      ))
+    }
+  </div>
+</Base>

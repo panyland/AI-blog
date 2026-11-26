@@ -1,0 +1,23 @@
+---
+import { SITE_TITLE, AUTHOR } from '../consts';
+import { url } from '../utils/base';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-about">
+      <a class="brand" href={url('/')}>
+        <img src={url('/favicon.svg')} alt="" width="30" height="30" />
+        <span>{SITE_TITLE}</span>
+      </a>
+      <p>A path from the maths underneath to LLMs and AI agents, one stage at a time.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href={url('/notes/')}>All notes</a>
+      <a href={url('/path/')}>The path</a>
+      <a href={url('/tags/')}>Tags</a>
+      <a href={url('/about/')}>About</a>
+    </nav>
+  </div>
+  <p class="wrap footer-base">© {new Date().getFullYear()} {AUTHOR}. Sketched in a notebook, built with Astro.</p>
+</footer>

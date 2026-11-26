@@ -1,0 +1,35 @@
+# Demo storyboard: the vectors post has no prose yet, so this one is written from general knowledge.
+# Regenerate it with /shorts vectors once the article exists.
+title: "A vector is an arrow and a list at the same time"
+post_title: "Vectors"
+series: {stage: Foundations, episode: 1}
+voice: {provider: silent}  # no API yet: record audio/<beat-id>.wav yourself
+description: >-
+  Every AI model is built on vectors. Here is the one picture you need: an arrow and a list of
+  numbers are the same thing. Full article: <post url>
+tags: [vectors, linear algebra, machine learning, math, shorts]
+
+beats:
+  - id: hook
+    narration: Every AI model you've heard of is built from one simple object. An arrow.
+    visual: Empty grid. A single yellow arrow grows from the origin to (3, 2).
+
+  - id: arrow
+    narration: This arrow has a length and a direction. Start at the origin, and it points somewhere in the plane.
+    visual: Brace or dashed line showing length; a small arc showing the angle to the x-axis.
+
+  - id: list
+    narration: But you can also write it as two numbers. Three steps right, two steps up.
+    visual: Dashed horizontal step of 3 (blue) and vertical step of 2 (red) trace the arrow; the column vector [3, 2] appears beside it, colored to match.
+
+  - id: same-thing
+    narration: The arrow and the list are the same thing. Geometry and numbers, in one object.
+    visual: Arrow and column vector pulse together; the label "arrow = list" writes under them.
+
+  - id: add
+    narration: And adding two vectors is easy either way. Put the arrows tip to tail, or just add the numbers.
+    visual: A second blue arrow (1, -3) appears, slides to the tip of the first; the sum arrow (4, -1) draws in green. Beside it, [3, 2] + [1, -3] = [4, -1].
+
+  - id: payoff
+    narration: A word, an image, a sound. To a neural network, each one is just a very long arrow like this.
+    visual: The column vector stretches into a long list of numbers [0.2, -1.3, 0.7, ...] next to the labels word, image, sound.
