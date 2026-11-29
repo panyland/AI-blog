@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
 import TrailMap from '../../components/TrailMap.astro';
 import StageArt from '../../components/art/StageArt.astro';
 import { STAGES } from '../../consts';
@@ -35,7 +34,18 @@ const posts = await getPosts();
                 <p class="card-meta">Stage {i + 1} of {STAGES.length}</p>
                 <h2><a href={href}>{stage.title}</a></h2>
                 <p class="card-desc">{stage.blurb}</p>
-                {notes.length > 0 ? <PostList posts={notes} /> : <p class="empty">No notes here yet.</p>}
+                {notes.length > 0 ? (
+                  <ol class="stage-notes">
+                    {notes.map((post) => (
+                      <li>
+                        <a href={url(`/posts/${post.id}/`)}>{post.data.title}</a>
+                        {post.data.draft && <span class="draft">draft</span>}
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p class="empty">No notes here yet.</p>
+                )}
               </div>
             </li>
           );

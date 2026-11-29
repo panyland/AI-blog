@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import { STAGES } from '../consts';
 import { url } from '../utils/base';
-import { formatDate, readingTime } from '../utils/posts';
+import { readingTime } from '../utils/posts';
 import { stageOf } from '../utils/stages';
 
 interface Props {
@@ -14,9 +14,11 @@ interface Props {
 }
 
 const { post, older, newer, next } = Astro.props;
-const { title, date, description, tags, draft } = post.data;
+const { title, description, tags, draft } = post.data;
 const onPath = stageOf(post);
 const nextStage = next && stageOf(next);
+// Don't show the same next note twice: the path card already links it.
+const newerLink = newer && newer.id !== next?.id ? newer : undefined;
 ---
 
 <Base title={title} description={description}>
@@ -26,7 +28,6 @@ const nextStage = next && stageOf(next);
       <h1>{title}</h1>
       {description && <p class="post-dek">{description}</p>}
       <p class="meta">
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <span>{readingTime(post.body)} min read</span>
         {onPath && (
           <a href={url(`/path/${onPath.stage.slug}/`)}>
@@ -44,7 +45,7 @@ const nextStage = next && stageOf(next);
       next && nextStage && (
         <aside class="narrow on-path">
           <a class="card on-path-card" href={url(`/posts/${next.id}/`)}>
-            <span>Next on the path</span>
+            <span>Next note</span>
             <strong>{next.data.title}</strong>
             <span>Stage {nextStage.index + 1}: {nextStage.stage.title}</span>
           </a>
@@ -52,18 +53,18 @@ const nextStage = next && stageOf(next);
       )
     }
     {
-      (older || newer) && (
+      (older || newerLink) && (
         <nav class="narrow pager" aria-label="More notes">
           {older && (
             <a class="card pager-older" href={url(`/posts/${older.id}/`)}>
-              <span>Older note</span>
+              <span>Previous note</span>
               {older.data.title}
             </a>
           )}
-          {newer && (
-            <a class="card pager-newer" href={url(`/posts/${newer.id}/`)}>
-              <span>Newer note</span>
-              {newer.data.title}
+          {newerLink && (
+            <a class="card pager-newer" href={url(`/posts/${newerLink.id}/`)}>
+              <span>Next note</span>
+              {newerLink.data.title}
             </a>
           )}
         </nav>

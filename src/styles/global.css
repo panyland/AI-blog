@@ -275,7 +275,12 @@ h3 { font-size: 1.25rem; }
 .stage-row h2 { margin: 0 0 0.6rem; padding-bottom: 0.4rem; font-size: 1.6rem; border-bottom: 2px solid color-mix(in srgb, var(--eraser) 55%, transparent); }
 .stage-row h2 a { background: none; }
 .stage-row .card-desc { margin-bottom: 0.75rem; }
-.stage-row .post-list li { padding: 0.5rem 0; }
+/* Notes in a stage: numbered and packed side by side, wrapping onto new lines as the stage grows */
+.stage-notes { list-style: none; counter-reset: note; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.stage-notes li { counter-increment: note; display: flex; align-items: baseline; gap: 0.4rem; padding: 0.2rem 0; }
+.stage-notes li::before { content: counter(note); flex: 0 0 auto; color: var(--muted); font: 1rem var(--hand); }
+.stage-notes a { font-size: 1.1rem; font-weight: 600; }
+.stage-notes .draft { margin-left: 0.2rem; }
 .stage-row .empty { margin: 0; font-size: 1rem; }
 @media (max-width: 760px) {
   .stage-row { grid-template-columns: 1fr; }
@@ -296,7 +301,12 @@ h3 { font-size: 1.25rem; }
 .page-head { margin-bottom: 2rem; }
 .page-head h1 { font: 700 3rem/1.1 var(--hand); margin: 0 0 0.5rem; }
 .page-lede { color: var(--muted); font-size: 1.15rem; margin: 0; }
-.year h2 { font: 700 1.6rem var(--hand); margin: 2rem 0 0.25rem; }
+.note-search { display: block; margin: 0 0 1rem; }
+.note-search input { width: 100%; padding: 0.6rem 0.9rem; font: inherit; font-size: 1.1rem; color: var(--fg); background: var(--paper); border: 2px solid var(--border); border-radius: 6px; }
+.note-search input:focus { outline: none; border-color: var(--marker); }
+.note-search-empty { color: var(--muted); }
+.post-list li[hidden] { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .stage-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: center; margin-bottom: 2rem; }
 .stage-head h1 { font: 700 3rem/1.1 var(--hand); margin: 0 0 0.75rem; }
@@ -314,11 +324,9 @@ h3 { font-size: 1.25rem; }
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list li { display: flex; gap: 1.25rem; padding: 0.9rem 0; border-bottom: 1px dashed var(--border); }
 .post-list li > div > a { font-size: 1.2rem; font-weight: 600; }
-.post-list time { flex: 0 0 7rem; color: var(--muted); font: 1.05rem/1.9 var(--hand); }
 .post-list p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.95rem; }
 @media (max-width: 520px) {
   .post-list li { flex-direction: column; gap: 0; }
-  .post-list time { flex-basis: auto; font-size: 0.85rem; }
 }
 
 .tag-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }

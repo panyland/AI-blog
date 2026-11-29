@@ -4,22 +4,35 @@ import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../utils/posts';
 
 const posts = await getPosts();
-const byYear = Map.groupBy(posts, (post) => post.data.date.getFullYear());
 ---
 
 <Base title="All notes">
   <div class="narrow page">
     <header class="page-head">
       <h1>All notes</h1>
-      <p class="page-lede">{posts.length === 0 ? 'The first note is on its way.' : posts.length === 1 ? 'One note so far.' : `${posts.length} notes so far, newest first.`}</p>
     </header>
-    {
-      [...byYear].map(([year, yearPosts]) => (
-        <section class="year">
-          <h2>{year}</h2>
-          <PostList posts={yearPosts} />
-        </section>
-      ))
-    }
+    <search class="note-search">
+      <label class="sr-only" for="note-search">Search notes by title</label>
+      <input id="note-search" type="search" placeholder="Search notes…" autocomplete="off" />
+    </search>
+    <PostList posts={posts} />
+    <p class="note-search-empty" hidden>No notes match.</p>
   </div>
 </Base>
+
+<script>
+  // Filter the list by title as the user types; every word typed must appear in the title.
+  const input = document.querySelector<HTMLInputElement>('#note-search')!;
+  const items = [...document.querySelectorAll<HTMLLIElement>('.post-list li')];
+  const empty = document.querySelector<HTMLElement>('.note-search-empty')!;
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const title = li.querySelector('a')!.textContent!.toLowerCase();
+      li.hidden = !words.every((w) => title.includes(w));
+      if (!li.hidden) shown++;
+    }
+    empty.hidden = shown > 0;
+  });
+</script>

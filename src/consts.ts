@@ -20,7 +20,7 @@ export const STAGES = [
   },
   {
     slug: 'classical-ml',
-    title: 'Classical ML',
+    title: 'Classical Machine Learning',
     blurb: 'Regression, decision trees, support vector machines and more.',
   },
   {

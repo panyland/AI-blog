@@ -15,10 +15,26 @@ const { posts, current } = Astro.props;
 const pad = 115;
 const step = (1000 - 2 * pad) / (STAGES.length - 1);
 const positions = STAGES.map((_, i) => ({ x: pad + i * step, y: i % 2 ? 95 : 200 }));
+// Long titles wrap onto two lines, split at the space nearest the middle, so neighbours don't collide.
+const wrap = (title: string) => {
+  if (title.length <= 14) return [title];
+  const spaces = [...title.matchAll(/ /g)].map((m) => m.index!);
+  if (!spaces.length) return [title];
+  const at = spaces.reduce((a, b) => (Math.abs(b - title.length / 2) < Math.abs(a - title.length / 2) ? b : a));
+  return [title.slice(0, at), title.slice(at + 1)];
+};
 const stops = STAGES.map((stage, i) => {
   const n = postsInStage(posts, stage.slug).length;
+  const lines = wrap(stage.title);
+  const high = i % 2 === 1;
+  // Title lines stack away from the trail; the count sits nearest the dot.
+  const extra = (lines.length - 1) * 26;
+  const titleY = high ? positions[i].y - 66 - extra : positions[i].y + 62;
   return {
     ...stage,
+    lines,
+    titleY,
+    countY: high ? positions[i].y - 44 : positions[i].y + 84 + extra,
     ...positions[i],
     number: i + 1,
     n,
@@ -40,7 +56,7 @@ const trail =
 ---
 
 <nav class="trail" aria-label="Learning path">
-  <svg class="art trail-map" viewBox="0 0 1000 300" role="presentation">
+  <svg class="art trail-map" viewBox="0 -28 1000 340" role="presentation">
     <path class="trail-bed" d={trail} />
     <path class="trail-line" d={trail} filter="url(#pencil)" />
     {
@@ -49,8 +65,10 @@ const trail =
           {s.current && <circle class="flag" cx={s.x} cy={s.y} r="36" />}
           <circle class:list={['stop-dot', { hot: s.n > 0 }]} cx={s.x} cy={s.y} r="26" filter="url(#pencil)" />
           <text class="stop-number" x={s.x} y={s.y + 9}>{s.number}</text>
-          <text class="stop-title" x={s.x} y={s.high ? s.y - 66 : s.y + 62}>{s.title}</text>
-          <text class="stop-count" x={s.x} y={s.high ? s.y - 44 : s.y + 84}>{s.count}</text>
+          <text class="stop-title" x={s.x} y={s.titleY}>
+            {s.lines.map((line, j) => <tspan x={s.x} dy={j ? 26 : 0}>{line}</tspan>)}
+          </text>
+          <text class="stop-count" x={s.x} y={s.countY}>{s.count}</text>
         </a>
       ))
     }
