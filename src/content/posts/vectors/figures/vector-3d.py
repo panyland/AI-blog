@@ -1,0 +1,22 @@
+from plotstyle import plt, np, COLORS, HIGHLIGHT, save
+
+fig = plt.figure(figsize=(5, 5.5))
+ax = fig.add_subplot(projection="3d")
+ax.plot([0, 1], [0, 0], [0, 0], "--", color=COLORS[2], lw=1.5)
+ax.plot([1, 1], [0, 0], [0, 4], "--", color=COLORS[2], lw=1.5)
+ax.quiver(0, 0, 0, 1, 0, 4, color=COLORS[1], lw=2.5, arrow_length_ratio=0.12)
+ax.text(1.1, 0, 4.1, "$(1, 0, 4)$", fontsize=14, color=COLORS[1])
+ax.set_xlim(0, 2)
+ax.set_ylim(0, 2)
+ax.set_zlim(0, 4.5)
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.set_zlabel("$z$")
+ax.set_xticks([0, 1, 2])
+ax.set_yticks([0, 1, 2])
+ax.set_zticks([0, 1, 2, 3, 4])
+ax.set_box_aspect((2, 2, 4.5))
+ax.view_init(elev=20, azim=-60)
+for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+    axis.pane.set_facecolor("white")
+save(fig, __file__)

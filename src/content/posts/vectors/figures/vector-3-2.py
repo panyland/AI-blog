@@ -1,0 +1,16 @@
+from plotstyle import plt, np, COLORS, HIGHLIGHT, save, origin_axes
+
+fig, ax = plt.subplots(figsize=(5, 4))
+ax.plot([0, 3], [0, 0], "--", color=COLORS[2], lw=1.5)
+ax.plot([3, 3], [0, 2], "--", color=COLORS[2], lw=1.5)
+ax.annotate("", xy=(3, 2), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=COLORS[1], lw=2.5, mutation_scale=20))
+ax.text(1.5, -0.3, "3", ha="center", va="top", color=COLORS[2], fontsize=13)
+ax.text(3.15, 1, "2", ha="left", va="center", color=COLORS[2], fontsize=13)
+ax.text(3.1, 2.15, "$(3, 2)$", fontsize=14, color=COLORS[1])
+ax.set_xlim(-0.5, 4.2)
+ax.set_ylim(-0.8, 3)
+ax.set_aspect("equal")
+ax.set_xticks(range(0, 5))
+ax.set_yticks(range(0, 4))
+origin_axes(ax)
+save(fig, __file__)

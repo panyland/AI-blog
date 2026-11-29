@@ -52,6 +52,7 @@ For `[[plot: ...]]`:
 
    - The style (fonts, colors, grid, white background) comes from `scripts/plotstyle.py`. Don't override it unless the request needs it.
    - Use `COLORS` for lines and `HIGHLIGHT` for shaded areas. Use mathtext (`r"$\sigma$"`) for symbols in labels.
+   - For vectors, arrows or anything drawn in a coordinate system, import `origin_axes` from `plotstyle` and call `origin_axes(ax)` after setting limits and ticks (it replaces `set_xlabel`/`set_ylabel`). The axes then cross at the origin and arrows start there. If the figure goes below zero, pass `negative_x=True` and/or `negative_y=True` so the axes run through the middle. Use `ax.set_aspect("equal")` so arrows keep their true angles. Plain data plots (scatter, histograms, curves) keep the normal axes.
    - Fix any random seed (`np.random.default_rng(0)`), so re-rendering gives the same figure.
 3. Render it with `npm run figures -- src/content/posts/<slug>/figures/<name>.py`. Fix and re-run until it prints `ok`.
 4. Look at the SVG (open it with the Read tool) and check that it shows what was asked.

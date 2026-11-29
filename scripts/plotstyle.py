@@ -61,3 +61,31 @@ def save(fig, script_file):
     fig.savefig(out, format="svg", metadata={"Date": None})
     plt.close(fig)
     return out
+
+
+def origin_axes(ax, xlabel="$x$", ylabel="$y$", negative_x=False, negative_y=False):
+    """Draw the x and y axes through the origin, so arrows visibly start where the axes cross.
+
+    Call after setting limits and ticks. Without negative_x/negative_y, each axis starts at 0 and the space
+    below it is only margin for labels; with them, the axis runs through the middle and shows the negative side.
+    """
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    ax.spines["left"].set_position(("data", 0))
+    ax.spines["bottom"].set_position(("data", 0))
+    ax.spines["bottom"].set_bounds(x0 if negative_x else 0, x1)
+    ax.spines["left"].set_bounds(y0 if negative_y else 0, y1)
+    ax.set_xticks([t for t in ax.get_xticks() if (negative_x or t >= 0) and x0 <= t <= x1])
+    ax.set_yticks([t for t in ax.get_yticks() if (negative_y or t >= 0) and y0 <= t <= y1])
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+    # One "0" at the origin instead of one on each axis.
+    ax.xaxis.set_major_formatter(lambda v, _: "" if v == 0 else f"{v:g}".replace("-", "\u2212"))
+    ax.yaxis.set_major_formatter(lambda v, _: "" if v == 0 else f"{v:g}".replace("-", "\u2212"))
+    ax.annotate("0", xy=(0, 0), xytext=(-5, -5), textcoords="offset points", ha="right", va="top", color=MUTED)
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    ax.annotate(xlabel, xy=(1, 0), xycoords=("axes fraction", "data"), xytext=(4, 0), textcoords="offset points",
+                ha="left", va="center", fontsize=13, color=INK)
+    ax.annotate(ylabel, xy=(0, 1), xycoords=("data", "axes fraction"), xytext=(0, 4), textcoords="offset points",
+                ha="center", va="bottom", fontsize=13, color=INK)
