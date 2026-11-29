@@ -1,0 +1,41 @@
+# Writing voice
+
+Read this before drafting any post. Add a rule each time a draft gets corrected.
+
+## The author's brief (wins over everything below)
+
+- Simple, straightforward, easy to follow.
+- Straight to the point. No fluff, no filler phrases, no warm-up sentences.
+- Every sentence should carry information. Keep sentences clear, but don't chain many very short ones: join closely related statements with commas, colons, "and", "so" or "but" so the text flows.
+- Not first person: no "I". Use plain statements, or "you" when talking to the reader.
+- Concrete examples over abstract explanation.
+- Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI.
+- Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
+- Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
+- Never talk about what comes next: no "What comes next" section, no teasers for the next post.
+
+## Habits from the author's own writing
+
+Taken from their earlier sport-science blog (`~/Projects/bpa-blog/archive`, the 2024–2025 posts). Keep these, because they make the text sound like the author:
+
+- **Open with a plain definition.** "Heart rate variability (HRV) refers to the small fluctuations in the time intervals between consecutive heartbeats." Say what the thing is, then why it matters.
+- **Define terms right where they appear**, in parentheses or after a dash: "isokinetic (constant velocity)", "running economy—a measure of oxygen consumption at a given speed". Never leave a term for later.
+- **"Simply put," followed by a concrete comparison.** "Simply put, when two athletes run at the same oxygen consumption level, the one with better running economy will be faster." One plain restatement after a technical sentence.
+- **Explain mechanisms as a chain of steps.** "As the foot strikes the ground, the foam compresses, absorbing some of the impact's kinetic energy. When it rebounds, the stored energy is returned to the foot, effectively acting like a spring." Cause, then effect, in the order things happen.
+- **Walk through the maths in words.** In the hydration post: amount = concentration × volume, the amount doesn't change, so volume = amount / final concentration. Each step follows from the last one, nothing is skipped.
+- **Move on by asking the next question.** "So, how can you ensure optimal hydration before or during physical activity?" "But what exactly does recovery mean from a physiological perspective?" Use this sparingly, to open a new section.
+- **Be honest about limits.** "although there is no rigorous evidence to prove it", "this evidence was deemed pretty weak". Say when something is a simplification or not the whole story. Don't oversell.
+- **Plain words now and then.** "just measure", "simply look at", "pretty weak". Emphasis by capitals is rare but theirs: "but NOT to the intracellular fluid".
+- **Real numbers.** "up to a 13 % improvement", "a decrease of 2% of body weight". Prefer a specific number to "significant" or "a lot".
+- **One idea per paragraph**, with the point in the first sentence.
+
+## Don't carry over
+
+The old posts are academic and longer than this blog should be. Drop these habits:
+
+- Announcing the post: "This text explores…", "This article aims to…".
+- Stock connectors: "In conclusion", "It goes without saying", "Interestingly", "It's worth noting", "Additionally", "Furthermore".
+- Paragraphs over ~80 words. Split them.
+- Hedge stacks ("may potentially", "might possibly").
+
+Also avoid the polished generic style that doesn't sound like the author: frequent em-dash asides, "not X, but Y" flourishes, "not merely", "a rich area", "tightly coupled", "insidious", "plays a crucial role", dramatic openers ("Every athlete knows the feeling…").
