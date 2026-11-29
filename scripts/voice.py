@@ -32,9 +32,10 @@ import yaml
 
 WORDS_PER_SEC = 2.4  # for the silent provider and sanity checks
 BEAT_PAD = 0.35  # breathing room after each beat
-OUTRO = 2.5  # seconds, silent outro card
+OUTRO = 1.0  # seconds holding the payoff frame at the end
 CAPTION_WORDS = 5
 GROQ_MAX_CHARS = 200  # Orpheus on Groq rejects longer inputs
+MAX_PAUSE = 0.15  # seconds of silence kept per pause in TTS speech (heard as ~0.25 s); None keeps the raw pauses
 OVERRIDE_EXTS = (".wav", ".mp3", ".m4a", ".flac")
 DEFAULT_VOICE = {"provider": "silent", "model": "gpt-4o-mini-tts", "voice": "onyx",
                  "instructions": "Calm, clear teacher explaining math to a curious friend. Natural pace."}
@@ -78,6 +79,13 @@ def tts(text, voice, dest):
         wav.unlink()
     else:
         sys.exit(f"Unknown voice provider: {provider}")
+
+
+def tighten(src, dest):
+    """Cap every pause in TTS speech at about MAX_PAUSE and trim leading silence (not used on recordings)."""
+    af = ("silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_threshold=-40dB"
+          f":stop_duration=0.1:stop_silence={MAX_PAUSE}:window=0.02")
+    run("ffmpeg", "-y", "-i", str(src), "-af", af, str(dest))
 
 
 def ass_time(t):
@@ -139,6 +147,11 @@ def main(short_dir):
                     old.unlink()
                 print(f"  tts  {bid}")
                 tts(text, voice, src)
+            if MAX_PAUSE is not None and voice["provider"] != "silent":
+                tight = src.with_name(f"{src.stem}.pause{MAX_PAUSE}.mp3")  # raw clip stays cached for re-tuning
+                if not tight.exists():
+                    tighten(src, tight)
+                src = tight
         speech = duration(src)
         slot = math.ceil((speech + BEAT_PAD) * 30) / 30  # whole frames at 30 fps
         caption = re.sub(r"\s+", " ", b.get("caption", text)).strip()
@@ -150,7 +163,7 @@ def main(short_dir):
     (out / "timings.json").write_text(json.dumps({"beats": beats, "outro": OUTRO, "total": round(total, 3)}, indent=2))
     (out / "captions.ass").write_text(captions(beats))
 
-    # Soundtrack: each beat padded to its slot, then the silent outro.
+    # Soundtrack: each beat padded to its slot, then the silent hold at the end.
     parts = []
     for i, b in enumerate(beats):
         seg = out / f".seg{i}.wav"

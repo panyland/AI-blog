@@ -44,7 +44,7 @@ FONT = "DejaVu Sans"
 
 config.background_color = BG
 
-SAFE_TOP = 6.6  # below the series tag
+SAFE_TOP = 6.6  # top margin
 CAPTION_TOP = -2.6  # captions live below this line
 
 
@@ -67,7 +67,9 @@ def board_grid(width=9, height=9, step=1, center=ORIGIN):
 
 
 class BeatScene(Scene):
-    """Plays storyboard beats in order, each stretched to its narration's slot, then the outro."""
+    """Plays storyboard beats in order, each stretched to its narration's slot, then holds the last frame.
+
+    No branding, series tag or end card: a Short stands on its own."""
 
     def setup(self):
         self.dir = Path(inspect.getfile(type(self))).parent
@@ -79,19 +81,7 @@ class BeatScene(Scene):
         """A share of the current beat's slot, for run_time=..."""
         return max(1 / 30, self.slot * fraction)
 
-    def series_tag(self):
-        s = self.board.get("series", {})
-        text = f"All About AI · {s.get('stage', '')} #{s.get('episode', '')}".strip(" ·#")
-        return label(text, size=30, color=MUTED).to_edge(UP, buff=0.9)
-
-    def outro(self):
-        title = label("Full article on the blog", size=44)
-        post = label(self.board.get("post_title", ""), size=56, color=ACCENT).next_to(title, DOWN, buff=0.4)
-        return VGroup(title, post).move_to(UP * 1.5)
-
     def construct(self):
-        tag = self.series_tag()
-        self.add(tag)
         for beat in self.timings["beats"]:
             method = getattr(self, "beat_" + beat["id"].replace("-", "_"), None)
             if method is None:
@@ -105,8 +95,4 @@ class BeatScene(Scene):
             elif left < -1 / 30:
                 print(f"WARNING: beat '{beat['id']}' runs {-left:.2f}s over its {beat['slot']:.2f}s slot; "
                       "audio and picture drift from here on")
-        rest = [m for m in self.mobjects if m is not tag]
-        if rest:
-            self.play(*[FadeOut(m) for m in rest], run_time=0.4)
-        self.play(FadeIn(self.outro(), shift=UP * 0.3), run_time=0.6)
-        self.wait(max(0.0, self.timings["outro"] - 1.0))
+        self.wait(self.timings["outro"])  # hold the payoff frame

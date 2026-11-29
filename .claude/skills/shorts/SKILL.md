@@ -5,7 +5,7 @@ description: Plan and render narrated, Manim-animated YouTube Shorts from a blog
 
 # /shorts
 
-Turn one post into one or more vertical Shorts (1080×1920, under 60 s): narration plus Manim animation, in a series that follows the learning path. There are two phases with a review gate between them:
+Turn one post into one or more vertical Shorts (1080×1920, under 60 s): narration plus Manim animation. Each Short stands completely on its own: nothing in the video mentions the blog, the post, a series or any branding, and it works for a viewer who will never see the article. There are two phases with a review gate between them:
 
 - `/shorts [slug]`: **plan**. Propose the split, then write a `storyboard.yaml` for each Short. Stop and let the author review.
 - `/shorts render [slug[/nn]]` (or the author says "approved"): **render**. Write each `scene.py`, render, check, report.
@@ -28,21 +28,15 @@ List the post's candidate ideas. A candidate is **one idea that can be shown, no
 
 Propose the ideas that score 7 or higher, usually 1 to 3 per post. A short or narrow post gives 1. Never pad. Show the author the list as a table (idea, scores, keep or drop) before writing storyboards, unless they asked you to go straight through.
 
-### Series numbering
-
-`series.stage` is the post's stage title from `src/consts.ts` (e.g. `Foundations`). `series.episode` continues the count of existing Shorts in that stage: count `src/content/posts/*/shorts/*/storyboard.yaml` with the same stage, ordered by post `date`, then by folder number.
-
 ### Storyboard
 
 Write `src/content/posts/<slug>/shorts/<nn>-<idea>/storyboard.yaml`. `nn` is 01, 02… in viewing order. **YAML, never .md**: every `.md` file under `src/content/posts` is loaded as a post.
 
 ```yaml
 title: "<under 70 chars, curiosity-first, no clickbait>"
-post_title: "<the post's title>"
-series: {stage: Foundations, episode: 3}
 voice: {provider: silent}  # until a TTS is chosen; the author records audio/<beat-id>.wav
 description: >-
-  <2 sentences + "Full article: <post url>">
+  <2 sentences about the idea itself; no link to or mention of the blog>
 tags: [<4-6>]
 beats:
   - id: hook            # kebab-case, unique
@@ -51,9 +45,10 @@ beats:
     # caption: <optional, if the on-screen caption should differ from the narration>
 ```
 
-Beat structure: `hook` (≤ 3 s, a question or a surprising visual), then 3–5 beats that build the idea, then `payoff` (the aha frame). The outro card is added automatically.
+Beat structure: `hook` (≤ 3 s, a question or a surprising visual), then 3–5 beats that build the idea, then `payoff` (the aha frame). There is no outro card: the video holds the payoff frame for a second and ends, so the payoff must work as the last frame.
 
 Rules:
+- **Standalone.** No mention of the blog, the post, "the article", a series or other episodes, in narration, visuals or captions. No channel or site name on screen.
 - **Only claims the post makes.** Same notation, symbols and examples as the post. No new facts.
 - Spoken language: short sentences, 8–20 words per beat, 90–130 words in total (≈ 2.4 words/s). Read it aloud in your head: no symbols the voice can't say ("x sub i", not "x_i").
 - One idea per Short. Cut anything that needs a second idea to make sense.
@@ -78,7 +73,7 @@ For each approved Short:
    ```
 
    - Style comes from `scripts/shortstyle.py`: `BG`, `INK`, `MUTED`, `ACCENT`, `RED`, `BLUE`, `GREEN`, `label()`, `tex()`, `board_grid()`. Don't hard-code other colors.
-   - Frame is 9 wide × 16 tall, origin in the center. Keep content between y = 6.6 (series tag) and y = −2.6 (captions); x within ±4.
+   - Frame is 9 wide × 16 tall, origin in the center. Keep content between y = 6.6 (top margin) and y = −2.6 (captions); x within ±4.
    - Size every `run_time` with `self.part(fraction)`. Fractions in one beat should add up to at most about 0.9. BeatScene waits out the rest and warns if a beat runs over.
    - Carry objects between beats with `self.<name>` attributes. Fade out what the next beat doesn't need.
    - Follow the storyboard's `visual` for each beat. The narration is fixed; the animation serves it.

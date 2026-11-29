@@ -1,10 +1,8 @@
 title: "Vectors in under a minute: the object every AI is built on"
-post_title: "Vectors"
-series: {stage: Foundations, episode: 1}
 voice: {provider: groq, model: canopylabs/orpheus-v1-english, voice: troy}  # free tier, needs GROQ_API_KEY
 description: >-
   A vector is a list of numbers and an arrow at the same time. Add them, scale them, and use them to
-  store data, where similar things end up as nearby points. Full article: <post url>
+  store data, where similar things end up as nearby points.
 tags: [vectors, linear algebra, machine learning, math, shorts]
 
 beats:
