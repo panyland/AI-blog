@@ -13,6 +13,8 @@ for that beat, and everything re-times to its length.
 
 Voice providers (storyboard `voice.provider`):
     openai   OpenAI TTS, needs OPENAI_API_KEY (OPENAI_TTS_BASE_URL overrides OPENAI_BASE_URL)
+    groq     Orpheus TTS on GroqCloud, needs GROQ_API_KEY; set model/voice in the storyboard, e.g.
+             voice: {provider: groq, model: canopylabs/orpheus-v1-english, voice: troy}
     silent   silence sized to the word count, for checking timing without spending anything
 The VOICE_PROVIDER environment variable overrides the storyboard (npm run shorts -- ... --silent).
 """
@@ -32,6 +34,7 @@ WORDS_PER_SEC = 2.4  # for the silent provider and sanity checks
 BEAT_PAD = 0.35  # breathing room after each beat
 OUTRO = 2.5  # seconds, silent outro card
 CAPTION_WORDS = 5
+GROQ_MAX_CHARS = 200  # Orpheus on Groq rejects longer inputs
 OVERRIDE_EXTS = (".wav", ".mp3", ".m4a", ".flac")
 DEFAULT_VOICE = {"provider": "silent", "model": "gpt-4o-mini-tts", "voice": "onyx",
                  "instructions": "Calm, clear teacher explaining math to a curious friend. Natural pace."}
@@ -61,6 +64,18 @@ def tts(text, voice, dest):
         client = OpenAI(base_url=os.environ.get("OPENAI_TTS_BASE_URL") or None)
         with client.audio.speech.with_streaming_response.create(**args) as resp:
             resp.stream_to_file(dest)
+    elif provider == "groq":
+        from openai import OpenAI
+
+        if len(text) > GROQ_MAX_CHARS:
+            sys.exit(f"Groq TTS takes at most {GROQ_MAX_CHARS} characters per beat; shorten: {text!r}")
+        client = OpenAI(api_key=os.environ.get("GROQ_API_KEY"), base_url="https://api.groq.com/openai/v1")
+        wav = Path(dest).with_suffix(".wav")
+        with client.audio.speech.with_streaming_response.create(
+                model=voice["model"], voice=voice["voice"], input=text, response_format="wav") as resp:
+            resp.stream_to_file(wav)
+        run("ffmpeg", "-y", "-i", str(wav), str(dest))
+        wav.unlink()
     else:
         sys.exit(f"Unknown voice provider: {provider}")
 
