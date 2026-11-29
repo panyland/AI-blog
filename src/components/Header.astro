@@ -6,7 +6,6 @@ const path = Astro.url.pathname;
 const links = [
   { label: 'Notes', href: '/notes/', also: ['/posts/', '/tags/'] },
   { label: 'Path', href: '/path/', also: [] },
-  { label: 'About', href: '/about/', also: [] },
 ];
 const isCurrent = (href: string, also: string[]) => [href, ...also].some((p) => path.startsWith(url(p)));
 ---

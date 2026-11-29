@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE, AUTHOR } from '../consts';
+import { SITE_TITLE } from '../consts';
 import { url } from '../utils/base';
 ---
 
@@ -16,8 +16,7 @@ import { url } from '../utils/base';
       <a href={url('/notes/')}>All notes</a>
       <a href={url('/path/')}>The path</a>
       <a href={url('/tags/')}>Tags</a>
-      <a href={url('/about/')}>About</a>
     </nav>
   </div>
-  <p class="wrap footer-base">© {new Date().getFullYear()} {AUTHOR}. Sketched in a notebook, built with Astro.</p>
+  <p class="wrap footer-base">© {new Date().getFullYear()} {SITE_TITLE}. Sketched in a notebook, built with Astro.</p>
 </footer>

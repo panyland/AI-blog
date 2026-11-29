@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import DeskScene from '../components/art/DeskScene.astro';
-import WhiteboardArt from '../components/art/WhiteboardArt.astro';
 import PostCard from '../components/PostCard.astro';
 import TrailMap from '../components/TrailMap.astro';
-import { AUTHOR, STAGES } from '../consts';
+import { STAGES } from '../consts';
 import { url } from '../utils/base';
 import { getPosts } from '../utils/posts';
 
@@ -45,20 +44,6 @@ const [latest, ...older] = posts;
     <TrailMap posts={posts} />
     <div class="actions">
       <a class="btn" href={url(`/path/${STAGES[0].slug}/`)}>Start at the beginning</a>
-    </div>
-  </section>
-
-  <section class="wrap section about-strip">
-    <WhiteboardArt />
-    <div>
-      <h2>Hi, I'm {AUTHOR}.</h2>
-      <p>
-        I'm learning AI and writing about it as simply as I can. If I can explain something so that anyone can
-        follow, I know I understand it.
-      </p>
-      <div class="actions">
-        <a class="btn" href={url('/about/')}>More about me</a>
-      </div>
     </div>
   </section>
 </Base>
