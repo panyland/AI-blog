@@ -44,7 +44,12 @@ $$
 A^{-1} = \frac{1}{3} \begin{pmatrix} 1 & 1 \\ -1 & 2 \end{pmatrix}, \qquad A^{-1} \begin{pmatrix} 0 \\ 3 \end{pmatrix} = \frac{1}{3} \begin{pmatrix} 3 \\ 6 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}
 $$
 
-![Left: the standard grid with x = (1, 2). Right: the slanted grid after A, with b = (0, 3). An arrow labelled A points from left to right, and an arrow labelled A inverse points back](./figures/inverse.svg "A moves x to b, and its inverse moves b back to x.")
+<figure>
+<div class="linear-maps">
+<linear-map matrix="2,-1,1,1" vectors="1,2,x" coords view="-2.6,3.4,-0.6,3.6" label="A moving x = (1, 2) to b = (0, 3), and the inverse moving it back"></linear-map>
+</div>
+<figcaption>A moves x = (1, 2) to b = (0, 3). Moving back is the inverse, A⁻¹.</figcaption>
+</figure>
 
 Most of the transformations from the [linear transformations post](/posts/linear-transformations/) can be undone like this, and their inverses are easy to guess. A rotation by $\theta$ is undone by rotating back by $-\theta$. Scaling an axis by 2 is undone by scaling it by $\tfrac{1}{2}$. A shear that tilts $(0, 1)$ to $(k, 1)$ is undone by the shear that tilts it to $(-k, 1)$. A reflection is undone by doing it again.
 
@@ -60,7 +65,12 @@ It flattens the whole plane onto one line, so every $P\mathbf{x}$ lands somewher
 
 If $\mathbf{b}$ is not on the line, for example $(-1, 2)$, nothing lands there, so there is no solution. If $\mathbf{b}$ is on the line, for example $(2, 1)$, then far too many vectors land there. In the [linear transformations post](/posts/linear-transformations/), $(1, 3)$ and $(3, -1)$ both went to $(2, 1)$, and so does every other point on the line through those two. So there are infinitely many solutions.
 
-![The line through (2, 1) highlighted. A dashed line of points crossing it at (2, 1), all of which land on (2, 1). The point (−1, 2), off the line, is marked as never reached](./figures/squash.svg "After a projection, a point off the line is never reached, and a point on the line is reached by a whole line of vectors.")
+<figure>
+<div class="linear-maps single">
+<linear-map matrix="0.8,0.4,0.4,0.2" lines="2,1" points="2,1; 3,-1; 2.5,0; 1.5,2; 1,3" marks="-1,2,never reached" no-basis view="-2.3,4.2,-1.8,3.6" label="The plane squashing onto the line through (2, 1). A whole line of points lands on (2, 1), and the point (−1, 2) off the line is never reached"></linear-map>
+</div>
+<figcaption>As the plane is squashed onto the line, a whole line of points lands on (2, 1), and a point off the line, like (−1, 2), is never reached.</figcaption>
+</figure>
 
 The column view from the [matrices post](/posts/matrices/) shows why. $P\mathbf{x}$ is always a combination of the columns of $P$, and here both columns, $(\tfrac{4}{5}, \tfrac{2}{5})$ and $(\tfrac{2}{5}, \tfrac{1}{5})$, point along the same line. Scaling and adding two vectors on one line never leaves that line. So $A\mathbf{x} = \mathbf{b}$ has a solution exactly when $\mathbf{b}$ can be built from the columns of $A$. And a squashed plane can't be undone, so $P$ has no inverse, because there is no way to tell which of the many vectors a point came from.
 
@@ -74,7 +84,14 @@ $$
 
 For the matrix $A$ above, $\det A = 2 \cdot 1 - (-1) \cdot 1 = 3$, so $A$ makes every area three times bigger. That is also where the $\tfrac{1}{3}$ in its inverse comes from, since undoing $A$ has to shrink areas back. A rotation, a shear and a reflection keep areas the same, and a projection flattens the square into a line segment with no area at all, so $\det P = \tfrac{1}{25}(4 \cdot 1 - 2 \cdot 2) = 0$.
 
-![Three panels with the unit square as a dashed outline. A turns it into a parallelogram of area 3, a rotation keeps area 1, and the projection P flattens it into a line segment with area 0](./figures/determinant.svg "The determinant is how much a matrix scales areas. When it is 0, the plane has been squashed flat.")
+<figure>
+<div class="linear-maps">
+<linear-map heading="A" matrix="2,-1,1,1" square area view="-1.4,2.4,-0.6,2.4" label="A turning the unit square into a parallelogram of area 3"></linear-map>
+<linear-map heading="rotation" angle="30" square area view="-1.4,2.4,-0.6,2.4" label="A rotation by 30° keeping the area at 1"></linear-map>
+<linear-map heading="projection P" matrix="0.8,0.4,0.4,0.2" square area view="-1.4,2.4,-0.6,2.4" label="The projection P flattening the square into a line segment of area 0"></linear-map>
+</div>
+<figcaption>The determinant is how much a matrix scales areas. When it is 0, the plane has been squashed flat.</figcaption>
+</figure>
 
 Simply put, a determinant of 0 means the plane has been squashed flat, and any other value means it hasn't. So for a square matrix:
 

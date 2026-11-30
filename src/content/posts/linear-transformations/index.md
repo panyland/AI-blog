@@ -22,7 +22,14 @@ A transformation is a rule $T$ that takes a vector and returns another vector. T
 
 All of those moves have something in common. The origin stays where it is, and the grid lines stay straight, parallel and evenly spaced, even when the squares become slanted boxes. Transformations like this are called linear. But not every transformation is linear as you can see from the figure below.
 
-![Three panels of a transformed grid. Linear: the grid is slanted but its lines stay straight, parallel and evenly spaced, and the origin stays put. Shift: the grid is unchanged but the origin has moved to (1, 0.5). Bend: the horizontal grid lines become parabolas](./figures/linear-vs-not.svg "A linear transformation keeps the origin fixed and the grid lines straight, parallel and evenly spaced. A shift moves the origin, and a bend curves the lines.")
+<figure>
+<div class="linear-maps">
+<linear-map heading="linear" matrix="1,0.5,0.3,1" view="-2.5,2.5,-2.5,2.5" origin label="A linear map: the grid slants but stays straight, parallel and evenly spaced, and the origin stays put"></linear-map>
+<linear-map heading="shift: not linear" shift="1,0.5" view="-2.5,2.5,-2.5,2.5" origin label="A shift: the grid moves as a whole and the origin moves to (1, 0.5)"></linear-map>
+<linear-map heading="bend: not linear" bend="0.25" view="-2.5,2.5,-2.5,2.5" origin label="A bend: the horizontal grid lines curve into parabolas"></linear-map>
+</div>
+<figcaption>A linear transformation keeps the origin fixed and the grid lines straight, parallel and evenly spaced. A shift moves the origin, and a bend curves the lines.</figcaption>
+</figure>
 
 So, what does linear mean in mathematical terms? A transformation is linear when it keeps the two basic operations from the [vectors post](/posts/vectors/) intact, adding and scaling. For any vectors $\mathbf{u}$, $\mathbf{v}$ and any number $c$:
 
@@ -83,7 +90,13 @@ $$
 
 With the example from the [dot product post](/posts/the-dot-product/), $P(1, 3) = \tfrac{1}{5}(4 + 6, \, 2 + 3) = (2, 1)$, the same shadow as before.
 
-![Left: the unit square rotated by 30°, with (1, 0) landing at (cos 30°, sin 30°) and (0, 1) at (−sin 30°, cos 30°). Right: the line through (2, 1), with the points (1, 3) and (3, −1) both dropping onto (2, 1), and (−1, 2) dropping onto the origin](./figures/rotation-projection.svg "A rotation moves every vector by the same angle. A projection drops every vector onto a line, and many vectors land on the same point.")
+<figure>
+<div class="linear-maps">
+<linear-map heading="rotation by 30°" angle="30" square coords view="-1.8,2.2,-0.6,1.9" label="The unit square rotating by 30°, with (1, 0) moving to (cos 30°, sin 30°) and (0, 1) to (−sin 30°, cos 30°)"></linear-map>
+<linear-map heading="projection onto the line through (2, 1)" matrix="0.8,0.4,0.4,0.2" lines="2,1" points="1,3,,red; 3,-1,,red; -1,2,,red" no-basis view="-1.6,3.6,-1.4,3.4" label="Points dropping onto the line through (2, 1): (1, 3) and (3, −1) both land on (2, 1), and (−1, 2) lands on the origin"></linear-map>
+</div>
+<figcaption>A rotation moves every vector by the same angle. A projection drops every vector onto a line, and many vectors land on the same point.</figcaption>
+</figure>
 
 A projection is different from the others in one important way. It flattens the whole plane onto a line, so many vectors land on the same point. For example, $(1, 3)$ and $(3, -1)$ both go to $(2, 1)$. Once that has happened, there is no way to tell which one it came from. A rotation, a reflection, a shear or a scaling by non-zero numbers can always be undone, but a projection can't.
 
@@ -113,7 +126,13 @@ $$
 
 So in general $AB \neq BA$, unlike with ordinary numbers. The picture shows why, since rotating a square and then shearing it is not the same as shearing it and then rotating it.
 
-![Three panels with the unit square. Before: the square with arrows (1, 0) and (0, 1). Rotate then shear (AB): the arrows end at (1, 1) and (−1, 0). Shear then rotate (BA): the arrows end at (0, 1) and (−1, 1)](./figures/composition-order.svg "The same two transformations in a different order give a different result, so AB and BA are different matrices.")
+<figure>
+<div class="linear-maps">
+<linear-map heading="rotate, then shear: AB" steps="rot 90; 1,1,0,1" square view="-1.6,1.8,-1.3,2.3" label="The unit square rotated by 90° and then sheared, ending with arrows at (1, 1) and (−1, 0)"></linear-map>
+<linear-map heading="shear, then rotate: BA" steps="1,1,0,1; rot 90" square view="-1.6,1.8,-1.3,2.3" label="The unit square sheared and then rotated by 90°, ending with arrows at (0, 1) and (−1, 1)"></linear-map>
+</div>
+<figcaption>The same two transformations in a different order give a different result, so AB and BA are different matrices.</figcaption>
+</figure>
 
 On the other hand, $(AB)C = A(BC)$, because both mean "first $C$, then $B$, then $A$", so the grouping doesn't matter. And the identity matrix changes nothing on either side, $AI = IA = A$.
 

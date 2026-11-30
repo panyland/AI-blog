@@ -60,7 +60,12 @@ By the column view, multiplying $A$ by $(1, 0)$ takes 1 times the first column a
 
 Every other vector follows from these two. The vector $\mathbf{x} = (1, 2)$ is 1 step along $(1, 0)$ and 2 steps along $(0, 1)$, so after the move it is 1 step along $(2, 1)$ and 2 steps along $(-1, 1)$. That gives $A\mathbf{x} = (2, 1) + 2 \cdot (-1, 1) = (0, 3)$. The whole grid moves the same way. The grid lines stay straight, parallel and evenly spaced, but the squares become slanted boxes.
 
-![Left: the standard grid with arrows (1, 0), (0, 1) and x = (1, 2). Right: the grid after multiplying by A, where (1, 0) has moved to (2, 1), (0, 1) to (−1, 1), and x to (0, 3)](./figures/matrix-columns.svg "The columns of A are where (1, 0) and (0, 1) land. Every other vector, like x, moves along with them.")
+<figure>
+<div class="linear-maps single">
+<linear-map matrix="2,-1,1,1" view="-2.6,3.4,-0.6,3.6" vectors="1,2,x" coords label="The plane morphing under A: (1, 0) moves to (2, 1), (0, 1) to (−1, 1), and x = (1, 2) to (0, 3), with the grid lines moving along"></linear-map>
+</div>
+<figcaption>The columns of A are where (1, 0) and (0, 1) land. Every other vector, like x, moves along with them.</figcaption>
+</figure>
 
 This makes it easy to read a matrix at a glance. Look at the two columns, picture the two axis arrows moving there, and the rest of the plane follows. Some simple examples:
 
@@ -73,7 +78,15 @@ $$
 
 The first stretches the plane to twice its width along $x$ and leaves $y$ as it is. The second rotates every vector by 90° counterclockwise, because $(1, 0)$ goes to $(0, 1)$ and $(0, 1)$ goes to $(-1, 0)$. The third flips the plane upside down across the $x$ axis. The fourth is a shear, where $(1, 0)$ stays where it is but $(0, 1)$ tilts to $(1, 1)$, so the square leans to the right.
 
-![Four panels, each showing the unit square as a dashed outline and its image as a shaded shape: stretched to width 2, rotated 90° to the left, flipped below the x axis, and sheared into a parallelogram leaning right](./figures/matrix-examples.svg "Stretch, rotation, flip and shear. The arrows are the columns of each matrix: where (1, 0) and (0, 1) land.")
+<figure>
+<div class="linear-maps">
+<linear-map heading="stretch" matrix="2,0,0,1" view="-1.6,2.4,-1.6,2.4" square label="The unit square stretching to width 2"></linear-map>
+<linear-map heading="rotation by 90°" matrix="0,-1,1,0" angle="90" view="-1.6,2.4,-1.6,2.4" square label="The unit square rotating 90° counterclockwise"></linear-map>
+<linear-map heading="flip" matrix="1,0,0,-1" view="-1.6,2.4,-1.6,2.4" square label="The unit square flipping below the x axis"></linear-map>
+<linear-map heading="shear" matrix="1,1,0,1" view="-1.6,2.4,-1.6,2.4" square label="The unit square shearing into a parallelogram leaning right"></linear-map>
+</div>
+<figcaption>Stretch, rotation, flip and shear. The arrows are the columns of each matrix: where (1, 0) and (0, 1) land.</figcaption>
+</figure>
 
 The matrix with columns $(1, 0)$ and $(0, 1)$ moves nothing, so every vector stays where it is. It is called the identity matrix and written $I$:
 
