@@ -12,6 +12,7 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI.
 - Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
+- Every mention of an earlier post links to it inline, e.g. "the [vectors post](/posts/vectors/)".
 - Never talk about what comes next: no "What comes next" section, no teasers for the next post.
 
 ## Habits from the author's own writing
