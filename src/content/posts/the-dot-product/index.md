@@ -46,7 +46,7 @@ Lengths are never negative, so the sign of the dot product comes from $\cos \the
 
 ![Three panels with a = (2, 1) and a second vector b: at 45° the dot product is 5, at 90° it is 0, and at 127° it is −3](./figures/dot-product-angle.svg "The sign of the dot product tells whether two vectors point the same way, sideways or opposite ways.")
 
-The formula also fits the length from the [vectors post](/posts/vectors/). A vector makes an angle of 0° with itself, so $\mathbf{a} \cdot \mathbf{a} = \|\mathbf{a}\|^2$, and indeed $(3, 4) \cdot (3, 4) = 9 + 16 = 25 = 5^2$.
+The formula also fits the length from the [vectors note](/posts/vectors/). A vector makes an angle of 0° with itself, so $\mathbf{a} \cdot \mathbf{a} = \|\mathbf{a}\|^2$, and indeed $(3, 4) \cdot (3, 4) = 9 + 16 = 25 = 5^2$.
 
 The angle is what makes the dot product useful, because it works in any number of dimensions. Nobody can draw the angle between two vectors with 100 components, but the dot product and the lengths can still be calculated, and $\cos \theta$ follows from them.
 
@@ -86,7 +86,7 @@ It is always between $-1$ and 1, and it only depends on the direction of the vec
 
 A and D get the highest possible score, 1, because they point in exactly the same direction. B is equally similar to A and D, and C is clearly different from A. Listening hours can't be negative, so here the cosine similarity stays between 0 and 1. With data that can be negative, a value near $-1$ means opposite behaviour.
 
-Compare this to the distance between points from the [vectors post](/posts/vectors/). The distance between A and D is $\|(6, 2) - (18, 6)\| = \sqrt{12^2 + 4^2} \approx 12.6$, more than the distance between A and C, which is about 6.4. Distance says A is more like C than like D, so it measures how far apart the numbers are, while cosine similarity measures whether they have the same pattern. Which one is right depends on the question, and for taste the pattern matters more than the amount.
+Compare this to the distance between points from the [vectors note](/posts/vectors/). The distance between A and D is $\|(6, 2) - (18, 6)\| = \sqrt{12^2 + 4^2} \approx 12.6$, more than the distance between A and C, which is about 6.4. Distance says A is more like C than like D, so it measures how far apart the numbers are, while cosine similarity measures whether they have the same pattern. Which one is right depends on the question, and for taste the pattern matters more than the amount.
 
 ## Projection
 

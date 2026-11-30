@@ -26,7 +26,7 @@ $$
 
 Matrices are written with capital letters, and the number in row $i$ and column $j$ is written $a_{ij}$. In the matrix above, $a_{12} = 2$ and $a_{31} = 3$. A matrix with as many rows as columns is called square.
 
-Each row of a matrix is a vector, and so is each column. The matrix $A$ has three rows with 2 components each, and two columns with 3 components each. The table of houses in the [vectors post](/posts/vectors/) is a matrix too. It has 5 rows, one per house, and 3 columns, one per feature, so it is a $5 \times 3$ matrix.
+Each row of a matrix is a vector, and so is each column. The matrix $A$ has three rows with 2 components each, and two columns with 3 components each. The table of houses in the [vectors note](/posts/vectors/) is a matrix too. It has 5 rows, one per house, and 3 columns, one per feature, so it is a $5 \times 3$ matrix.
 
 ## Matrix times vector
 
@@ -38,7 +38,7 @@ $$
 
 A dot product needs two vectors of the same length, so the vector must have as many components as the matrix has columns. The result gets one component per row. So an $m \times n$ matrix takes a vector with $n$ components and returns a vector with $m$ components, and the $3 \times 2$ matrix above turns 2D vectors into 3D vectors.
 
-The rows also connect to the projection section of the [dot product post](/posts/the-dot-product/#projection). If every row is a unit vector, each component of the result is the length of the shadow of the vector along one row. Simply put, a matrix like that measures the vector along several directions at once, and returns one number per direction.
+The rows also connect to the projection section of the [dot product note](/posts/the-dot-product/#projection). If every row is a unit vector, each component of the result is the length of the shadow of the vector along one row. Simply put, a matrix like that measures the vector along several directions at once, and returns one number per direction.
 
 The same product can be read by columns instead of rows. Multiplying $A$ by $(2, 1)$ is the same as taking 2 times the first column and adding 1 times the second column:
 
@@ -46,7 +46,7 @@ $$
 2 \begin{pmatrix} 1 \\ 0 \\ 3 \end{pmatrix} + 1 \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \\ 5 \end{pmatrix}
 $$
 
-This works for any matrix, and the components of the vector tell how much of each column to take. A sum of scaled vectors like this is called a linear combination, and it only uses the two operations from the [vectors post](/posts/vectors/), scaling and adding. Both readings give the same numbers. The row view is how the product is usually calculated, and the column view is what makes the geometry easy to see.
+This works for any matrix, and the components of the vector tell how much of each column to take. A sum of scaled vectors like this is called a linear combination, and it only uses the two operations from the [vectors note](/posts/vectors/), scaling and adding. Both readings give the same numbers. The row view is how the product is usually calculated, and the column view is what makes the geometry easy to see.
 
 ## The geometric view
 

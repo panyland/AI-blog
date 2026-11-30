@@ -44,18 +44,18 @@ $$
 
 ## Vectors in, numbers or vectors out
 
-Inputs and outputs don't have to be single numbers. Many useful functions take a vector and return a number. The length $\|\mathbf{v}\|$ from the [vectors post](/posts/vectors/) is one, and so is the dot product $\mathbf{w} \cdot \mathbf{v}$ with a fixed vector $\mathbf{w}$, from the [dot product post](/posts/the-dot-product/). Both take a whole vector in and give back one number.
+Inputs and outputs don't have to be single numbers. Many useful functions take a vector and return a number. The length $\|\mathbf{v}\|$ from the [vectors note](/posts/vectors/) is one, and so is the dot product $\mathbf{w} \cdot \mathbf{v}$ with a fixed vector $\mathbf{w}$, from the [dot product note](/posts/the-dot-product/). Both take a whole vector in and give back one number.
 
-Functions can also take a vector and return a vector. Every transformation in the [linear transformations post](/posts/linear-transformations/) was a function like that, with a vector in $\mathbb{R}^2$ going in and a vector in $\mathbb{R}^2$ coming out. The linear ones are a special, very well-behaved kind of function, the kind that keeps adding and scaling intact. The shift and the bend from the same post were functions too, just not linear ones.
+Functions can also take a vector and return a vector. Every transformation in the [linear transformations note](/posts/linear-transformations/) was a function like that, with a vector in $\mathbb{R}^2$ going in and a vector in $\mathbb{R}^2$ coming out. The linear ones are a special, very well-behaved kind of function, the kind that keeps adding and scaling intact. The shift and the bend from the same note were functions too, just not linear ones.
 
 To say which kind of input and output a function has, an arrow is often used. A function from $\mathbb{R}^n$ to $\mathbb{R}^m$, written $f: \mathbb{R}^n \to \mathbb{R}^m$, takes vectors with $n$ components and returns vectors with $m$ components. The length of a 3D vector is a function $\mathbb{R}^3 \to \mathbb{R}$, and a $3 \times 2$ matrix is a function $\mathbb{R}^2 \to \mathbb{R}^3$.
 
 ## One after another, and undoing
 
-Two functions can be applied one after the other, which is called composition. First apply $g$ to $x$, then apply $f$ to the result, and the combined function is written $f(g(x))$. As with the matrix product $AB$ in the [linear transformations post](/posts/linear-transformations/), it is read from the inside out, so $g$ acts first.
+Two functions can be applied one after the other, which is called composition. First apply $g$ to $x$, then apply $f$ to the result, and the combined function is written $f(g(x))$. As with the matrix product $AB$ in the [linear transformations note](/posts/linear-transformations/), it is read from the inside out, so $g$ acts first.
 
 The order matters here too. With $g(x) = x + 1$ and $f(x) = x^2$, adding first and squaring after turns 2 into $f(g(2)) = 3^2 = 9$. Squaring first and adding after turns it into $g(f(2)) = 4 + 1 = 5$.
 
-Some functions can also be undone. The inverse of $f$, written $f^{-1}$, takes each output back to the input it came from, so $f^{-1}(f(x)) = x$, just as $A^{-1}$ undid $A$ in the [Ax = b post](/posts/solving-ax-b/). The exponential and the logarithm are inverses of each other, which is why their graphs are mirror images across the line $y = x$, because swapping input and output swaps the two axes.
+Some functions can also be undone. The inverse of $f$, written $f^{-1}$, takes each output back to the input it came from, so $f^{-1}(f(x)) = x$, just as $A^{-1}$ undid $A$ in the [Ax = b note](/posts/solving-ax-b/). The exponential and the logarithm are inverses of each other, which is why their graphs are mirror images across the line $y = x$, because swapping input and output swaps the two axes.
 
 Not every function has an inverse, for the same reason a projection didn't. The function $x^2$ turns both 2 and $-2$ into 4, so given the output 4 there is no way to tell which input it came from. Simply put, a function can only be undone if no two inputs share an output.

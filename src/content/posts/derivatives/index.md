@@ -66,7 +66,7 @@ $$
 \frac{d}{dx} x^n = n x^{n-1}
 $$
 
-So the derivative of $x^2$ is $2x$, as above, the derivative of $x^3$ is $3x^2$, and the derivative of $x$ is 1, the slope of the line $y = x$. A constant doesn't change at all, so its derivative is 0. The exponential $e^x$ from the [previous post](/posts/functions/) has a special derivative. Its derivative is $e^x$ itself, so at every point the slope of its graph equals its height.
+So the derivative of $x^2$ is $2x$, as above, the derivative of $x^3$ is $3x^2$, and the derivative of $x$ is 1, the slope of the line $y = x$. A constant doesn't change at all, so its derivative is 0. The exponential $e^x$ from the [previous note](/posts/functions/) has a special derivative. Its derivative is $e^x$ itself, so at every point the slope of its graph equals its height.
 
 Two more rules make it possible to combine these. The derivative of a sum is the sum of the derivatives, and multiplying a function by a number multiplies its derivative by the same number:
 
@@ -77,7 +77,7 @@ $$
 \end{aligned}
 $$
 
-These are exactly the two rules from the [linear transformations post](/posts/linear-transformations/), only for functions instead of vectors. So taking the derivative is itself a linear operation. In practice this means a function can be split into pieces, each piece differentiated on its own, and the results added back up. For example, the derivative of $3x^2 + 5x - 2$ is $3 \cdot 2x + 5 \cdot 1 - 0 = 6x + 5$.
+These are exactly the two rules from the [linear transformations note](/posts/linear-transformations/), only for functions instead of vectors. So taking the derivative is itself a linear operation. In practice this means a function can be split into pieces, each piece differentiated on its own, and the results added back up. For example, the derivative of $3x^2 + 5x - 2$ is $3 \cdot 2x + 5 \cdot 1 - 0 = 6x + 5$.
 
 ## What the derivative tells
 

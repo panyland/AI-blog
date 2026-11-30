@@ -18,7 +18,7 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-A transformation is a rule $T$ that takes a vector and returns another vector. The [matrices post](/posts/matrices/) already showed several of them. Multiplying by a $2 \times 2$ matrix stretched, rotated, flipped or sheared the plane, and every arrow moved to a new place.
+A transformation is a rule $T$ that takes a vector and returns another vector. The [matrices note](/posts/matrices/) already showed several of them. Multiplying by a $2 \times 2$ matrix stretched, rotated, flipped or sheared the plane, and every arrow moved to a new place.
 
 All of those moves have something in common. The origin stays where it is, and the grid lines stay straight, parallel and evenly spaced, even when the squares become slanted boxes. Transformations like this are called linear. But not every transformation is linear as you can see from the figure below.
 
@@ -31,7 +31,7 @@ All of those moves have something in common. The origin stays where it is, and t
 <figcaption>A linear transformation keeps the origin fixed and the grid lines straight, parallel and evenly spaced. A shift moves the origin, and a bend curves the lines.</figcaption>
 </figure>
 
-So, what does linear mean in mathematical terms? A transformation is linear when it keeps the two basic operations from the [vectors post](/posts/vectors/) intact, adding and scaling. For any vectors $\mathbf{u}$, $\mathbf{v}$ and any number $c$:
+So, what does linear mean in mathematical terms? A transformation is linear when it keeps the two basic operations from the [vectors note](/posts/vectors/) intact, adding and scaling. For any vectors $\mathbf{u}$, $\mathbf{v}$ and any number $c$:
 
 $$
 \begin{aligned}
@@ -52,11 +52,11 @@ $$
 T(\mathbf{x}) = x_1 \, T(1, 0) + x_2 \, T(0, 1)
 $$
 
-This is exactly the column view from the [matrices post](/posts/matrices/), with $T(1, 0)$ and $T(0, 1)$ as the columns of a matrix multiplied by $\mathbf{x}$. So a linear transformation is completely fixed by where it sends the axis directions, and the matrix is just those landing points written as columns. The same holds in any dimension, with one column per axis.
+This is exactly the column view from the [matrices note](/posts/matrices/), with $T(1, 0)$ and $T(0, 1)$ as the columns of a matrix multiplied by $\mathbf{x}$. So a linear transformation is completely fixed by where it sends the axis directions, and the matrix is just those landing points written as columns. The same holds in any dimension, with one column per axis.
 
 ## The main kinds
 
-The [matrices post](/posts/matrices/) showed a stretch, a 90° rotation, a flip and a shear. Each of them is one member of a larger family, and each matrix can be built the same way. Decide where $(1, 0)$ and $(0, 1)$ should land, and write those as columns.
+The [matrices note](/posts/matrices/) showed a stretch, a 90° rotation, a flip and a shear. Each of them is one member of a larger family, and each matrix can be built the same way. Decide where $(1, 0)$ and $(0, 1)$ should land, and write those as columns.
 
 **Scaling.** A matrix with numbers only on the diagonal (from the top left to the bottom right) is called a diagonal matrix. It scales each axis separately:
 
@@ -72,7 +72,7 @@ $$
 R_\theta = \begin{pmatrix} \cos \theta & -\sin \theta \\ \sin \theta & \cos \theta \end{pmatrix}
 $$
 
-With $\theta = 90°$, $\cos \theta = 0$ and $\sin \theta = 1$, which gives the rotation matrix from the [matrices post](/posts/matrices/). A rotation keeps every length and every angle, so the dot product of two vectors is the same before and after.
+With $\theta = 90°$, $\cos \theta = 0$ and $\sin \theta = 1$, which gives the rotation matrix from the [matrices note](/posts/matrices/). A rotation keeps every length and every angle, so the dot product of two vectors is the same before and after.
 
 **Reflection.** A reflection flips the plane across a line through the origin. Across the $x$ axis, $(0, 1)$ goes to $(0, -1)$. Across the diagonal line $y = x$, the two axis directions swap places, so the matrix swaps the components of every vector:
 
@@ -82,13 +82,13 @@ $$
 
 **Shear.** A shear keeps one axis direction fixed and tilts the other. With $(1, 0)$ fixed and $(0, 1)$ moved to $(k, 1)$, every point slides sideways by $k$ times its height, so points higher up move further.
 
-**Projection.** A projection drops every vector onto a line, like the shadow in the projection section of the [dot product post](/posts/the-dot-product/#projection). For a line along the unit vector $\mathbf{u}$, the shadow of $\mathbf{x}$ has length $\mathbf{u} \cdot \mathbf{x}$ and points along $\mathbf{u}$, so the projection is $P(\mathbf{x}) = (\mathbf{u} \cdot \mathbf{x}) \, \mathbf{u}$. This is linear, so it has a matrix. For the line through $(2, 1)$, $\mathbf{u} = (2, 1)/\sqrt{5}$, and the axis directions land at $\tfrac{2}{5}(2, 1)$ and $\tfrac{1}{5}(2, 1)$:
+**Projection.** A projection drops every vector onto a line, like the shadow in the projection section of the [dot product note](/posts/the-dot-product/#projection). For a line along the unit vector $\mathbf{u}$, the shadow of $\mathbf{x}$ has length $\mathbf{u} \cdot \mathbf{x}$ and points along $\mathbf{u}$, so the projection is $P(\mathbf{x}) = (\mathbf{u} \cdot \mathbf{x}) \, \mathbf{u}$. This is linear, so it has a matrix. For the line through $(2, 1)$, $\mathbf{u} = (2, 1)/\sqrt{5}$, and the axis directions land at $\tfrac{2}{5}(2, 1)$ and $\tfrac{1}{5}(2, 1)$:
 
 $$
 P = \frac{1}{5} \begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}
 $$
 
-With the example from the [dot product post](/posts/the-dot-product/), $P(1, 3) = \tfrac{1}{5}(4 + 6, \, 2 + 3) = (2, 1)$, the same shadow as before.
+With the example from the [dot product note](/posts/the-dot-product/), $P(1, 3) = \tfrac{1}{5}(4 + 6, \, 2 + 3) = (2, 1)$, the same shadow as before.
 
 <figure>
 <div class="linear-maps">
@@ -110,7 +110,7 @@ $$
 (AB)_{ij} = \text{row } i \text{ of } A \;\cdot\; \text{column } j \text{ of } B
 $$
 
-For example, take the 90° rotation $B$ and the shear $A$ from the [matrices post](/posts/matrices/):
+For example, take the 90° rotation $B$ and the shear $A$ from the [matrices note](/posts/matrices/):
 
 $$
 AB = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 \cdot 0 + 1 \cdot 1 & 1 \cdot (-1) + 1 \cdot 0 \\ 0 \cdot 0 + 1 \cdot 1 & 0 \cdot (-1) + 1 \cdot 0 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 1 & 0 \end{pmatrix}

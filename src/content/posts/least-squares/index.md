@@ -18,7 +18,7 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-The [previous post](/posts/solving-ax-b/) ended with the most common case in practice. There are more equations than unknowns, and almost never an exact solution. Least squares is the answer to that situation. If no $\mathbf{x}$ makes $A\mathbf{x}$ equal to $\mathbf{b}$, take the $\mathbf{x}$ that makes $A\mathbf{x}$ as close to $\mathbf{b}$ as possible.
+The [previous note](/posts/solving-ax-b/) ended with the most common case in practice. There are more equations than unknowns, and almost never an exact solution. Least squares is the answer to that situation. If no $\mathbf{x}$ makes $A\mathbf{x}$ equal to $\mathbf{b}$, take the $\mathbf{x}$ that makes $A\mathbf{x}$ as close to $\mathbf{b}$ as possible.
 
 Take four data points, $(0, 1)$, $(1, 2)$, $(2, 2)$ and $(3, 4)$, and look for a straight line $y = c + m t$ through them. The line has two unknowns, the intercept $c$ and the slope $m$, and each point gives one equation. For the point $(2, 2)$, for example, the line should give $c + 2m = 2$. All four equations together form a system $A\mathbf{x} = \mathbf{b}$:
 
@@ -30,7 +30,7 @@ Each row of $A$ is one point, with a 1 for the intercept and the point's $t$ for
 
 ## What closest means
 
-For any choice of $\mathbf{x}$, the vector $A\mathbf{x}$ holds the four $y$ values the line gives, and $A\mathbf{x} - \mathbf{b}$ holds the four misses, one per point. The best line makes this error vector as short as possible. Its length comes from the [vectors post](/posts/vectors/), and squaring it gets rid of the square root without changing which line is best:
+For any choice of $\mathbf{x}$, the vector $A\mathbf{x}$ holds the four $y$ values the line gives, and $A\mathbf{x} - \mathbf{b}$ holds the four misses, one per point. The best line makes this error vector as short as possible. Its length comes from the [vectors note](/posts/vectors/), and squaring it gets rid of the square root without changing which line is best:
 
 $$
 \|A\mathbf{x} - \mathbf{b}\|^2 = (c - 1)^2 + (c + m - 2)^2 + (c + 2m - 2)^2 + (c + 3m - 4)^2
@@ -44,9 +44,9 @@ So the goal is to make the sum of the squared misses as small as possible, which
 
 So, how can the best $\mathbf{x}$ be found without trying every line? The answer is easier to see in the space where $\mathbf{b}$ lives.
 
-$\mathbf{b}$ has four components, so it is a point in 4D. $A\mathbf{x}$ is a point in the same space, but it can't go just anywhere. By the column view from the [matrices post](/posts/matrices/), $A\mathbf{x}$ is always a combination of the two columns of $A$, and all such combinations form a flat plane through the origin. Changing $c$ and $m$ moves $A\mathbf{x}$ around on that plane, but never off it. $\mathbf{b}$ is off the plane, which is exactly why there is no exact solution.
+$\mathbf{b}$ has four components, so it is a point in 4D. $A\mathbf{x}$ is a point in the same space, but it can't go just anywhere. By the column view from the [matrices note](/posts/matrices/), $A\mathbf{x}$ is always a combination of the two columns of $A$, and all such combinations form a flat plane through the origin. Changing $c$ and $m$ moves $A\mathbf{x}$ around on that plane, but never off it. $\mathbf{b}$ is off the plane, which is exactly why there is no exact solution.
 
-The question then becomes which point on the plane is closest to $\mathbf{b}$. The answer is the projection from the [dot product post](/posts/the-dot-product/#projection), now onto a plane and not a line. Drop $\mathbf{b}$ straight down onto the plane, and the point where it lands is $A\hat{\mathbf{x}}$. Any other point on the plane is further away, because going sideways from the foot of a right angle only adds distance, as in Pythagoras.
+The question then becomes which point on the plane is closest to $\mathbf{b}$. The answer is the projection from the [dot product note](/posts/the-dot-product/#projection), now onto a plane and not a line. Drop $\mathbf{b}$ straight down onto the plane, and the point where it lands is $A\hat{\mathbf{x}}$. Any other point on the plane is further away, because going sideways from the foot of a right angle only adds distance, as in Pythagoras.
 
 ![A shaded plane of every possible Ax, the vector b pointing up out of the plane, and its projection Ax-hat on the plane. A dashed error line drops from b to Ax-hat at a right angle](./figures/projection-plane.svg "Ax can only reach the plane built from the columns of A. The closest point to b is its projection onto that plane, and the error is perpendicular to the plane.")
 
@@ -54,7 +54,7 @@ The figure is drawn in 3D, because 4D can't be drawn. Nothing in the argument de
 
 ## The normal equations
 
-The right angle is what pins down $\hat{\mathbf{x}}$. The error $\mathbf{b} - A\hat{\mathbf{x}}$ is perpendicular to the plane, so it is perpendicular to both columns of $A$, and by the [dot product post](/posts/the-dot-product/), perpendicular means the dot product is zero. That gives one equation per column.
+The right angle is what pins down $\hat{\mathbf{x}}$. The error $\mathbf{b} - A\hat{\mathbf{x}}$ is perpendicular to the plane, so it is perpendicular to both columns of $A$, and by the [dot product note](/posts/the-dot-product/), perpendicular means the dot product is zero. That gives one equation per column.
 
 These equations are usually written with the transpose of $A$, written $A^T$, which is $A$ with its rows and columns swapped. The rows of $A^T$ are the columns of $A$, so $A^T$ times a vector takes the dot product of every column of $A$ with that vector. Setting all of them to zero, and moving terms around, gives the normal equations:
 
