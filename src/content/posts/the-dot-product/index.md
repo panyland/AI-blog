@@ -1,6 +1,7 @@
 ---
 title: "The Dot Product"
 date: 2026-11-29
+order: 2
 description: ""
 tags: []
 stage: foundations

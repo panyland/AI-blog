@@ -10,11 +10,11 @@ export function stageOf(post: Post): { stage: Stage; index: number } | undefined
   return index < 0 ? undefined : { stage: STAGES[index], index };
 }
 
-/** Posts in a stage, oldest first: the order to read them in. */
+/** Posts in a stage, in writing order: the order to read them in. */
 export function postsInStage(posts: Post[], slug: StageSlug): Post[] {
   return posts
     .filter((post) => post.data.stage === slug)
-    .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+    .sort((a, b) => a.data.order - b.data.order);
 }
 
 /** The note to read after this one: the next in its stage, else the first of the next stage that has any. */

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage: npm run new "My post title" [-- --tags ml,math] [--stage optimization]
-import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -38,9 +38,14 @@ if (existsSync(file)) {
 }
 
 const date = new Date().toISOString().slice(0, 10);
+// Posts are read in the order they are written: the new one goes after every existing post.
+const postsDir = join('src', 'content', 'posts');
+const order = 1 + Math.max(0, ...readdirSync(postsDir).map((d) => join(postsDir, d, 'index.md')).filter(existsSync)
+  .map((f) => Number(readFileSync(f, 'utf8').match(/^order: (\d+)$/m)?.[1] ?? 0)));
 const frontmatter = `---
 title: ${JSON.stringify(title)}
 date: ${date}
+order: ${order}
 description: ""
 tags: [${tags.join(', ')}]
 ${stage ? `stage: ${stage}\n` : ''}draft: true

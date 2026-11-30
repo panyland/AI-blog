@@ -1,6 +1,7 @@
 ---
 title: "Vectors"
 date: 2026-10-28
+order: 1
 description: ""
 tags: []
 stage: foundations
