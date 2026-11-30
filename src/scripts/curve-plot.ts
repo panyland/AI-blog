@@ -5,6 +5,8 @@
 //                   secant turns into the tangent; the run h and rise are drawn, and the slope is shown live
 //   mode="slide"    the tangent line slides along the curve from x = from to x = to and back, with its slope
 //   mode="zoom"     the view zooms in on (a, f(a)) until the curve looks like a straight line
+//   mode="strips"   the area under the curve from x = from to x = to, filled with n rectangles (each as
+//                   tall as the curve at its left edge), as n doubles from 2 up to the given n
 //
 // Attributes:
 //   fn="x*x"        the function, as a JavaScript expression in x (Math functions may be used: Math.exp(x))
@@ -14,6 +16,7 @@
 //   h="2"           the starting h (secant)
 //   from="0" to="4" the range the tangent slides over (slide)
 //   zoom="20"       how far to zoom in (zoom)
+//   n="64"          the most rectangles (strips)
 //   heading="..."   a small title above the figure
 //   label="..."     accessible description (role="img")
 //
@@ -147,6 +150,26 @@ class CurvePlot extends HTMLElement {
     this.drawAxes(this.mode !== 'zoom');
     if (this.mode === 'zoom') this.line(a, this.f(a), this.df(a), { stroke: RED, 'stroke-width': 1.5, 'stroke-dasharray': '6 5' });
 
+    let area = 0;
+    let strips = 0;
+    if (this.mode === 'strips') {
+      const from = Number(this.getAttribute('from') ?? 0);
+      const to = Number(this.getAttribute('to') ?? 1);
+      // Double the count in steps, so each stage is visible for a moment.
+      const steps = Math.log2(Number(this.getAttribute('n') ?? 64));
+      strips = 2 ** Math.round(1 + s * (steps - 1));
+      const w = (to - from) / strips;
+      for (let i = 0; i < strips; i++) {
+        const x = from + i * w;
+        const hgt = this.f(x);
+        area += hgt * w;
+        const [ax, ay] = this.px(x, hgt);
+        const [bx, by] = this.px(x + w, 0);
+        this.layer.append(el('rect', { x: ax, y: Math.min(ay, by), width: bx - ax, height: Math.abs(by - ay),
+          fill: '#f4c430', 'fill-opacity': 0.5, stroke: '#c9a21f', 'stroke-width': strips > 64 ? 0 : strips > 32 ? 0.4 : 1 }));
+      }
+    }
+
     // The curve, sampled densely enough to look smooth.
     const [x0, x1] = this.view;
     let d = '';
@@ -172,6 +195,8 @@ class CurvePlot extends HTMLElement {
       this.dot(a, fa, INK);
       this.dot(a + h, fb, RED);
       this.readout.textContent = `h = ${fmt(h, h < 0.01 ? 3 : 2)}    slope = ${fmt(slope, h < 0.01 ? 3 : 2)}`;
+    } else if (this.mode === 'strips') {
+      this.readout.textContent = `${strips} strips    total area = ${area.toFixed(4)}`;
     } else if (this.mode === 'slide') {
       const from = Number(this.getAttribute('from') ?? x0);
       const to = Number(this.getAttribute('to') ?? x1);
