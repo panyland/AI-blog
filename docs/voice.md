@@ -9,6 +9,7 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Every sentence should carry information. Keep sentences clear, but don't chain many very short ones: join closely related statements with commas, colons, "and", "so" or "but" so the text flows.
 - Not first person: no "I". Use plain statements, or "you" when talking to the reader.
 - Concrete examples over abstract explanation.
+- Don't reach for everyday toy examples (coffee shop bills, shopping baskets) by default. Use one only now and then, where it really helps. Mathematical ideas can be explained on their own terms, with plain numbers.
 - Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI.
 - Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
