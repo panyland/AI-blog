@@ -18,15 +18,15 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-One important vector operation that we run into in many applications is the dot product. Algebraically it is calculated as follows: multiply the matching components of two vectors, and add the results up.
+One important vector operation that we run into in many applications is the dot product. Algebraically, it is calculated by multiplying the matching components of two vectors and adding the results up.
 
 $$
 \mathbf{a} \cdot \mathbf{b} = a_1 b_1 + a_2 b_2 + \dots + a_n b_n
 $$
 
-For example, $(2, 1) \cdot (1, 3) = 2 \cdot 1 + 1 \cdot 3 = 5$. Two things follow from the formula: both vectors must have the same number of components, and the result is a single number (a scalar), not a vector.
+For example, $(2, 1) \cdot (1, 3) = 2 \cdot 1 + 1 \cdot 3 = 5$. Two things follow from the formula. Both vectors must have the same number of components, and the result is a single number (a scalar), not a vector.
 
-The calculation itself shows up in everyday data. Buy 2 coffees, 1 sandwich and 3 bananas, with prices 1.50 €, 3.00 € and 0.80 €, and the total cost is the dot product of the quantities and the prices: $(2, 1, 3) \cdot (1.5, 3, 0.8) = 3 + 3 + 2.4 = 8.40$ €. However, the more important part is the geometric intuition, and the idea of the dot product as a measure of similarity between two vectors.
+The calculation itself shows up in everyday data. Buy 2 coffees, 1 sandwich and 3 bananas, with prices 1.50 €, 3.00 € and 0.80 €, and the total cost is the dot product of the quantities and the prices, $(2, 1, 3) \cdot (1.5, 3, 0.8) = 3 + 3 + 2.4 = 8.40$ €. However, the more important part is the geometric intuition, and the idea of the dot product as a measure of similarity between two vectors.
 
 ## The geometric view
 
@@ -52,7 +52,7 @@ The angle is what makes the dot product useful, because it works in any number o
 
 ## Measuring similarity
 
-The geometric view already explains why the dot product measures similarity. Vectors that point the same way have a small angle between them, so $\cos \theta$ is close to 1 and the dot product is large and positive. The formula shows the same thing component by component: each product $a_i b_i$ is large when both vectors have a large value in the same place, so the sum is large when the two vectors are high and low in the same components.
+The geometric view already explains why the dot product measures similarity. Vectors that point the same way have a small angle between them, so $\cos \theta$ is close to 1 and the dot product is large and positive. The formula shows the same thing component by component. Each product $a_i b_i$ is large when both vectors have a large value in the same place, so the sum is large when the two vectors are high and low in the same components.
 
 Take four users of a music service, each described by how many hours a week they listen to rock and to jazz:
 
@@ -86,7 +86,7 @@ It is always between $-1$ and 1, and it only depends on the direction of the vec
 
 A and D get the highest possible score, 1, because they point in exactly the same direction. B is equally similar to A and D, and C is clearly different from A. Listening hours can't be negative, so here the cosine similarity stays between 0 and 1. With data that can be negative, a value near $-1$ means opposite behaviour.
 
-Compare this to the distance between points from the [vectors post](/posts/vectors/). The distance between A and D is $\|(6, 2) - (18, 6)\| = \sqrt{12^2 + 4^2} \approx 12.6$, more than the distance between A and C, which is about 6.4. Distance says A is more like C than like D, so it measures how far apart the numbers are, while cosine similarity measures whether they have the same pattern. Which one is right depends on the question: for taste, the pattern matters more than the amount.
+Compare this to the distance between points from the [vectors post](/posts/vectors/). The distance between A and D is $\|(6, 2) - (18, 6)\| = \sqrt{12^2 + 4^2} \approx 12.6$, more than the distance between A and C, which is about 6.4. Distance says A is more like C than like D, so it measures how far apart the numbers are, while cosine similarity measures whether they have the same pattern. Which one is right depends on the question, and for taste the pattern matters more than the amount.
 
 ## Projection
 
@@ -100,6 +100,6 @@ For example, with $\mathbf{a} = (4, 2)$ and $\mathbf{b} = (1, 3)$, the dot produ
 
 ![Vector a = (4, 2) and vector b = (1, 3), with a dashed line dropping from the tip of b at a right angle onto a, landing at (2, 1); the shadow from the origin to (2, 1) is highlighted](./figures/projection.svg "The projection of b onto a is the shadow of b on the line of a. Here it ends at (2, 1).")
 
-The formula becomes even simpler when $\mathbf{a}$ has length 1 (a unit vector). Then there is nothing to divide by, and the dot product is the length of the shadow. For example, $(1, 0)$ is the unit vector along the $x$ axis, and $(1, 0) \cdot (6, 2) = 6$, which is exactly the first component of $(6, 2)$. So the components of a vector are themselves dot products: each one measures how much of the vector lies along one axis.
+The formula becomes even simpler when $\mathbf{a}$ has length 1 (a unit vector). Then there is nothing to divide by, and the dot product is the length of the shadow. For example, $(1, 0)$ is the unit vector along the $x$ axis, and $(1, 0) \cdot (6, 2) = 6$, which is exactly the first component of $(6, 2)$. So the components of a vector are themselves dot products, each one measuring how much of the vector lies along one axis.
 
-The same works for any direction, not only the axes. In the music data, the unit vector $(0.71, 0.71)$ points along the diagonal, halfway between rock and jazz, and the dot product with it measures how much a user listens in total: $(0.71, 0.71) \cdot (6, 2) \approx 5.7$ for A and $(0.71, 0.71) \cdot (1, 6) \approx 5.0$ for C. Picking a direction and taking dot products with it turns every vector into one number that summarises it along that direction.
+The same works for any direction, not only the axes. In the music data, the unit vector $(0.71, 0.71)$ points along the diagonal, halfway between rock and jazz, and the dot product with it measures how much a user listens in total. It gives $(0.71, 0.71) \cdot (6, 2) \approx 5.7$ for A and $(0.71, 0.71) \cdot (1, 6) \approx 5.0$ for C. Picking a direction and taking dot products with it turns every vector into one number that summarises it along that direction.

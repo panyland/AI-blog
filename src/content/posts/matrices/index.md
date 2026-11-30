@@ -26,7 +26,7 @@ $$
 
 Matrices are written with capital letters, and the number in row $i$ and column $j$ is written $a_{ij}$. In the matrix above, $a_{12} = 2$ and $a_{31} = 3$. A matrix with as many rows as columns is called square.
 
-Each row of a matrix is a vector, and so is each column. The matrix $A$ has three rows with 2 components each, and two columns with 3 components each. The table of houses in the [vectors post](/posts/vectors/) is a matrix too: 5 rows, one per house, and 3 columns, one per feature, so it is a $5 \times 3$ matrix.
+Each row of a matrix is a vector, and so is each column. The matrix $A$ has three rows with 2 components each, and two columns with 3 components each. The table of houses in the [vectors post](/posts/vectors/) is a matrix too. It has 5 rows, one per house, and 3 columns, one per feature, so it is a $5 \times 3$ matrix.
 
 ## Matrix times vector
 
@@ -38,7 +38,7 @@ $$
 
 A dot product needs two vectors of the same length, so the vector must have as many components as the matrix has columns. The result gets one component per row. So an $m \times n$ matrix takes a vector with $n$ components and returns a vector with $m$ components, and the $3 \times 2$ matrix above turns 2D vectors into 3D vectors.
 
-The rows also connect to the [projection](/posts/the-dot-product/#projection) from the dot product post. If every row is a unit vector, each component of the result is the length of the shadow of the vector along one row. Simply put, a matrix like that measures the vector along several directions at once, and returns one number per direction.
+The rows also connect to the projection section of the [dot product post](/posts/the-dot-product/#projection). If every row is a unit vector, each component of the result is the length of the shadow of the vector along one row. Simply put, a matrix like that measures the vector along several directions at once, and returns one number per direction.
 
 The same product can be read by columns instead of rows. Multiplying $A$ by $(2, 1)$ is the same as taking 2 times the first column and adding 1 times the second column:
 
@@ -46,7 +46,7 @@ $$
 2 \begin{pmatrix} 1 \\ 0 \\ 3 \end{pmatrix} + 1 \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \\ 5 \end{pmatrix}
 $$
 
-This works for any matrix: the components of the vector tell how much of each column to take. A sum of scaled vectors like this is called a linear combination, and it only uses the two operations from the vectors post, scaling and adding. Both readings give the same numbers. The row view is how the product is usually calculated, and the column view is what makes the geometry easy to see.
+This works for any matrix, and the components of the vector tell how much of each column to take. A sum of scaled vectors like this is called a linear combination, and it only uses the two operations from the [vectors post](/posts/vectors/), scaling and adding. Both readings give the same numbers. The row view is how the product is usually calculated, and the column view is what makes the geometry easy to see.
 
 ## The geometric view
 
@@ -58,7 +58,7 @@ $$
 
 By the column view, multiplying $A$ by $(1, 0)$ takes 1 times the first column and none of the second, so the result is the first column, $(2, 1)$. In the same way, $(0, 1)$ goes to the second column, $(-1, 1)$. So the columns of a matrix show where the two axis directions land.
 
-Every other vector follows from these two. The vector $\mathbf{x} = (1, 2)$ is 1 step along $(1, 0)$ and 2 steps along $(0, 1)$, so after the move it is 1 step along $(2, 1)$ and 2 steps along $(-1, 1)$: $A\mathbf{x} = (2, 1) + 2 \cdot (-1, 1) = (0, 3)$. The whole grid moves the same way. The grid lines stay straight, parallel and evenly spaced, but the squares become slanted boxes.
+Every other vector follows from these two. The vector $\mathbf{x} = (1, 2)$ is 1 step along $(1, 0)$ and 2 steps along $(0, 1)$, so after the move it is 1 step along $(2, 1)$ and 2 steps along $(-1, 1)$. That gives $A\mathbf{x} = (2, 1) + 2 \cdot (-1, 1) = (0, 3)$. The whole grid moves the same way. The grid lines stay straight, parallel and evenly spaced, but the squares become slanted boxes.
 
 ![Left: the standard grid with arrows (1, 0), (0, 1) and x = (1, 2). Right: the grid after multiplying by A, where (1, 0) has moved to (2, 1), (0, 1) to (−1, 1), and x to (0, 3)](./figures/matrix-columns.svg "The columns of A are where (1, 0) and (0, 1) land. Every other vector, like x, moves along with them.")
 
@@ -71,7 +71,7 @@ $$
 \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}
 $$
 
-The first stretches the plane to twice its width along $x$ and leaves $y$ as it is. The second rotates every vector by 90° counterclockwise, because $(1, 0)$ goes to $(0, 1)$ and $(0, 1)$ goes to $(-1, 0)$. The third flips the plane upside down across the $x$ axis. The fourth is a shear: $(1, 0)$ stays where it is, but $(0, 1)$ tilts to $(1, 1)$, so the square leans to the right.
+The first stretches the plane to twice its width along $x$ and leaves $y$ as it is. The second rotates every vector by 90° counterclockwise, because $(1, 0)$ goes to $(0, 1)$ and $(0, 1)$ goes to $(-1, 0)$. The third flips the plane upside down across the $x$ axis. The fourth is a shear, where $(1, 0)$ stays where it is but $(0, 1)$ tilts to $(1, 1)$, so the square leans to the right.
 
 ![Four panels, each showing the unit square as a dashed outline and its image as a shaded shape: stretched to width 2, rotated 90° to the left, flipped below the x axis, and sheared into a parallelogram leaning right](./figures/matrix-examples.svg "Stretch, rotation, flip and shear. The arrows are the columns of each matrix: where (1, 0) and (0, 1) land.")
 

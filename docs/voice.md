@@ -6,7 +6,8 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 
 - Simple, straightforward, easy to follow.
 - Straight to the point. No fluff, no filler phrases, no warm-up sentences.
-- Every sentence should carry information. Keep sentences clear, but don't chain many very short ones: join closely related statements with commas, colons, "and", "so" or "but" so the text flows.
+- Every sentence should carry information. Keep sentences clear, but don't chain many very short ones: join closely related statements with commas, "and", "so" or "but" so the text flows.
+- Go easy on colons. Use one to introduce a formula, a list or a table, but not as a general way to join two clauses. A full stop or a comma usually reads better.
 - Not first person: no "I". Use plain statements, or "you" when talking to the reader.
 - Concrete examples over abstract explanation.
 - Don't reach for everyday toy examples (coffee shop bills, shopping baskets) by default. Use one only now and then, where it really helps. Mathematical ideas can be explained on their own terms, with plain numbers.
