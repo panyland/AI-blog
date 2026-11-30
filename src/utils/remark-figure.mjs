@@ -18,6 +18,22 @@ export function remarkFigure() {
   };
 }
 
+/**
+ * Prefix site-relative links in posts with the configured base, so posts can link to "/posts/vectors/"
+ * and still work when the site is served from a sub-folder (GitHub Pages project sites).
+ */
+export function remarkBaseLinks(base = '/') {
+  const prefix = base.replace(/\/$/, '');
+  return (tree) => {
+    if (!prefix) return;
+    walk(tree, (node) => {
+      if (node.type === 'link' && node.url.startsWith('/') && !node.url.startsWith('//') && !node.url.startsWith(prefix + '/')) {
+        node.url = prefix + node.url;
+      }
+    });
+  };
+}
+
 const PLACEHOLDER = /\[\[(?:math|table|code|plot|fig)\b[^\]\n]*\]\]/;
 
 /** Fail the build if a published post still has an unfilled /fill placeholder. Drafts may have them. */
