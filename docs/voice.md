@@ -8,10 +8,11 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Straight to the point. No fluff, no filler phrases, no warm-up sentences.
 - Every sentence should carry information. Keep sentences clear, but don't chain many very short ones: join closely related statements with commas, "and", "so" or "but" so the text flows.
 - Go easy on colons. Use one to introduce a formula, a list or a table, but not as a general way to join two clauses. A full stop or a comma usually reads better.
+- Plain sentence structure: subject first, then verb. Avoid clauses as subjects ("Whether X is Y is already decided") and abstract wording like "a degree of belief"; say it the way you would out loud.
 - Not first person: no "I". Use plain statements, or "you" when talking to the reader.
 - Concrete examples over abstract explanation.
 - Don't reach for everyday toy examples (coffee shop bills, shopping baskets) by default. Use one only now and then, where it really helps. Mathematical ideas can be explained on their own terms, with plain numbers.
-- Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI.
+- Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI. Exception: where a second reading matters later (e.g. probability as frequency or as degree of belief), note it briefly in plain words, without school names.
 - Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
 - Every mention of an earlier post links to it inline, and the posts are called notes in the text, e.g. "the [vectors note](/posts/vectors/)". The one right before can be called "the [previous note](...)", which reads better than repeating its name, and is still linked.
