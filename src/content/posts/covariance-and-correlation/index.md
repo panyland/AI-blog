@@ -5,7 +5,7 @@ order: 19
 description: ""
 tags: []
 stage: statistics
-draft: true
+draft: false
 ---
 
 <!--
@@ -18,4 +18,106 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-Write here.
+The notes so far have looked at one random variable at a time. Data usually gives several numbers for each item, such as the width and height of an image, or the height and weight of a person. Often the interesting question is whether those numbers depend on each other: do taller people tend to weigh more? Looking at each variable on its own can't answer that, because its distribution says nothing about the other one. To see dependencies, the variables have to be looked at together, through their joint distribution. Covariance and correlation then sum up the dependency in a single number, much as the expected value and variance sum up one distribution.
+
+## Joint distributions
+
+The joint distribution of two random variables $X$ and $Y$ gives the probability of every combination of their values, written $P(X = x, Y = y)$. For discrete variables, it is a table. The image dataset from the [probability note](/posts/probability/) already was one. Dividing its counts by 1,000 gives the joint distribution of label and source:
+
+| | cat | dog | total |
+| --- | ---: | ---: | ---: |
+| phone | 0.28 | 0.12 | 0.40 |
+| AI | 0.30 | 0.30 | 0.60 |
+| total | 0.58 | 0.42 | 1.00 |
+
+The totals in the margins are the distributions of each variable on its own, called the marginal distributions. Adding along a row or a column forgets the other variable, so the source alone is phone with 0.4 and AI with 0.6, whatever the label.
+
+One row, rescaled so that it adds up to 1, is a conditional distribution. Given phone, the label is cat with $0.28 / 0.4 = 0.7$ and dog with $0.3$, the conditional probabilities from the probability note.
+
+Two random variables are independent when every entry of the table is the product of its two marginals, $P(X = x, Y = y) = P(X = x) \, P(Y = y)$. Here, $0.4 \times 0.58 = 0.232$, not 0.28, so label and source are dependent. The joint table shows this. The marginals alone can't.
+
+## Continuous joint distributions
+
+For two continuous random variables, the table becomes a joint density $f(x, y)$, a surface over the $x$–$y$ plane. The probability that the pair lands in some region is the volume under the surface over that region, a double integral as in the [multiple integrals note](/posts/multiple-integrals/):
+
+$$
+P\big((X, Y) \text{ in } R\big) = \iint_R f(x, y) \, dA
+$$
+
+The total volume is 1, and integrating out one variable gives the marginal density of the other, just as adding along a row did for the table.
+
+The running example in this note is the height and weight of adult women. Height has mean 165 cm and standard deviation 7 cm, as in the earlier notes, and weight has mean 65 kg and standard deviation 10 kg. The figure shows 500 women as points, and the contour lines of their joint density, where each line connects points of equal density, like height lines on a map.
+
+![A scatter of 500 points, height from about 145 to 185 cm on the x axis and weight from about 40 to 90 kg on the y axis, with oval contour lines tilted up to the right](./figures/joint-density.svg "Taller women tend to weigh more, so the cloud and its contour lines tilt up to the right. Neither marginal distribution would show that.")
+
+## Covariance
+
+The tilt in the figure is the dependency, and covariance measures it. It is built in the same steps as the variance in the [expectation and variance note](/posts/expectation-and-variance/):
+
+1. Take the distance of each variable from its mean, $x - \mu_X$ and $y - \mu_Y$.
+2. Multiply the two distances together. The variance squared a single distance, and the covariance multiplies one distance by the other.
+3. Take the expected value of the products.
+
+$$
+\operatorname{Cov}(X, Y) = E\big[(X - \mu_X)(Y - \mu_Y)\big]
+$$
+
+The sign of each product says which way a point leans. A woman who is both taller and heavier than average gives a positive times a positive, and one who is both shorter and lighter gives a negative times a negative, so both add a positive product. Taller but lighter, or shorter but heavier, gives a negative product. If most points sit in the positive corners, the covariance is positive. If most sit in the negative ones, it is negative, and if they are balanced, it is close to 0.
+
+![The same scatter divided into four quadrants by dashed lines at the mean height and the mean weight. Points in the upper right and lower left are blue, marked with plus times plus and minus times minus. Points in the upper left and lower right are red, marked with negative products](./figures/covariance-quadrants.svg "Points above or below both means give a positive product, the others a negative one. Here the blue points win, so the covariance is positive.")
+
+For the heights and weights, the covariance is 35 cm·kg. The discrete table gives a smaller example. Write the label as $X = 1$ for cat and 0 for dog, and the source as $Y = 1$ for phone and 0 for AI. Then $\mu_X = 0.58$ and $\mu_Y = 0.4$, and each of the four cells adds its product of distances, weighted by its probability:
+
+$$
+\begin{aligned}
+\operatorname{Cov}(X, Y) &= (0.42)(0.6)(0.28) + (0.42)(-0.4)(0.30) \\
+&\quad + (-0.58)(0.6)(0.12) + (-0.58)(-0.4)(0.30) \\
+&= 0.0706 - 0.0504 - 0.0418 + 0.0696 \\
+&= 0.048
+\end{aligned}
+$$
+
+The covariance is positive, so cats and phones go together a little more than they would if the two were independent. For independent variables, the positive and negative products cancel out, and the covariance is 0.
+
+## Correlation
+
+The covariance has a problem. Its size depends on the units: measure height in metres instead of centimetres, and the covariance of 35 cm·kg becomes 0.35 m·kg, although nothing about the women has changed. So on its own, the number doesn't say whether the dependency is strong or weak.
+
+The correlation fixes this by dividing by both standard deviations:
+
+$$
+\rho = \frac{\operatorname{Cov}(X, Y)}{\sigma_X \, \sigma_Y}
+$$
+
+$\rho$ is the Greek letter rho. The units cancel, and the correlation always lies between −1 and 1. A value of 1 means the points lie exactly on a line going up, −1 means exactly on a line going down, and 0 means no straight-line trend at all. For the heights and weights, $\rho = 35 / (7 \times 10) = 0.5$, a clear but loose trend. For the images, the standard deviations come from the Bernoulli variance $p(1 - p)$, so $\sigma_X = \sqrt{0.58 \times 0.42} \approx 0.49$ and $\sigma_Y = \sqrt{0.4 \times 0.6} \approx 0.49$, and $\rho = 0.048 / (0.49 \times 0.49) \approx 0.2$, a weak dependency.
+
+<figure>
+<div class="linear-maps single">
+<corr-plot label="A cloud of 200 points. As the correlation goes from 0 to 0.6 and 0.95, the round cloud stretches into a narrow band going up to the right. It then returns to a round cloud and stretches into a band going down as the correlation goes to −0.6 and −0.95"></corr-plot>
+</div>
+<figcaption>The same 200 points at different correlations. Near 0 the cloud is round, and as the correlation approaches 1 or −1 it narrows towards a line.</figcaption>
+</figure>
+
+The correlation only measures how well the points follow a straight line. Two variables can depend on each other completely and still have a correlation of 0. If $y = x^2$ with $x$ spread evenly between −1 and 1, then $y$ is fixed once $x$ is known, but the left half of the curve goes down and the right half goes up, and the two cancel out.
+
+![Points along a U-shaped parabola y = x squared for x between −1 and 1, labelled correlation about 0](./figures/zero-correlation.svg "y depends completely on x, but there is no straight-line trend, so the correlation is about 0.")
+
+So a correlation of 0 doesn't mean independence, though independence does mean a correlation of 0. A correlation also doesn't say why two variables move together. Taller women weigh more partly because a larger body simply has more mass, but in general, a correlation alone can't tell which variable affects the other, or whether a third one affects both.
+
+## The covariance matrix
+
+With more than two variables, every pair has its own covariance. They are collected in the covariance matrix, where the entry in row $i$ and column $j$ is the covariance of variables $i$ and $j$. The covariance of a variable with itself is its variance, so the variances sit on the diagonal. For height and weight:
+
+$$
+\Sigma = \begin{pmatrix} \operatorname{Var}(X) & \operatorname{Cov}(X, Y) \\ \operatorname{Cov}(Y, X) & \operatorname{Var}(Y) \end{pmatrix} = \begin{pmatrix} 49 & 35 \\ 35 & 100 \end{pmatrix}
+$$
+
+The matrix is written $\Sigma$, a capital sigma. It is symmetric, because $\operatorname{Cov}(X, Y) = \operatorname{Cov}(Y, X)$. With 10 variables, it would be a 10 × 10 matrix holding all 10 variances and 45 different covariances.
+
+The covariance matrix is a matrix like any other from the [matrices note](/posts/matrices/), and its eigenvectors have a direct meaning. As the [eigenvectors note](/posts/eigenvectors-and-eigenvalues/) showed, a symmetric matrix has perpendicular eigenvectors. For a covariance matrix, they point along the main directions of spread in the data, and each eigenvalue is the variance along its eigenvector. Here the eigenvalues are about 118 and 31. The first eigenvector points along the tilt of the cloud, where the data varies most, and the second one points across it.
+
+![The height and weight scatter with a tilted ellipse around most of the points. A long red arrow from the centre points up and to the right along the ellipse, and a shorter yellow arrow points perpendicular to it](./figures/covariance-ellipse.svg "The eigenvectors of the covariance matrix point along the longest and shortest directions of the cloud. Their eigenvalues are the variances in those directions.")
+
+One honest caveat is that these directions depend on the units. In metres and kilograms, the height numbers would shrink, and the main direction would turn towards the weight axis. This is why variables measured in different units are often standardised first, each divided by its own standard deviation, so that the covariance matrix becomes a matrix of correlations.
+
+Simply put, a joint distribution describes several variables together, covariance measures whether two of them tend to move in the same direction, and correlation scales that to a number between −1 and 1. The covariance matrix collects every pair at once, and its eigenvectors show the directions in which the data spreads.
