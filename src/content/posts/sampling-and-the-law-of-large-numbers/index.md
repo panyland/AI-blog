@@ -1,5 +1,5 @@
 ---
-title: "Sampling and the Law of Large Numbers"
+title: "The Law of Large Numbers"
 date: 2026-12-02
 order: 20
 description: ""
@@ -87,7 +87,14 @@ $$
 
 It says how far $\bar X$ typically lands from $\mu$. For heights with $\sigma = 7$ cm, a sample of 10 women gives a standard error of 2.2 cm, 100 women give 0.7 cm and 1,000 women 0.22 cm. The square root has a price: 4 times the data only halves the error, and 100 times the data makes it 10 times smaller. In practice $\sigma$ is unknown too, so the sample standard deviation $s$ takes its place.
 
-![Three histograms of 10,000 sample mean heights each, for samples of 10, 100 and 1,000 women. All are centred on 165 cm. The first spreads from about 158 to 172 cm, the second from about 163 to 167 cm, and the third is a narrow spike around 165 cm](./figures/sample-mean-spread.svg "Each histogram shows 10,000 sample means. They are all centred on 165 cm, but the more women in each sample, the narrower the spread.")
+The animation shows this happening. The population at the top has a lopsided shape, to show that none of this depends on the population being normal. Samples are drawn from it one after another, and the mean of each sample drops onto a stack. First every sample has 4 values, then 16. The means pile up around the population mean (dashed line) in both stacks, but with 4 times as many values per sample, the second stack is about half as wide.
+
+<figure>
+<div class="linear-maps single">
+<sample-means label="A lopsided population curve at the top, with a tall hump around 3 and a smaller one around 6.5. Samples of blue dots fall from it onto a strip, a red mark shows each sample's mean, and the mean drops as a red dot onto a stack below. The first stack, for samples of 4, spreads from about 2 to 6. The second, for samples of 16, piles up more tightly around the dashed population mean at about 4"></sample-means>
+</div>
+<figcaption>Each sample's mean drops onto a stack. Means of samples of 16 pile up about half as wide around the population mean as means of samples of 4.</figcaption>
+</figure>
 
 ## The law of large numbers
 
@@ -117,17 +124,7 @@ $$
 E[f(X)] \approx \frac{1}{n} \sum_{i=1}^{n} f(X_i)
 $$
 
-An integral can be turned into an expected value this way. If $X$ is uniform between 0 and 1, its density is 1 on that interval, so the integral formula for the expected value gives $E[f(X)] = \int_0^1 f(x) \, dx$, an ordinary integral as in the [integrals note](/posts/integrals/). The integral of $e^{-x^2}$ from 0 to 1 has no simple formula, but it can be estimated by averaging $e^{-x^2}$ over random points:
-
-```python
-import numpy as np
-
-rng = np.random.default_rng(0)
-x = rng.random(10_000)
-print(np.exp(-x**2).mean())  # 0.7470
-```
-
-The true value is 0.7468. The standard deviation of $e^{-X^2}$ is about 0.2, so with 10,000 points the standard error is $0.2 / \sqrt{10{,}000} = 0.002$, and this run happened to land even closer.
+An integral can be turned into an expected value this way. If $X$ is uniform between 0 and 1, its density is 1 on that interval, so the integral formula for the expected value gives $E[f(X)] = \int_0^1 f(x) \, dx$, an ordinary integral as in the [integrals note](/posts/integrals/). The integral of $e^{-x^2}$ from 0 to 1 has no simple formula, but it can be estimated by averaging $e^{-x^2}$ over random points. Averaging over 10,000 random points gives 0.7470, and the true value is 0.7468. The standard deviation of $e^{-X^2}$ is about 0.2, so with 10,000 points the standard error is $0.2 / \sqrt{10{,}000} = 0.002$, and this run happened to land even closer.
 
 Monte Carlo really pays off with many variables. The [multiple integrals note](/posts/multiple-integrals/) showed that a grid with 10 points per variable needs 100 points in 2 dimensions but $10^{10}$ in 10, and it mentioned averaging over random points instead. This is that method, and the law of large numbers is why it works. The error of a Monte Carlo estimate shrinks as $1 / \sqrt{n}$ whatever the number of variables, so random samples can handle integrals that a grid never could.
 
