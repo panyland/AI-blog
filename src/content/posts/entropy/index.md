@@ -18,13 +18,13 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-Entropy is a single number that says how uncertain a distribution is, or equivalently, how much you learn on average when you see the outcome. The statistics notes have all been about uncertainty, but none of them has put one number on the uncertainty of a whole distribution. The variance from the [expectation and variance note](/posts/expectation-and-variance/) comes closest, but it only works for numbers. A label that is cat or dog, or an image source that is phone, AI or scanner, has no mean and no spread, yet it can clearly be more or less predictable. Entropy works for any distribution. Its two relatives, cross-entropy and KL divergence, measure how far a guessed distribution is from the true one, and that turns out to be exactly what maximum likelihood was doing all along.
+Entropy is a single number that says how uncertain a distribution is, or equivalently, how much you learn on average when you see the outcome. The statistics notes have all been about uncertainty, but none of them has put one number on the uncertainty of a whole distribution. The [variance](/posts/expectation-and-variance/) comes closest, but it only works for numbers. A label that is cat or dog, or an image source that is phone, AI or scanner, has no mean and no spread, yet it can clearly be more or less predictable. Entropy works for any distribution. Its two relatives, cross-entropy and KL divergence, measure how far a guessed distribution is from the true one, and that turns out to be exactly what maximum likelihood was doing all along.
 
 ## Surprise
 
-Start with a single outcome. If it was certain to happen, seeing it tells you nothing. If it was unlikely, seeing it is a surprise and tells you a lot. A measure of surprise should therefore be 0 for probability 1 and grow as the probability shrinks. It should also add up: two independent outcomes have probabilities that multiply, by the product rule from the [probability note](/posts/probability/), and the surprise of seeing both should be the sum of the two surprises.
+Start with a single outcome. If it was certain to happen, seeing it tells you nothing. If it was unlikely, seeing it is a surprise and tells you a lot. A measure of surprise should therefore be 0 for probability 1 and grow as the probability shrinks. It should also add up: two independent outcomes have probabilities that multiply, by the [product rule](/posts/probability/), and the surprise of seeing both should be the sum of the two surprises.
 
-The logarithm is the function that turns products into sums, as the [functions note](/posts/functions/) showed, so the surprise of an outcome with probability $p$ is defined as
+The [logarithm](/posts/functions/) is the function that turns products into sums, so the surprise of an outcome with probability $p$ is defined as
 
 $$
 -\log_2 p
@@ -96,7 +96,7 @@ It measures how far the guess $q$ is from the truth $p$, in bits per outcome. It
 
 Two honest caveats. First, KL divergence is not a true distance, because swapping the two distributions gives a different number. With $p$ the true distribution and $q = (0.7, 0.1, 0.1, 0.1)$, $D_{\mathrm{KL}}(p \,\|\, q) = 0.17$ bits, but $D_{\mathrm{KL}}(q \,\|\, p) = 0.14$ bits. The order matters: the first distribution is the one the data actually comes from.
 
-Second, if the guess gives probability 0 to something that does happen, the surprise $-\log_2 0$ is infinite, and so are the cross-entropy and the KL divergence. The [maximum likelihood note](/posts/maximum-likelihood-estimation/) ran into this with 3 cats in 3 images, where $\hat p = 1$. Under that estimate, the first dog would be infinitely surprising. The [Bayesian inference note](/posts/bayesian-inference/) gave the next image a 0.8 probability of being a cat instead, so a dog carries a surprise of $-\log_2 0.2 \approx 2.3$ bits, large but finite.
+Second, if the guess gives probability 0 to something that does happen, the surprise $-\log_2 0$ is infinite, and so are the cross-entropy and the KL divergence. [Maximum likelihood](/posts/maximum-likelihood-estimation/) ran into this with 3 cats in 3 images, where $\hat p = 1$. Under that estimate, the first dog would be infinitely surprising. [Bayesian inference](/posts/bayesian-inference/) gave the next image a 0.8 probability of being a cat instead, so a dog carries a surprise of $-\log_2 0.2 \approx 2.3$ bits, large but finite.
 
 ## Back to the likelihood
 
@@ -108,7 +108,7 @@ $$
 
 For 7 cats and 3 dogs, the sum has 7 terms of $\log_2 q$ and 3 of $\log_2 (1 - q)$, so the average is $-(0.7 \log_2 q + 0.3 \log_2 (1 - q))$. This is exactly the cross-entropy between the sample's own distribution, 70 % cats and 30 % dogs, and the guess $q$. Maximising the likelihood is the same as minimising this cross-entropy. The minimum is at $q = 0.7$, where the cross-entropy equals the entropy of the sample, 0.88 bits, and the KL divergence is 0.
 
-So maximum likelihood is the guess whose KL divergence from the data is smallest. By the law of large numbers from the [law of large numbers note](/posts/sampling-and-the-law-of-large-numbers/), the average surprise over a large sample settles on its expected value, the cross-entropy relative to the true distribution. With enough data, maximising the likelihood therefore finds the $q$, among the ones allowed, that is closest to the truth in the KL sense.
+So maximum likelihood is the guess whose KL divergence from the data is smallest. By the [law of large numbers](/posts/sampling-and-the-law-of-large-numbers/), the average surprise over a large sample settles on its expected value, the cross-entropy relative to the true distribution. With enough data, maximising the likelihood therefore finds the $q$, among the ones allowed, that is closest to the truth in the KL sense.
 
 The base of the logarithm doesn't change any of this. The maximum likelihood note used $\ln$, and $\ln x = \log_2 x \cdot \ln 2$, so switching bases only multiplies everything by a constant. The surprise is then measured in units called nats instead of bits, and the minimum stays in the same place.
 

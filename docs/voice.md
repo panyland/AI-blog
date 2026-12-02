@@ -16,6 +16,7 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
 - Every mention of an earlier post links to it inline, and the posts are called notes in the text, e.g. "the [vectors note](/posts/vectors/)". The one right before can be called "the [previous note](...)", which reads better than repeating its name, and is still linked.
+- Where it reads naturally, link the concept itself instead of naming the note: "by the [law of large numbers](/posts/...)", not "by the law of large numbers from the [law of large numbers note](/posts/...)". Use "the X note" only when the sentence is about what that note did.
 - Never talk about what comes next: no "What comes next" section, no teasers for the next post.
 - A "Why it matters for AI and data" section is optional. Add one only when the topic has a real, direct use worth a section of its own; don't force it into every note.
 
