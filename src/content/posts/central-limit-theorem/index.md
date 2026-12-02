@@ -1,0 +1,94 @@
+---
+title: "The Central Limit Theorem"
+date: 2026-12-02
+order: 21
+description: ""
+tags: []
+stage: statistics
+draft: true
+---
+
+<!--
+Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
+  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
+  [[table: model vs parameters vs accuracy]]        markdown table
+  [[code python: stable softmax with numpy]]        code block
+  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
+  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
+Published posts (draft: false) can't contain placeholders: the build stops and names them.
+-->
+
+The central limit theorem says that the mean of many independent values has a normal distribution, whatever the distribution of the values themselves. In the animation of the [previous note](/posts/sampling-and-the-law-of-large-numbers/), the population had two humps and leaned to one side, but the stacks of sample means still came out as symmetric bells. The law of large numbers says where the sample mean ends up, and the standard error $\sigma / \sqrt{n}$ says how widely it spreads. The central limit theorem adds the third piece, the shape.
+
+## Sums of dice
+
+The simplest place to see it is the sum of a few dice. One die has a flat distribution, each face with probability $1/6$. For two dice, there are $6 \times 6 = 36$ equally likely pairs, and the sums are no longer equally likely. A sum of 2 needs a 1 on both dice, so only 1 pair in 36 gives it. A sum of 7 can be made as 1 + 6, 2 + 5, 3 + 4, 4 + 3, 5 + 2 and 6 + 1, so 6 pairs in 36 give it. The flat distribution has turned into a triangle.
+
+With three dice, there are 216 combinations. Only one of them gives 3, but 27 give 10 and another 27 give 11, and the triangle rounds off into a bell. With six dice, the bars follow the normal curve almost exactly.
+
+![Four bar charts of exact probabilities. One die gives six equal bars. Two dice give a triangle peaking at 7. Three dice give a rounded hump peaking at 10 and 11. Six dice give a bell between 6 and 36, peaking at 21. Dashed normal curves follow the bars closely from two dice on](./figures/dice-sums.svg "Adding dice turns a flat distribution into a bell. The dashed curve is the normal distribution with the same mean and variance.")
+
+The reason is counting. To get an extreme sum, every die has to land at its extreme, and there is only one way to do that. A sum in the middle can be made in many ways, with high and low values balancing each other out. The more values are added, the more ways there are to land in the middle compared with the edges, and the bell is the shape this counting settles into.
+
+## The theorem
+
+Put precisely, take $n$ independent values $X_1, \dots, X_n$ from any distribution with mean $\mu$ and a finite variance $\sigma^2$. For large $n$, their mean is approximately normal:
+
+$$
+\bar X \approx \text{normal with mean } \mu \text{ and standard deviation } \frac{\sigma}{\sqrt{n}}
+$$
+
+The mean and the standard deviation are the ones from the previous note, so the theorem only adds the word "normal". The same holds for the sum, which is just $n$ times the mean, so it is approximately normal with mean $n\mu$ and standard deviation $\sigma \sqrt{n}$.
+
+The usual way to state it is to measure the distance from $\mu$ in standard errors:
+
+$$
+Z = \frac{\bar X - \mu}{\sigma / \sqrt{n}}
+$$
+
+$Z$ always has mean 0 and standard deviation 1. The theorem says that as $n$ grows, the distribution of $Z$ gets closer and closer to the standard normal, the normal distribution with $\mu = 0$ and $\sigma = 1$. The proof needs tools the notes haven't covered, so it is left out.
+
+The animation shows the theorem at work on three populations, a flat one, the lopsided one from the previous note and a strongly skewed one. At $n = 1$, the curve is the population itself. As $n$ goes to 2, 5 and 30, the curve shows the exact distribution of the mean of $n$ values, and the dashed curve shows the normal distribution the theorem predicts. Each curve is scaled to the same height, so the shapes are easy to compare even as the distribution narrows.
+
+<figure>
+<div class="linear-maps single">
+<clt-plot label="A density curve on an axis from 0 to 10. It starts as a flat population, then as n goes to 2, 5 and 30 it becomes a triangle and then a bell that matches a dashed normal curve. The same happens for a lopsided population with two humps and for a skewed population that falls off steeply from 0, which still leans slightly to the right at n = 30"></clt-plot>
+</div>
+<figcaption>The distribution of the mean of n values, for three different populations. All of them approach the dashed normal curve, the skewed one most slowly.</figcaption>
+</figure>
+
+The flat population is already close to a bell at $n = 5$. The skewed one still leans a little to the right at $n = 30$. The theorem says the bell comes eventually, but how soon depends on the population.
+
+## Using it
+
+Once the mean is normal, every question about it becomes a question about the normal distribution, and those all come down to $Z$. The [expectation and variance note](/posts/expectation-and-variance/) showed that 68 % of a normal distribution lies within one standard deviation of the mean. Two more numbers are worth knowing. Within two standard deviations lies 95 %, and within three lies 99.7 %.
+
+![A standard normal curve with nested shaded bands from −1 to 1, −2 to 2 and −3 to 3, labelled 68 %, 95 % and 99.7 %](./figures/normal-rule.svg "68 % of a normal distribution lies within 1 standard deviation of its mean, 95 % within 2 and 99.7 % within 3.")
+
+Take a population of images where the probability of a cat is $p = 0.58$, and draw a sample of 1,000. Each image is a yes/no value with variance $p(1 - p)$, so the standard error of the cat share is
+
+$$
+\frac{\sigma}{\sqrt{n}} = \sqrt{\frac{0.58 \times 0.42}{1000}} \approx 0.016
+$$
+
+By the central limit theorem, the share is approximately normal with mean 0.58 and standard deviation 0.016. So 95 % of samples give a share within $2 \times 0.016 = 0.032$ of 0.58, between about 0.55 and 0.61.
+
+The same works the other way. How likely is a sample with a cat share of 0.62 or more? The distance is $0.04 / 0.016 = 2.56$ standard errors, so $Z \geq 2.56$, and the normal distribution gives a probability of about 0.005. The number of cats in the sample is exactly binomial, from the expectation and variance note, and the exact binomial probability is 0.0055, so the normal approximation is off by less than a tenth. A binomial is a sum of independent yes/no values, so for large $n$, it is itself approximately normal.
+
+## Why it matters for AI and data
+
+The theorem explains why the normal distribution shows up so often in data. Any value that is made up of many small, independent effects added together ends up roughly normal, however each effect is distributed. Height depends on many genes and on nutrition, each adding a little, which is why heights in the earlier notes followed a bell. This is an approximation, and it only holds within a group: heights of men and women together form two overlapping bells, not one.
+
+It also gives a range for any average computed from data, without knowing the population's shape. The average is approximately normal, so it lands within two standard errors of the true mean about 95 % of the time. The Monte Carlo estimate in the previous note was 0.7470 with a standard error of 0.002, so the true value of the integral was very likely between 0.743 and 0.751, and it was 0.7468. The same goes for an error rate checked on a sample of images, or an average response time measured over a day.
+
+## When it fails or is slow
+
+How large $n$ has to be depends on the population. A symmetric population, like the flat one, needs only a handful of values. A strongly skewed one, where rare large values pull the mean to one side, needs many more, and its mean still leans to one side at $n = 30$. A rule often given is that 30 values is enough, but that is only a rough guide, and for very skewed data it can be far too few.
+
+The theorem needs a finite variance. The distributions from the previous note that have no finite mean, where one huge value now and then drags the average far away, don't have a finite variance either. Their means never settle into a bell, however many values are averaged.
+
+The values also have to be independent, or at least not strongly dependent. If 1,000 images all come from the same few photo bursts, many of them are near copies of each other. The sample then carries much less information than 1,000 independent images would, and the real spread of the mean is wider than $\sigma / \sqrt{n}$ says.
+
+## Summary
+
+Simply put, the mean of many independent values is approximately normal, centred on $\mu$ with standard deviation $\sigma / \sqrt{n}$, whatever the shape of the population. Middle values can be made in many more ways than extreme ones, so adding values together always pushes the distribution towards a bell. This turns questions about averages into questions about the normal distribution, where 68 %, 95 % and 99.7 % lie within 1, 2 and 3 standard errors.
