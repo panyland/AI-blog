@@ -48,16 +48,16 @@ $$
 
 $Z$ always has mean 0 and standard deviation 1. The theorem says that as $n$ grows, the distribution of $Z$ gets closer and closer to the standard normal, the normal distribution with $\mu = 0$ and $\sigma = 1$. The proof needs tools the notes haven't covered, so it is left out.
 
-The animation shows the theorem at work on three populations, a flat one, the lopsided one from the previous note and a strongly skewed one. At $n = 1$, the curve is the population itself. As $n$ goes to 2, 5 and 30, the curve shows the exact distribution of the mean of $n$ values, and the dashed curve shows the normal distribution the theorem predicts. Each curve is scaled to the same height, so the shapes are easy to compare even as the distribution narrows.
+The animation runs the same process as the one in the previous note, with many more samples. This time the population is strongly skewed: most values are small, and a few are large. Samples are drawn from it, and the mean of each sample drops onto a stack, first for samples of 2 values, then for samples of 20. With 600 means in each stack, the stacks are drawn as bars, and the dashed curve shows the normal distribution the theorem predicts.
 
 <figure>
 <div class="linear-maps single">
-<clt-plot label="A density curve on an axis from 0 to 10. It starts as a flat population, then as n goes to 2, 5 and 30 it becomes a triangle and then a bell that matches a dashed normal curve. The same happens for a lopsided population with two humps and for a skewed population that falls off steeply from 0, which still leans slightly to the right at n = 30"></clt-plot>
+<sample-means population="skewed" sizes="2,20" means="600" bars normal label="A skewed population curve at the top that falls off steeply from 0. Samples of blue dots fall from it onto a strip, a red mark shows each sample's mean, and the mean drops onto a bar chart below. For samples of 2, the bars pile up into a lopsided shape with a long tail to the right, which doesn't match the dashed normal curve. For samples of 20, they pile up into a narrow, nearly symmetric bell that follows the dashed normal curve"></sample-means>
 </div>
-<figcaption>The distribution of the mean of n values, for three different populations. All of them approach the dashed normal curve, the skewed one most slowly.</figcaption>
+<figcaption>Means of samples from a skewed population. With 2 values per sample, they keep the population's lean. With 20, they pile up into the bell the dashed normal curve predicts.</figcaption>
 </figure>
 
-The flat population is already close to a bell at $n = 5$. The skewed one still leans a little to the right at $n = 30$. The theorem says the bell comes eventually, but how soon depends on the population.
+With only 2 values per sample, the means still lean to the right, much like the population itself. With 20, the bars follow the dashed bell closely, though the right side still reaches a little further out than the left. The theorem says the bell comes eventually, but how soon depends on the population.
 
 ## Using it
 
@@ -83,7 +83,7 @@ It also gives a range for any average computed from data, without knowing the po
 
 ## When it fails or is slow
 
-How large $n$ has to be depends on the population. A symmetric population, like the flat one, needs only a handful of values. A strongly skewed one, where rare large values pull the mean to one side, needs many more, and its mean still leans to one side at $n = 30$. A rule often given is that 30 values is enough, but that is only a rough guide, and for very skewed data it can be far too few.
+How large $n$ has to be depends on the population. A symmetric population, like the dice, needs only a handful of values. A strongly skewed one, where rare large values pull the mean to one side, needs many more, and in the animation, its means still lean slightly at $n = 20$. A rule often given is that 30 values is enough, but that is only a rough guide, and for very skewed data it can be far too few.
 
 The theorem needs a finite variance. The distributions from the previous note that have no finite mean, where one huge value now and then drags the average far away, don't have a finite variance either. Their means never settle into a bell, however many values are averaged.
 

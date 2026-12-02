@@ -17,6 +17,7 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
 - Every mention of an earlier post links to it inline, and the posts are called notes in the text, e.g. "the [vectors note](/posts/vectors/)". The one right before can be called "the [previous note](...)", which reads better than repeating its name, and is still linked.
 - Never talk about what comes next: no "What comes next" section, no teasers for the next post.
+- A "Why it matters for AI and data" section is optional. Add one only when the topic has a real, direct use worth a section of its own; don't force it into every note.
 
 ## Habits from the author's own writing
 
