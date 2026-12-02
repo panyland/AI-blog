@@ -1,5 +1,5 @@
 ---
-title: "Hypothesis Testing and Confidence Intervals"
+title: "Hypothesis Testing"
 date: 2026-12-02
 order: 23
 description: ""
