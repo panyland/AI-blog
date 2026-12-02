@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { post, older, newer, next } = Astro.props;
-const { title, description, tags, draft } = post.data;
+const { title, description, draft } = post.data;
 const onPath = stageOf(post);
 const nextStage = next && stageOf(next);
 // Don't show the same next note twice: the path card already links it.
@@ -34,7 +34,6 @@ const newerLink = newer && newer.id !== next?.id ? newer : undefined;
             Stage {onPath.index + 1} of {STAGES.length}: {onPath.stage.title}
           </a>
         )}
-        {tags.map((tag) => <a class="tag" href={url(`/tags/${tag}/`)}>#{tag}</a>)}
         {draft && <span class="draft">draft</span>}
       </p>
     </header>

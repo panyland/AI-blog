@@ -21,7 +21,7 @@ In a post:
 - **Images:** drop the file into the post's folder, then `![alt text](./plot.png)`
 - **Code:** fenced blocks with a language, e.g. ```` ```python ````
 - **Frontmatter:** `title`, `date`, `description`, `tags`, `draft`, plus optional `stage` and `cover`
-- **Learning path:** `stage` is one of `foundations`, `statistics`, `optimization`, `classical-ml`, `deep-learning`, `llms-agents` (defined in `src/consts.ts`). Posts without a stage still appear in Notes and Tags.
+- **Learning path:** `stage` is one of `foundations`, `statistics`, `optimization`, `classical-ml`, `deep-learning`, `llms-agents` (defined in `src/consts.ts`). Posts without a stage still appear in Notes.
 - **Cover:** `cover: ./image.png` replaces the generated cover drawing
 
 ## Writing with /fill

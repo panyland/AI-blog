@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'All About AI';
-export const SITE_DESCRIPTION = 'A path from linear algebra to LLMs and AI agents, one stage at a time, explained in plain words.';
+export const SITE_DESCRIPTION = 'A path from linear algebra to LLMs and AI agents, one stage at a time.';
 
 // The learning path, in reading order. A post joins a stage with `stage: <slug>` in its frontmatter.
 export const STAGES = [

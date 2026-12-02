@@ -4,7 +4,7 @@ import { url } from '../utils/base';
 
 const path = Astro.url.pathname;
 const links = [
-  { label: 'Notes', href: '/notes/', also: ['/posts/', '/tags/'] },
+  { label: 'Notes', href: '/notes/', also: ['/posts/'] },
   { label: 'Path', href: '/path/', also: [] },
 ];
 const isCurrent = (href: string, also: string[]) => [href, ...also].some((p) => path.startsWith(url(p)));
