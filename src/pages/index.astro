@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import DeskScene from '../components/art/DeskScene.astro';
-import PostCard from '../components/PostCard.astro';
+import StageArt from '../components/art/StageArt.astro';
 import TrailMap from '../components/TrailMap.astro';
 import { STAGES } from '../consts';
 import { url } from '../utils/base';
 import { getPosts } from '../utils/posts';
+import { postsInStage } from '../utils/stages';
 
 const posts = await getPosts();
-const [latest, ...older] = posts;
+const first = postsInStage(posts, STAGES[0].slug)[0];
 ---
 
 <Base>
@@ -19,7 +20,7 @@ const [latest, ...older] = posts;
         From fundamental mathematics all the way to LLMs and AI agents, worked out step by step.
       </p>
       <div class="actions">
-        {latest && <a class="btn btn-primary" href={url(`/posts/${latest.id}/`)}>Read the latest note</a>}
+        <a class="btn btn-primary" href={url(first ? `/posts/${first.id}/` : `/path/${STAGES[0].slug}/`)}>Start at the beginning</a>
         <a class="btn" href={url('/path/')}>Follow the path</a>
       </div>
     </div>
@@ -28,21 +29,39 @@ const [latest, ...older] = posts;
 
   <section class="wrap section">
     <div class="section-head">
-      <h2>Latest notes</h2>
-      <a href={url('/notes/')}>See all notes</a>
-    </div>
-    {latest ? <PostCard post={latest} featured /> : <p class="empty">The first note is on its way.</p>}
-    {older.length > 0 && <div class="card-grid">{older.slice(0, 6).map((post) => <PostCard post={post} />)}</div>}
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head">
       <h2>The path</h2>
       <a href={url('/path/')}>See every stage</a>
     </div>
     <TrailMap posts={posts} />
-    <div class="actions">
-      <a class="btn" href={url(`/path/${STAGES[0].slug}/`)}>Start at the beginning</a>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>The six stages</h2>
+      <a href={url('/notes/')}>See all notes</a>
     </div>
+    <ol class="card-grid stage-cards">
+      {
+        STAGES.map((stage, i) => {
+          const href = url(`/path/${stage.slug}/`);
+          const count = postsInStage(posts, stage.slug).length;
+          return (
+            <li class="card stage-card">
+              <a class="card-art" href={href} tabindex="-1" aria-hidden="true">
+                <StageArt kind={stage.slug} seed={stage.slug} />
+              </a>
+              <div class="card-body">
+                <p class="card-meta">
+                  <span>Stage {i + 1} of {STAGES.length}</span>
+                  <span>{count === 0 ? 'Coming soon' : `${count} ${count === 1 ? 'note' : 'notes'}`}</span>
+                </p>
+                <h3><a href={href}>{stage.title}</a></h3>
+                <p class="card-desc">{stage.blurb}</p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
   </section>
 </Base>
