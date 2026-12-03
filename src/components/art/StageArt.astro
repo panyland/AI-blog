@@ -17,21 +17,14 @@ const arrow = (x1: number, y1: number, x2: number, y2: number) => {
   return `M${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} M${h(0.45)} L${f(x2)} ${f(y2)} L${h(-0.45)}`;
 };
 
-// Foundations: a symmetric matrix stretching the unit circle along its eigenvectors.
+// Foundations: a symmetric matrix stretching the unit circle into an ellipse along its eigenvectors.
 const foundations = (() => {
-  const cx = 165, cy = 92, u = 34;
-  const th = -0.3 - r() * 0.9;
+  const cx = 160, cy = 90, u = 46;
+  const th = -0.35 - r() * 0.55; // not too steep, so the larger ellipse still fits the 180 px canvas height
   const l1 = 1.7 + r() * 0.5;
   const l2 = 0.55 + r() * 0.3;
   const [c, s] = [Math.cos(th), Math.sin(th)];
-  // A = R diag(l1, l2) R^T
-  const a = l1 * c * c + l2 * s * s;
-  const b = (l1 - l2) * c * s;
-  const d = l1 * s * s + l2 * c * c;
-  const grid = [-3, -2, -1, 0, 1, 2, 3].map((k) => k * u);
   return {
-    matrix: `matrix(${f(a)} ${f(b)} ${f(b)} ${f(d)} ${cx} ${cy})`,
-    grid,
     ellipse: { rx: l1 * u, ry: l2 * u, rot: (th * 180) / Math.PI },
     v1: arrow(cx, cy, cx + c * l1 * u, cy + s * l1 * u),
     v2: arrow(cx, cy, cx - s * l2 * u, cy + c * l2 * u),
@@ -91,14 +84,27 @@ const classical = (() => {
   const phi = -0.9 + r() * 0.6;
   const [nx, ny] = [Math.cos(phi), Math.sin(phi)];
   const pts: { x: number; y: number; pos: boolean }[] = [];
-  while (pts.length < 30) {
+  while (pts.length < 20) {
     const x = 25 + r() * 280;
     const y = 18 + r() * 145;
     const dist = (x - cx) * nx + (y - cy) * ny;
     if (Math.abs(dist) > margin + 6) pts.push({ x, y, pos: dist > 0 });
   }
+  // Extra points above and below the canvas, only seen where the art fills a taller panel (the path page).
+  // They use their own random stream, so the points on the canvas stay the same.
+  const r2 = rng(`${kind}:${seed}:extra`);
+  let extra = 0;
+  while (extra < 14) {
+    const x = 25 + r2() * 280;
+    const y = r2() < 0.5 ? -95 + r2() * 108 : 167 + r2() * 108;
+    const dist = (x - cx) * nx + (y - cy) * ny;
+    if (Math.abs(dist) > margin + 6) {
+      pts.push({ x, y, pos: dist > 0 });
+      extra++;
+    }
+  }
   const line = (off: number) =>
-    `M${f(cx + nx * off + ny * 220)} ${f(cy + ny * off - nx * 220)} L${f(cx + nx * off - ny * 220)} ${f(cy + ny * off + nx * 220)}`;
+    `M${f(cx + nx * off + ny * 400)} ${f(cy + ny * off - nx * 400)} L${f(cx + nx * off - ny * 400)} ${f(cy + ny * off + nx * 400)}`;
   return { pts, boundary: line(0), upper: line(margin), lower: line(-margin) };
 })();
 
@@ -131,7 +137,7 @@ const llm = (() => {
 })();
 
 const labels: Record<StageSlug, string> = {
-  foundations: 'A grid stretched by a matrix, with its eigenvectors drawn on',
+  foundations: 'A circle stretched by a matrix into an ellipse, with its eigenvectors drawn on',
   statistics: 'A histogram of samples with a bell curve over it',
   optimization: 'Contour plot with gradient descent steps converging on the minimum',
   'classical-ml': 'Two classes of points separated by a line with a margin',
@@ -145,11 +151,6 @@ const labels: Record<StageSlug, string> = {
     {
       kind === 'foundations' && (
         <>
-          <g transform={foundations.matrix}>
-            {foundations.grid.map((k) => (
-              <path class="soft" d={`M${k} -110 V110 M-110 ${k} H110`} vector-effect="non-scaling-stroke" />
-            ))}
-          </g>
           <circle class="ink thin dashed" cx={foundations.cx} cy={foundations.cy} r={foundations.u} />
           <ellipse
             class="area"

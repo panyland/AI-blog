@@ -270,7 +270,9 @@ h3 { font-size: 1.25rem; }
 
 .stage-rows { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.75rem; }
 .stage-row { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; }
-.stage-row .card-art { border-bottom: 0; border-right: 1px solid var(--border); display: flex; align-items: center; }
+.stage-row .card-art { border-bottom: 0; border-right: 1px solid var(--border); display: flex; align-items: center; overflow: hidden; }
+/* Let drawings that go past the canvas (the foundations grid, the classical ML line and points) fill the whole panel. */
+.stage-row .card-art .art { overflow: visible; }
 .stage-row .card-body { padding: 1.4rem 1.75rem; }
 .stage-row h2 { margin: 0 0 0.6rem; padding-bottom: 0.4rem; font-size: 1.6rem; border-bottom: 2px solid color-mix(in srgb, var(--eraser) 55%, transparent); }
 .stage-row h2 a { background: none; }
