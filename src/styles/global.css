@@ -371,7 +371,7 @@ h3 { font-size: 1.25rem; }
 .prose .linear-maps.single { grid-template-columns: 1fr; }
 .prose .linear-maps.single linear-map, .prose .linear-maps.single curve-plot, .prose .linear-maps.single dist-plot, .prose .linear-maps.single sample-means, .prose .linear-maps.single likelihood-plot, .prose .linear-maps.single ci-plot, .prose .linear-maps.single bayes-plot, .prose .linear-maps.single entropy-plot { max-width: 480px; }
 .prose .linear-maps.single rate-chain { max-width: 600px; }
-.prose .linear-maps.single gd-plot, .prose .linear-maps.single sgd-plot, .prose .linear-maps.single momentum-plot, .prose .linear-maps.single constraint-plot, .prose .linear-maps.single logistic-plot { max-width: 640px; width: 100%; }
+.prose .linear-maps.single gd-plot, .prose .linear-maps.single sgd-plot, .prose .linear-maps.single momentum-plot, .prose .linear-maps.single constraint-plot, .prose .linear-maps.single logistic-plot, .prose .linear-maps.single overfit-plot { max-width: 640px; width: 100%; }
 .prose linear-map svg, .prose curve-plot svg, .prose rate-chain svg, .prose dist-plot svg, .prose corr-plot svg, .prose sample-means svg, .prose likelihood-plot svg, .prose ci-plot svg, .prose bayes-plot svg, .prose entropy-plot svg { display: block; width: 100%; height: auto; }
 .prose .cp-readout { text-align: center; font-size: 0.95rem; color: #2b2e33; font-variant-numeric: tabular-nums; white-space: pre; min-height: 1.4em; }
 .prose .lm-heading { text-align: center; font-size: 0.95rem; margin-bottom: 0.25rem; }
