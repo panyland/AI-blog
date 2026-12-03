@@ -1,5 +1,5 @@
 ---
-title: "Constrained optimization"
+title: "Constrained Optimization"
 date: 2026-12-03
 order: 31
 description: ""

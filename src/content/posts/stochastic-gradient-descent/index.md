@@ -1,5 +1,5 @@
 ---
-title: "Stochastic gradient descent"
+title: "Stochastic Gradient Descent"
 date: 2026-12-03
 order: 29
 description: ""

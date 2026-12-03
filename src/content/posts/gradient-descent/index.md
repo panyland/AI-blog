@@ -1,5 +1,5 @@
 ---
-title: "Gradient descent"
+title: "Gradient Descent"
 date: 2026-12-03
 order: 28
 description: ""

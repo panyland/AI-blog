@@ -1,5 +1,5 @@
 ---
-title: "Optimization problems"
+title: "Optimization Problems"
 date: 2026-12-03
 order: 26
 description: ""
