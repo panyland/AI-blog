@@ -1,0 +1,22 @@
+from plotstyle import plt, np, COLORS, HIGHLIGHT, save
+
+fig = plt.figure(figsize=(6.5, 5))
+ax = fig.add_subplot(projection="3d", computed_zorder=False)
+x, y = np.meshgrid(np.linspace(-2, 2, 40), np.linspace(-2, 2, 40))
+z = x**2 + 3 * y**2
+ax.plot_surface(x, y, z, color=HIGHLIGHT, alpha=0.3, linewidth=0, zorder=0)
+ax.plot_wireframe(x, y, z, rstride=5, cstride=5, color="#c9b56a", lw=0.5, zorder=1)
+t = np.linspace(-2, 2, 100)
+ax.plot(t, 0 * t, t**2, color=COLORS[2], lw=3, zorder=3)
+ax.plot(0 * t, t, 3 * t**2, color=COLORS[1], lw=3, zorder=3)
+ax.plot([0], [0], [0], "o", color=COLORS[0], ms=6, zorder=4)
+ax.text(0.2, 0, 7.5, r"along $x$: $\partial^2 f/\partial x^2 = 2$", color=COLORS[2], fontsize=12)
+ax.text(0, -1.4, 15.5, r"along $y$: $\partial^2 f/\partial y^2 = 6$", color=COLORS[1], fontsize=12)
+ax.set_xlabel("$x$")
+ax.set_ylabel("$y$")
+ax.set_zlabel("$f$")
+ax.view_init(elev=24, azim=-40)
+ax.set_xticks([-2, 0, 2])
+ax.set_yticks([-2, 0, 2])
+ax.set_zticks([0, 5, 10, 15])
+save(fig, __file__)
