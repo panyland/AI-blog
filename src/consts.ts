@@ -16,21 +16,21 @@ export const STAGES = [
   {
     slug: 'optimization',
     title: 'Optimization',
-    blurb: 'Gradients, convexity and the algorithms that make AI models learn.',
+    blurb: 'The algorithms that make AI models learn.',
   },
   {
     slug: 'classical-ml',
     title: 'Classical Machine Learning',
-    blurb: 'Regression, decision trees, support vector machines and more.',
+    blurb: 'Finding patterns and making predictions.',
   },
   {
     slug: 'deep-learning',
     title: 'Deep Learning',
-    blurb: 'Artificial neural networks layer by layer.',
+    blurb: 'Artificial neural networks, originally inspired by the human brain.',
   },
   {
     slug: 'llms-agents',
-    title: 'LLMs and AI Agents',
-    blurb: 'Transformers, large language models and the agents built on top of them.',
+    title: 'AI Agents',
+    blurb: 'Modern AI systems that see, create, plan and act.',
   },
 ] as const;
