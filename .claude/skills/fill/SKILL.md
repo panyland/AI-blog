@@ -65,7 +65,7 @@ For `[[plot: ...]]`:
 1. Run `npm run build` (run `source ~/.nvm/nvm.sh && nvm use` first if Node is older than 22). It must pass.
 2. Check the rendered post for KaTeX errors. Drafts aren't in the build, so read the page from the dev server:
    - If `curl -s -o /dev/null localhost:4321` fails, start it with `npx astro dev`.
-   - Then `curl -s localhost:4321/posts/<slug>/ | grep -o 'katex-error[^>]*title="[^"]*"'` should print nothing.
+   - Then `curl -s localhost:4321/AI-blog/posts/<slug>/ | grep -o 'katex-error[^>]*title="[^"]*"'` should print nothing.
    - Fix any formula it reports.
 3. Confirm no placeholders are left outside code and comments, unless you deliberately left one (see the content rules).
 
