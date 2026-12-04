@@ -15,6 +15,7 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI. Exception: where a second reading matters later (e.g. probability as frequency or as degree of belief), note it briefly in plain words, without school names.
 - Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
+- No libraries or tools by name (scikit-learn, XGBoost, ...) and no "this is real data from X". Describe what a dataset is, not where it comes from; the blog teaches concepts.
 - Every mention of an earlier post links to it inline, and the posts are called notes in the text, e.g. "the [vectors note](/posts/vectors/)". The one right before can be called "the [previous note](...)", which reads better than repeating its name, and is still linked.
 - Where it reads naturally, link the concept itself instead of naming the note: "by the [law of large numbers](/posts/...)", not "by the law of large numbers from the [law of large numbers note](/posts/...)". Use "the X note" only when the sentence is about what that note did.
 - Never talk about what comes next: no "What comes next" section, no teasers for the next post.
