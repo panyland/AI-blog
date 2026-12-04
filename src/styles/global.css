@@ -377,6 +377,15 @@ h3 { font-size: 1.25rem; }
 .prose .linear-maps.single gd-plot, .prose .linear-maps.single sgd-plot, .prose .linear-maps.single momentum-plot, .prose .linear-maps.single constraint-plot, .prose .linear-maps.single logistic-plot, .prose .linear-maps.single overfit-plot, .prose .linear-maps.single tree-plot, .prose .linear-maps.single boost-tree-plot { max-width: 640px; width: 100%; }
 .prose kmeans-plot { display: block; width: 100%; color: #2b2e33; font-family: var(--serif); }
 .prose .linear-maps.single kmeans-plot { max-width: 480px; }
+.prose .linear-maps.single backprop-plot { max-width: 700px; width: 100%; }
+.prose .linear-maps.single lr-plot { max-width: 520px; width: 100%; }
+.prose .linear-maps.single dropout-plot { max-width: 460px; width: 100%; }
+.prose .linear-maps.single overfit-boundary-plot { max-width: 640px; width: 100%; }
+.prose .linear-maps.single conv-plot { max-width: 660px; width: 100%; }
+.prose .linear-maps.single channels-plot { max-width: 700px; width: 100%; }
+.prose .linear-maps.single rnn-unroll-plot { max-width: 720px; width: 100%; }
+.prose .linear-maps.single rnn-grad-plot { max-width: 640px; width: 100%; }
+.prose .linear-maps.single lstm-inside-plot { max-width: 600px; width: 100%; }
 .prose linear-map svg, .prose curve-plot svg, .prose rate-chain svg, .prose dist-plot svg, .prose corr-plot svg, .prose sample-means svg, .prose likelihood-plot svg, .prose ci-plot svg, .prose bayes-plot svg, .prose entropy-plot svg { display: block; width: 100%; height: auto; }
 .prose .cp-readout { text-align: center; font-size: 0.95rem; color: #2b2e33; font-variant-numeric: tabular-nums; white-space: pre; min-height: 1.4em; }
 .prose .lm-heading { text-align: center; font-size: 0.95rem; margin-bottom: 0.25rem; }

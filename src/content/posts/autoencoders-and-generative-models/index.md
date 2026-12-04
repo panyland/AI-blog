@@ -1,7 +1,7 @@
 ---
-title: "Transformers"
-date: 2026-12-03
-order: 54
+title: "Autoencoders and Generative Models"
+date: 2026-12-04
+order: 52
 description: ""
 tags: []
 stage: deep-learning

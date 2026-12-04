@@ -1,7 +1,7 @@
 ---
 title: "Embeddings"
 date: 2026-12-03
-order: 50
+order: 53
 description: ""
 tags: []
 stage: deep-learning

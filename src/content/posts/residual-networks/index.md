@@ -1,7 +1,7 @@
 ---
-title: "Vanishing Gradients"
+title: "Residual Networks"
 date: 2026-12-03
-order: 52
+order: 51
 description: ""
 tags: []
 stage: deep-learning
