@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import DeskScene from '../components/art/DeskScene.astro';
 import StageArt from '../components/art/StageArt.astro';
-import TrailMap from '../components/TrailMap.astro';
 import { STAGES } from '../consts';
 import { url } from '../utils/base';
 import { getPosts } from '../utils/posts';
@@ -25,14 +24,6 @@ const first = postsInStage(posts, STAGES[0].slug)[0];
       </div>
     </div>
     <DeskScene />
-  </section>
-
-  <section class="wrap section">
-    <div class="section-head">
-      <h2>The path</h2>
-      <a href={url('/path/')}>See every stage</a>
-    </div>
-    <TrailMap posts={posts} />
   </section>
 
   <section class="wrap section">
