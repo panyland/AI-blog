@@ -18,11 +18,11 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-Generalization is how well a model does on new data, data it didn't see during training. Overfitting is when a model fits the training data too closely, so it learns the noise of that particular sample along with the pattern, and does worse on new data. Underfitting is the opposite, a model too simple to follow the pattern at all. The [what is machine learning note](/posts/what-is-machine-learning/) already showed a curve that went through 8 points perfectly and was more than twice as bad as a straight line on new ones. This note looks at why that happens and what controls it.
+Overfitting is when a model fits the training data too closely, so it learns the noise of that particular sample along with the pattern, and does worse on new data. Underfitting is the opposite, a model too simple to follow the pattern at all. The [previous note](/posts/linear-models/) bent a straight line by adding features like $t^2$, and nothing stops you from adding $t^3$, $t^4$ and more. Each one makes the model more flexible, and the degree-7 curve in the [what is machine learning note](/posts/what-is-machine-learning/) showed where that ends, perfect on its 8 training points and more than twice as bad as a line on new ones. This note looks at why that happens and what controls how well a model [generalizes](/posts/what-is-machine-learning/), how well it does on new data.
 
 ## Too simple and too flexible
 
-Take 20 training points around the curve $y = \sin(3t) + 0.5t$, with $t$ between $-1$ and $1$ and normal noise with standard deviation 0.3. Another 2,000 points from the same source serve as the test set, new data that plays no part in training. The errors below are mean squared errors.
+Take 20 training points around the curve $y = \sin(3t) + 0.5t$, with $t$ between $-1$ and $1$ and normal noise with standard deviation 0.3. Another 2,000 points from the same source serve as the test set. The errors below are mean squared errors.
 
 Fit polynomials of growing degree by least squares. A polynomial of degree $d$ is $\hat{y} = w_0 + w_1 t + w_2 t^2 + \dots + w_d t^d$, a [linear model](/posts/linear-models/) with the powers of $t$ as features, so it has $d + 1$ parameters. A higher degree means a more flexible model, one that can bend in more places.
 
@@ -35,7 +35,7 @@ A straight line, degree 1, can't follow the S-shape. Its training error is 0.246
 
 At degree 3 the curve follows the S-shape. The training error drops to 0.079 and the test error to 0.101, the lowest of all degrees. The noise has variance $0.3^2 = 0.09$, and no model can predict new points better than that, because the noise in a new point is unknown by definition. So degree 3 is close to the best possible.
 
-From there, the training error keeps falling, to 0.024 at degree 12 and 0.012 at degree 15. The test error goes the other way, to 0.257 at degree 12 and 2.242 at degree 15, worse than the straight line. The degree-15 curve has 16 parameters for 20 points. It has enough freedom to pass close to almost every point, and it uses that freedom to follow the noise, with wild swings between the points and near the ends.
+From there, the training error keeps falling, to 0.012 at degree 15, while the test error goes the other way, to 2.242, worse than the straight line. The degree-15 curve has 16 parameters for 20 points. It has enough freedom to pass close to almost every point, and it uses that freedom to follow the noise, with wild swings between the points and near the ends.
 
 Simply put, the noise in the training data is random and won't show up the same way in new data. Any part of the model that was fitted to it is useless for prediction, and usually harmful. The training error can't tell the two apart, because to the training error, fitting noise and fitting the pattern look the same.
 
@@ -53,7 +53,7 @@ Overfitting depends on the model and the data together. The same degree-15 polyn
 
 ![Training error in black and test error in red for a degree-15 polynomial against the number of training points, from 18 to 400, both axes on a log scale. The test error starts above 4 at 18 points, drops steeply to about 0.12 at 40 points, and then slowly approaches the dashed noise line at 0.09. The training error starts near 0.01 and rises towards the same line from below](./figures/learning-curve.svg "The degree-15 polynomial with more and more training points, median over 300 random training sets. The two errors close in on the noise level from both sides.")
 
-This plot is called a learning curve. With 20 points the degree-15 model has a test error of 0.72, the median over 300 random training sets. With 50 points it is 0.115, and with 400 points 0.092, almost at the noise level of 0.09. The training error rises at the same time, from 0.014 to 0.086, because with more points the model can no longer go through all of them. The two errors meet at the noise level from opposite sides.
+This plot is called a learning curve. Each point is the median over 300 random training sets, so at 20 points it shows a typical training set rather than the one particular set above. The test error falls to 0.092 at 400 points, almost at the noise level of 0.09. The training error rises at the same time, because with more points the model can no longer go through all of them. The two errors meet at the noise level from opposite sides.
 
 So whether a model overfits depends on how flexible it is compared to how much data there is. Sixteen parameters are far too many for 20 points and no problem for 400. When the two curves are still far apart, more data is likely to help. When they have met, more data won't change much, and only a better model can.
 
@@ -65,11 +65,11 @@ The fix is a third set of data. The training set fits the parameters of each mod
 
 ![A bar split into three parts. Training set, 60 %, fits the parameters. Validation set, 20 %, highlighted in yellow, chooses the model. Test set, 20 %, in pink, measures it once, at the end](./figures/data-splits.svg "A common way to split the data. Each part is used for one job only.")
 
-The shares vary, and 60, 20 and 20 % is just a common choice. With little data, setting aside 40 % hurts, and there are ways to reuse the same points for both training and validation. The rule stays the same, though. Anything used to make a decision about the model can't be used to judge the final result.
+The shares vary, and 60, 20 and 20 % is just a common choice. With little data, setting aside 40 % hurts, and [cross-validation](/posts/evaluating-models/) reuses the same points for both training and validation. The rule stays the same, though. Anything used to make a decision about the model can't be used to judge the final result.
 
 ## Limits
 
-The U-shape is a useful guide, but it is not a law. The number of parameters is a rough measure of complexity, and some models with many parameters behave as if they had far fewer. Very large neural networks often have more parameters than training points, enough to memorise the whole training set, and still generalize well. The full reasons are still being studied. The basic lesson holds anyway, since the only way to know how a model does on new data is to measure it on data it hasn't seen.
+The U-shape is a useful guide, but it is not a law. The number of parameters is a rough measure of complexity, and some models with many parameters behave as if they had far fewer. Very large neural networks can memorise their whole training set and still generalize well, which the [bias-variance note](/posts/the-bias-variance-tradeoff/) comes back to. The basic lesson holds anyway, since the only way to know how a model does on new data is to measure it on data it hasn't seen.
 
 ## Summary
 

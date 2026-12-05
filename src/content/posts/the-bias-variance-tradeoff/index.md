@@ -41,11 +41,11 @@ Take the same setup as in the previous note, the curve $y = \sin(3t) + 0.5t$, 20
 <figcaption>Each degree fitted to many different training sets. The gap between the blue average and the dashed truth is the bias, the spread of the red fits is the variance.</figcaption>
 </figure>
 
-At degree 1, all the straight lines look almost the same, so the variance is small, 0.009. But they all miss the S-shape in the same way, and so does their average. The bias is large, with a squared bias of 0.173. Each line is a dart from the bottom left board.
+At degree 1, all the straight lines look almost the same, so the variance is small. But they all miss the S-shape in the same way, and so does their average, so the bias is large. Each line is a dart from the bottom left board.
 
-At degree 3, the average fit lies right on the true curve, and the squared bias drops to 0.003. The fits spread a little more than the straight lines did, with a variance of 0.016, but they all stay close to the truth.
+At degree 3, the average fit lies right on the true curve, so the bias is almost gone. The fits spread a little more than the straight lines did, but they all stay close to the truth.
 
-At degree 15, the average of the 500 fits is still close to the true curve, with a squared bias of 0.006. But the single fits swing wildly, each one in its own direction, depending on where the noise happened to push the 20 points. The variance is 1.890, two hundred times larger than at degree 1. These are the darts of the top right board, centred on the bullseye and scattered all over it.
+At degree 15, the average of the 500 fits is still close to the true curve. But the single fits swing wildly, each one in its own direction, depending on where the noise happened to push the 20 points. The variance is two hundred times larger than at degree 1. These are the darts of the top right board, centred on the bullseye and scattered all over it.
 
 ## The decomposition
 
@@ -55,7 +55,7 @@ $$
 E\big[(y - \hat{y}(t))^2\big] = \underbrace{\big(f(t) - E[\hat{y}(t)]\big)^2}_{\text{bias}^2} + \underbrace{\operatorname{Var}\big(\hat{y}(t)\big)}_{\text{variance}} + \underbrace{\sigma^2}_{\text{noise}}
 $$
 
-The reasoning goes in three steps. First, split the error into three pieces, $y - \hat{y} = \varepsilon + (f - E[\hat{y}]) + (E[\hat{y}] - \hat{y})$, the noise, the miss of the average and the miss of this model compared to the average. Second, square the sum and take the expectation. Third, notice that the cross terms average to zero. The noise has mean zero and is independent of the training set, and $E[\hat{y}] - \hat{y}$ averages to zero by definition. What remains are the three squares, and their expectations are the squared bias, the [variance](/posts/expectation-and-variance/) and the noise variance.
+The reasoning goes in three steps. First, split the error into three pieces, $y - \hat{y} = \varepsilon + (f - E[\hat{y}]) + (E[\hat{y}] - \hat{y})$, the noise, the miss of the average and the miss of this model compared to the average. Second, square the sum and take the expectation. Third, notice that the cross terms average to zero. The noise has mean zero and is independent of the training set, so every term with $\varepsilon$ in it vanishes. The last cross term is $(f - E[\hat{y}])$ times $(E[\hat{y}] - \hat{y})$, where the first factor is a fixed number and the second averages to zero by definition. What remains are the three squares, and their expectations are the squared bias, the [variance](/posts/expectation-and-variance/) and the noise variance.
 
 Averaging over all inputs $t$ gives the test error. For the polynomials, with $\sigma^2 = 0.3^2 = 0.09$:
 
@@ -66,11 +66,11 @@ Averaging over all inputs $t$ gives the test error. For the polynomials, with $\
 | 12 | 0.000 | 0.100 | 0.090 | 0.190 |
 | 15 | 0.006 | 1.890 | 0.090 | 1.987 |
 
-The test errors are close to those of the single training set in the previous note, 0.262 at degree 1 and 0.101 at degree 3. They are not the same, because the previous note had one particular training set, one dart, while these are averages over 500.
+The test errors differ a little from the previous note's, because that note had one particular training set, one dart, while these are averages over 500.
 
 ## Why it is a tradeoff
 
-A more flexible model can follow more shapes, so its average fit gets closer to the truth and the bias goes down. But the same freedom lets it follow the noise of each training set, so the fits differ more from set to set and the variance goes up. From degree 1 to 3 the bias falls by 0.170 while the variance grows by only 0.007, so the test error drops. From degree 3 on there is almost no bias left to remove, and every extra degree only adds variance. The sum of a falling curve and a rising curve is the U.
+A more flexible model can follow more shapes, so its average fit gets closer to the truth and the bias goes down. But the same freedom lets it follow the noise of each training set, so the fits differ more from set to set and the variance goes up. From degree 1 to 3 the bias falls far more than the variance grows, so the test error drops. From degree 3 on there is almost no bias left to remove, and every extra degree only adds variance. The sum of a falling curve and a rising curve is the U.
 
 This ties back to the [previous note](/posts/overfitting-and-generalization/) directly. Underfitting is high bias, a model that is wrong in the same way whatever the training set. Overfitting is high variance, a model whose fit depends on the noise of the particular sample. The bottom of the U is where the two are balanced, not where either one is zero.
 
@@ -80,7 +80,7 @@ And it explains the learning curve. With more training points, the noise in diff
 
 ## What moves each part
 
-The decomposition tells you which way to push. A model with high bias needs more flexibility, like a higher degree or better features. A model with high variance needs more data, a less flexible model, or some way to keep the parameters from following the noise. Averaging the predictions of many models trained on different samples also lowers variance, for the same reason a [sample mean](/posts/sampling-and-the-law-of-large-numbers/) varies less than a single value. The noise stays whatever you do.
+The decomposition tells you which way to push. A model with high bias needs more flexibility, like a higher degree or better features. A model with high variance needs more data, a less flexible model, or some way to keep the parameters from following the noise, which is what [regularization](/posts/regularization/) does. Averaging the predictions of many models trained on different samples also lowers variance, the idea behind [random forests](/posts/random-forests-and-boosting/), for the same reason a [sample mean](/posts/sampling-and-the-law-of-large-numbers/) varies less than a single value. The noise stays whatever you do.
 
 ## Limits
 

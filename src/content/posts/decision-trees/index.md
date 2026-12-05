@@ -20,9 +20,11 @@ Published posts (draft: false) can't contain placeholders: the build stops and n
 
 A decision tree makes a prediction by asking a series of yes/no questions about the features, each one depending on the answer to the last. It is a flowchart, and each final box, called a leaf, holds a prediction. The questions aren't written by hand. They are learned from the data, one at a time, by picking the question that best separates the examples.
 
+[Naive Bayes](/posts/naive-bayes/) assumed that each feature says something on its own, and a linear model adds up one weight per feature in the same way. Neither can express that a feature matters only when another one has a certain value, unless someone builds a product feature by hand. A tree learns such interactions by itself, because each question is asked only on one branch of the previous answers.
+
 ## A tree of questions
 
-The running example is a bank deciding whether a loan applicant will repay. Each of 120 past applicants is described by two features, their yearly income and the share of their income that already goes to debt payments. 50 of them defaulted (failed to repay) and 70 repaid. Defaults are common when debt payments take more than about 40 % of income, and also when income is low and debt payments take more than about 20 %.
+The running example is a bank deciding whether a loan applicant will repay. Each of 120 past applicants is described by two features, their yearly income and the share of their income that already goes to debt payments. 50 of them defaulted (failed to repay) and 70 repaid. The data is made up, from a rule where defaults are common when debt payments take more than about 40 % of income, and also when income is low and debt payments take more than about 20 %. The risky region is L-shaped, and no straight line, the only boundary [logistic regression](/posts/linear-models/) can draw on these two features, can trace it.
 
 The tree learned from these 120 applicants starts with the question "are debt payments below 40 % of income?". For those who answer yes, the next question is "is income below 35k?", and for those with low income it asks "are debt payments below 20 %?". An applicant with an income of 30k and debt payments at 25 % answers yes, yes and no, and lands in a leaf where 9 of 10 past applicants defaulted.
 
@@ -49,7 +51,7 @@ Training means trying every possible question and keeping the one with the lowes
 
 The curves show that the choice isn't arbitrary. For the root, the income curve never gets below 0.85 bits, while the debt curve dips to 0.70 at 40 %. On the low-debt side, the dip moves to the income axis at 35k, because there, income is what separates the defaults. The 7 splits of the depth-3 tree take 7 such searches.
 
-Entropy here is closely tied to the cross-entropy loss from the [linear models note](/posts/linear-models/). A leaf predicts the share of defaults among its training applicants as the probability of default, 9 of 10 for the leaf above. The average cross-entropy of that prediction over the applicants in the leaf is exactly the leaf's entropy. So a split that lowers the entropy lowers the tree's cross-entropy on the training data, the same loss that logistic regression minimizes. Another common choice is the Gini impurity, $1 - p^2 - (1-p)^2$ for a share $p$ of defaults, which behaves almost the same and is a little faster to compute.
+Entropy here is closely tied to the cross-entropy loss from the [linear models note](/posts/linear-models/). A leaf predicts the share of defaults among its training applicants as the probability of default, 9 of 10 for the leaf above. The average cross-entropy of that prediction over the applicants in the leaf is exactly the leaf's entropy. So a split that lowers the entropy lowers the tree's cross-entropy on the training data, the same loss that logistic regression minimizes.
 
 The search is greedy. It picks the best split now and never goes back to change it, even if a different first split would have allowed a better tree later. Finding the truly best tree is far too slow, and the greedy tree is usually good enough.
 
@@ -71,7 +73,7 @@ The common limits are a maximum depth, a minimum number of examples per leaf, an
 
 ## Strengths and weaknesses
 
-Trees are easy to read, and each prediction comes with its reason. They need no feature scaling, since a question compares one feature with a threshold and never mixes features in a distance, unlike kNN. They handle category features like the type of a loan as naturally as numbers, and they pick up interactions, like low income mattering only at moderate debt, without being told.
+Trees are easy to read, and each prediction comes with its reason. They need no feature scaling, since a question compares one feature with a threshold and never mixes features in a distance, unlike kNN. They handle category features like the type of a loan as naturally as numbers, and they find interactions like the L-shape on their own.
 
 Their boundaries are always made of steps parallel to the axes, so a diagonal boundary needs many small steps. The bigger problem is that trees are unstable. A small change in the training data can change the first split, and with it everything below, so two similar datasets can give very different trees. In the language of the [bias-variance tradeoff](/posts/the-bias-variance-tradeoff/), a single deep tree has very high variance.
 

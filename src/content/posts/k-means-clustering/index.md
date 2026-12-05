@@ -42,7 +42,7 @@ It starts from $k$ centres placed somewhere, and stops when the assign step no l
 
 The four centres start close together in the middle, so the first assign step cuts the customers into four rough slices, and the slices don't match the real groups. Then each centre moves to the mean of its slice, which pulls it towards the dense groups. The regions move with the centres, so some customers now lie in another centre's region, and the next assign step recolours them. After four iterations, nothing changes any more.
 
-The result is four segments: occasional small buyers, averaging 164 € and 4 orders a year, occasional big spenders at 1,840 € and 6 orders, frequent small buyers at 794 € and 38 orders, and loyal regulars at 1,616 € and 25 orders. The algorithm only found the groups. The names come from looking at the centres afterwards.
+The result is four segments, with the centres converted back to euros and orders: occasional small buyers, averaging 164 € and 4 orders a year, occasional big spenders at 1,840 € and 6 orders, frequent small buyers at 794 € and 38 orders, and loyal regulars at 1,616 € and 25 orders. The algorithm only found the groups. The names come from looking at the centres afterwards.
 
 ## What it minimizes
 
@@ -52,7 +52,7 @@ $$
 J = \sum_{i=1}^{n} \|\mathbf{x}_i - \mathbf{c}_{a(i)}\|^2
 $$
 
-where $a(i)$ is the cluster of point $i$ and $\mathbf{c}_k$ is the centre of cluster $k$. Each step lowers $J$ or leaves it unchanged. The assign step gives each point its nearest centre, which can only shorten its distance. The update step puts each centre at the mean of its points, and the mean is exactly the point with the smallest total squared distance to them, the same fact behind [least squares](/posts/least-squares/). So $J$ never goes up, and with only finitely many ways to assign the points, the algorithm always stops. In the animation, $J$ after each assign step falls from 286.9 to 58.2, 38.4, 22.1 and finally 22.0, and each update step lowers it further in between.
+where $a(i)$ is the cluster of point $i$ and $\mathbf{c}_k$ is the centre of cluster $k$. Each step lowers $J$ or leaves it unchanged. The assign step gives each point its nearest centre, which can only shorten its distance. The update step puts each centre at the mean of its points, and the mean is exactly the point with the smallest total squared distance to them, the same fact behind [least squares](/posts/least-squares/). So $J$ never goes up, and with only finitely many ways to assign the points, the algorithm always stops. In the animation, $J$ falls from 286.9 after the first assign step to 22.0 at the end.
 
 The catch is that it stops at the nearest valley, which isn't always the deepest one. Like [gradient descent](/posts/gradient-descent/) on a non-convex function, where it ends up depends on where it starts.
 
@@ -69,13 +69,13 @@ There are two standard fixes, and both are cheap. One is to run k-means several 
 
 $J$ always falls as $k$ grows, since more centres means every point is closer to one. With $k = n$, every point is its own cluster and $J = 0$. So $J$ alone can't choose $k$.
 
-For the customers, the best $J$ for $k$ from 1 to 8 is 400, 198, 56, 22, 18.5, 15.6, 13.2 and 11.5. Each of the first three extra clusters removes a large part of the remaining distance, but after $k = 4$ the gains are small. This bend in the curve is called the elbow, and it suggests 4 clusters.
+For the customers, each of the first three extra clusters removes a large part of the remaining distance, taking the best $J$ from 400 with one cluster to 22 with four. After that the gains are small, and eight clusters still leave 11.5. This bend in the curve is called the elbow, and it suggests 4 clusters.
 
 Real data rarely has such a clear elbow. Without labels, there is no test set to measure against, so the right $k$ also depends on the use. A shop that can only run three campaigns needs three segments, whatever the elbow says.
 
 ## Limits
 
-k-means assigns each point to its nearest centre, so the boundaries between clusters are always straight, and the clusters come out roughly round and of similar spread. Long, curved or nested groups, like the ring in the [support vector machines note](/posts/support-vector-machines/), get cut into pieces. The clusters depend on the scaling, as in kNN, so a different choice of units gives different segments. And since each centre is a mean, a few extreme customers can pull a centre away from the bulk of its group.
+k-means assigns each point to its nearest centre, so the boundaries between clusters are always straight, and the clusters come out roughly round and of similar spread. Long, curved or nested groups, like the ring in the [support vector machines note](/posts/support-vector-machines/), get cut into pieces. The clusters depend on the scaling, as in kNN, so a different choice of units gives different segments. More generally, the clusters are only as good as the features someone chose to describe the customers with, since k-means only sees distances between them. And since each centre is a mean, a few extreme customers can pull a centre away from the bulk of its group.
 
 ## Summary
 

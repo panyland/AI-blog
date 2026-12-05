@@ -18,7 +18,7 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-Machine learning is a way of building programs where the behaviour comes from examples instead of from rules a person writes. You show the program many inputs together with the right answers, and it adjusts itself until its own answers match. All the tools for this are already in place. The foundations notes gave the language of vectors, functions and derivatives, the statistics notes gave a way to reason about noisy data, and the optimization notes gave a way to find the best setting of many numbers at once. This note puts them together.
+Machine learning is a way of building programs where the behaviour comes from examples instead of from rules a person writes. You show the program many inputs together with the right answers, and it adjusts itself until its own answers match. The [optimization notes](/posts/optimization-problems/) always started from a function to minimise that was simply given. In machine learning, that function comes from data. It measures how wrong the program's answers are on the examples, and minimising it is the learning. The foundations notes gave the language of vectors, functions and derivatives, the statistics notes a way to reason about noisy data, and this note puts all three together.
 
 ## Programs written by hand
 
@@ -30,7 +30,7 @@ Now try to write the rules for recognising a handwritten 7. To a computer, a sma
 
 A first try could be "a horizontal stroke at the top, and a diagonal stroke going down to the left". But people write a 7 with a short top or a long one, slanted or upright, with a line across the middle or without it, thick or thin, small in a corner or filling the whole image. Shift the same 7 by two pixels and almost all of the 784 numbers change. Every rule needs exceptions, the exceptions need their own exceptions, and a 1 or a 4 can still pass all of them.
 
-The problem is that people recognise a 7 without knowing how they do it. The knowledge is there, but it can't be written down as steps. The same goes for telling a cat from a dog in a photo, understanding speech, or guessing which word comes next in a sentence.
+The problem is that people recognise a 7 without knowing how they do it. The knowledge is there, but it can't be written down as steps. The same goes for telling a cat from a dog in a photo, understanding speech, or guessing which word comes next in a sentence. The raw pixels stay a problem for a while, too. The simpler learning methods of the next notes find raw brightness values hard to use, and work best when a person first turns them into a few more telling numbers, such as whether the digit has a closed loop. Learning those numbers from the pixels as well is what [deep learning](/posts/multilayer-perceptron/) adds.
 
 ## Learning from examples
 
@@ -46,7 +46,7 @@ When the target is a number, like the price of a house or tomorrow's temperature
 
 The running example here is the data from the [SGD note](/posts/stochastic-gradient-descent/): 1,000 points scattered around the line $y = 1 + 0.5t$, with $t$ between $-1$ and $2$ and normal noise with standard deviation 0.5. Each input is a single number $t$, and each target is the $y$ that was measured with it. Seen this way, it is a regression problem, predicting $y$ from $t$.
 
-Learning needs four things, and each one comes from an earlier stage.
+Besides the data, learning needs three things, a model, a loss and a way to train, and each one comes from an earlier stage.
 
 ## The model, from the foundations
 
@@ -54,7 +54,7 @@ A model is a [function](/posts/functions/) that takes an input and gives a predi
 
 For the running example, the model is a straight line, $\hat{y} = c + mt$, with two parameters $\theta = (c, m)$. Each choice of $c$ and $m$ is a different line, and the family contains all of them.
 
-With many features, the line becomes a weighted sum of all of them, $\hat{y} = w_1 x_1 + \dots + w_d x_d + b$, which is the [dot product](/posts/the-dot-product/) $\mathbf{w} \cdot \mathbf{x} + b$. For a whole dataset at once, it becomes one [matrix](/posts/matrices/) times a vector, exactly the $A\mathbf{x}$ of [least squares](/posts/least-squares/). Larger models chain many such steps, but they are still functions built from vectors and matrices. This is why the linear algebra came first.
+With many features, the line becomes a weighted sum of all of them, $\hat{y} = w_1 x_1 + \dots + w_d x_d + b$, which is the [dot product](/posts/the-dot-product/) $\mathbf{w} \cdot \mathbf{x} + b$. For a whole dataset at once, it becomes one [matrix](/posts/matrices/) times a vector, exactly the $A\mathbf{x}$ of [least squares](/posts/least-squares/), where each row of $A$ holds the features of one example and the vector multiplying it holds the weights. Larger models chain many such steps, but they are still functions built from vectors and matrices. This is why the linear algebra came first.
 
 ## The loss, from statistics
 
@@ -102,7 +102,7 @@ This is why the training loss can't be trusted to judge a model. The honest chec
 
 ## One recipe, many methods
 
-Every method in machine learning follows the same recipe, and they differ in the pieces they use. Linear models use weighted sums of the features as the model, with squared error or cross-entropy as the loss. Decision trees use a sequence of yes/no questions about the features. Nearest neighbours skip training almost entirely, and predict from the most similar examples in the data. Neural networks chain many weighted sums with simple functions in between, and are trained with exactly the gradient descent from the optimization notes.
+Every method in machine learning follows the same recipe, and they differ in the pieces they use. The next notes go through them in an order where each one fixes a limit of the one before. [Linear models](/posts/linear-models/) come first, a weighted sum of the features, simple and fast, but they can only draw straight boundaries. [Nearest neighbours](/posts/k-nearest-neighbors/) and [decision trees](/posts/decision-trees/) follow any shape of boundary, but they can only use the features they are given, and with many raw numbers, like the pixels of a large photo, they lose their footing. [Neural networks](/posts/multilayer-perceptron/) chain many weighted sums with simple functions in between, learn their own features, and are trained with exactly the gradient descent from the optimization notes.
 
 Whatever the model, the same question about new data comes up. A model that is too simple misses the pattern, and one that is too flexible learns the noise, as the curve above did. Choosing a model that generalizes well is the main problem of machine learning, much more than reaching the minimum of the training loss.
 
@@ -110,4 +110,4 @@ Seen this way, machine learning is statistics with a computer doing the fitting,
 
 ## Summary
 
-Simply put, machine learning builds a program from examples instead of hand-written rules, which is needed whenever people can give the answers but not the method, like recognising a handwritten 7. It has four pieces. The model is a function $f_\theta$ with adjustable parameters, built from vectors and matrices. The loss measures how wrong the predictions are, and comes from maximum likelihood, as squared error or cross-entropy. Training minimises the loss with gradient descent and its variants. And what counts in the end is generalization, the expected loss on new data, which the training loss underestimates and a separate test set measures.
+Simply put, machine learning builds a program from examples instead of hand-written rules, which is needed whenever people can give the answers but not the method, like recognising a handwritten 7. Besides the data, it has three pieces. The model is a function $f_\theta$ with adjustable parameters, built from vectors and matrices. The loss measures how wrong the predictions are, and comes from maximum likelihood, as squared error or cross-entropy. Training minimises the loss with gradient descent and its variants. And what counts in the end is generalization, the expected loss on new data, which the training loss underestimates and a separate test set measures.

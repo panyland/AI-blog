@@ -18,7 +18,7 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-Principal component analysis (PCA) describes data with fewer features while keeping as much of its variation as possible. It is different from the other notes in this stage. There is no target and no prediction, so it isn't a learning algorithm in the sense of the earlier notes. It is dimension reduction, a way to change how the data is described, usually as a step before another method.
+Principal component analysis (PCA) describes data with fewer features while keeping as much of its variation as possible. Like [k-means](/posts/k-means-clustering/), it works without labels, but where k-means looked for groups of similar examples, PCA looks for the few directions along which the examples differ most. It is dimension reduction, a way to change how the data is described, usually as a step before another method.
 
 ## Why fewer dimensions
 
@@ -73,7 +73,7 @@ More components keep more of each image. Going back from $k$ components to 64 pi
 
 ![The same handwritten 3 rebuilt from 1, 2, 5, 10, 20 and 64 principal components, keeping 15 %, 29 %, 54 %, 74 %, 89 % and 100 % of the variance. With 1 or 2 components it is a blurry blob, with 5 it starts to look like a 3, and from 10 on it is clearly a 3](./figures/reconstruction.svg "One image rebuilt from more and more components. Ten components out of 64 already give a clear 3.")
 
-With 10 of the 64 components, 74 % of the variance is kept and the 3 is clearly readable. 21 components keep 90 %, and 29 keep 95 %. Three of the eigenvalues are exactly zero, because three pixels near the edges are blank in every image and never vary.
+With 10 of the 64 components, 74 % of the variance is kept and the 3 is clearly readable. 21 components keep 90 %, and 29 keep 95 %.
 
 ## Choosing k
 
@@ -81,16 +81,16 @@ The usual way to choose $k$ is the share of variance kept, often 90 % or 95 %, h
 
 ## Limits
 
-PCA only finds straight directions. Data that lies along a curve, like the ring in the [support vector machines note](/posts/support-vector-machines/), needs as many components as the curve bends through.
+PCA only finds straight directions. Data that lies along a curve, like the ring in the [support vector machines note](/posts/support-vector-machines/), can't be flattened onto fewer dimensions by a straight projection without folding distant parts of the curve on top of each other.
 
 Variance isn't the same as usefulness. PCA keeps the directions where the data varies most, but the feature that separates two classes may vary only a little. Dropping low-variance components can throw away exactly what a classifier needed, since PCA never looks at the labels.
 
 The result depends on the units. A feature measured in larger numbers has a larger variance and dominates the first components, so features in different units should be standardized first. And a component is a mix of all the original features, so it doesn't always have a clear meaning like "overall ability".
 
-## Other ways to reduce dimensions
+## What the stage leaves open
 
-PCA is the oldest and simplest method, but not the only one. Methods like t-SNE and UMAP are non-linear and mostly used to draw 2D maps of high-dimensional data. Instead of keeping the variance, they try to keep each point's nearest neighbours close to it on the map, so groups show more clearly than in PCA, but distances across the map mean less. Each method keeps a different kind of structure, so the choice depends on what the reduced data is for.
+PCA builds new features from the data, but only straight combinations of the old ones, and without looking at the labels. Non-linear methods like t-SNE and UMAP draw better 2D maps, but only as pictures, not as features for a model. Every other method in this stage worked on features someone chose, the raw pixels, the words of an email, income and debt, and a kernel or a scaling on top of them. The next step is to learn the features themselves, curved and shaped by the task, which is what the [multilayer perceptron](/posts/multilayer-perceptron/) does. The [autoencoder note](/posts/autoencoders-and-generative-models/) later returns to PCA and makes it non-linear.
 
 ## Summary
 
-Simply put, PCA replaces many correlated features with a few new ones, the directions along which the data varies most. Keeping the most variance along a direction is the same as losing the least distance to it, by Pythagoras, and the best directions are the eigenvectors of the covariance matrix, with the eigenvalues as their variances. The number of components is chosen by the share of variance kept, or by what the reduced data is for. PCA is linear, ignores labels and depends on units, and non-linear methods like t-SNE and UMAP keep other kinds of structure.
+Simply put, PCA replaces many correlated features with a few new ones, the directions along which the data varies most. Keeping the most variance along a direction is the same as losing the least distance to it, by Pythagoras, and the best directions are the eigenvectors of the covariance matrix, with the eigenvalues as their variances. The number of components is chosen by the share of variance kept, or by what the reduced data is for. PCA is linear, ignores labels and depends on units, so the features it builds are only straight mixes of the ones it was given.

@@ -36,7 +36,7 @@ $$
 L(\mathbf{w}) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{d} w_j^2
 $$
 
-The first term rewards fitting the data, the second punishes large weights. The constant $w_0$ is left out of the penalty, because it only moves the whole curve up or down. Minimizing $L$ now means finding a balance. A weight only grows large if it reduces the squared error by more than its penalty costs.
+The first term rewards fitting the data, the second punishes large weights. The squared misses are summed here, not averaged as in the [what is machine learning note](/posts/what-is-machine-learning/), which only changes the scale of $\lambda$ by the factor $n$. The constant $w_0$ is left out of the penalty, because it only moves the whole curve up or down. Minimizing $L$ now means finding a balance. A weight only grows large if it reduces the squared error by more than its penalty costs.
 
 The number $\lambda$ (lambda) sets how much the penalty counts. With $\lambda = 0$ it is plain least squares. A large $\lambda$ makes every weight expensive, so they all shrink towards zero, and the curve flattens out.
 
@@ -45,7 +45,7 @@ The number $\lambda$ (lambda) sets how much the penalty counts. With $\lambda = 
 <figcaption>The same degree-15 polynomial with a penalty that gets weaker step by step. Only λ changes, not the degree.</figcaption>
 </figure>
 
-The animation keeps the degree at 15 and only turns down $\lambda$. At $\lambda = 100$ the curve is nearly flat, with a training error of 0.767 and a test error of 0.907. The model underfits, because the penalty doesn't let it bend. At $\lambda = 0.01$ the curve follows the S-shape, and the test error drops to 0.107, almost as low as the degree-3 fit's 0.101. Below that, the curve starts to chase the points again, and at $\lambda = 0$ the test error is back at 2.242.
+The animation keeps the degree at 15 and only turns down $\lambda$. At $\lambda = 100$ the curve is nearly flat, and the model underfits, because the penalty doesn't let it bend. At $\lambda = 0.01$ the curve follows the S-shape, and the test error drops to 0.107, almost as low as the degree-3 fit's 0.101. Below that, the curve starts to chase the points again, and at $\lambda = 0$ it is back to the wild swings of the overfitting note.
 
 This is the same U as in the overfitting note, but turned by a different dial. There, the degree set the flexibility, in whole steps. Here, $\lambda$ sets it smoothly, and the model keeps all 16 of its parameters. In bias-variance terms, a larger $\lambda$ means more bias and less variance.
 
@@ -65,7 +65,7 @@ $$
 
 The difference looks small, but it changes what happens to the weights. Ridge makes all weights smaller but almost never exactly zero. Lasso sets many of them to exactly zero, and so it drops those features from the model completely. For the degree-15 polynomial, with $\lambda$ chosen on the validation set, lasso keeps 6 of the 15 powers of $t$ and sets the other 9 to zero. Its test error is 0.106, the same as ridge.
 
-The reason shows up with two weights. The penalty works like a limit on how far the weights can go from zero, a circle for ridge and a diamond for lasso. The squared error forms a bowl around the unpenalized fit, and the penalized fit is where the smallest contour of the bowl touches the region, as in [constrained optimization](/posts/constrained-optimization/).
+The reason shows up with two weights, through [constrained optimization](/posts/constrained-optimization/). Minimising the squared error under the constraint $w_1^2 + w_2^2 \le c$, the weights inside a circle, gives a Lagrangian of exactly the ridge form, the error plus a multiple of $\sum w_j^2$. So the penalty is a constraint in disguise, $\lambda$ plays the role of the Lagrange multiplier, and a larger $\lambda$ goes with a smaller circle. For lasso, the allowed region $|w_1| + |w_2| \le c$ is a diamond. The squared error forms a bowl around the unpenalized fit, and the penalized fit is where the smallest contour of the bowl touches the region.
 
 ![Two panels, each with axes w1 and w2, a red dot at the unpenalized fit up and to the right, and elliptical contours around it. Left, ridge: a yellow circle around the origin, and the red contour touches it at a blue dot where both weights are positive. Right, lasso: a yellow diamond with corners on the axes, and the red contour touches it at the corner on the w1 axis, where w2 is exactly zero](./figures/l1-l2-geometry.svg "The penalized fit (blue) is where the error contours first touch the allowed region. The circle has no corners, so both weights stay non-zero. The diamond's corners lie on the axes, so the fit often lands where one weight is exactly zero.")
 
@@ -75,7 +75,9 @@ Simply put, ridge shrinks every weight a little, and lasso removes some weights 
 
 ## Beyond the penalty
 
-A penalty on the weights is the most direct form of regularization, but anything that keeps a model from fitting the noise of its training set does the same job. Stopping gradient descent before the training error reaches its minimum, called early stopping, keeps the weights from growing large. Averaging many models trained on different samples lowers the variance. Adding more data, or slightly altered copies of the existing data, makes the noise harder to memorise. One practical point applies to all penalties: scale the features to similar ranges first, because the penalty treats every weight the same, and a feature measured in large units would otherwise get off cheaply.
+A penalty on the weights is the most direct form of regularization, but anything that keeps a model from fitting the noise of its training set does the same job. [Early stopping](/posts/training-neural-networks/), ending gradient descent before the training error reaches its minimum, keeps the weights from growing large. Averaging many models trained on different samples lowers the variance, as [random forests](/posts/random-forests-and-boosting/) do. More data, or slightly altered copies of the existing data, makes the noise harder to memorise.
+
+One practical point applies to all penalties. Scale the features to similar ranges first, because the penalty treats every weight the same, and a feature measured in large units would otherwise get off cheaply.
 
 ## Summary
 

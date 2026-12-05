@@ -50,7 +50,7 @@ For classification, the target is a class. With two classes, write $y = 1$ for s
 
 The running example is 60 emails, 28 of them spam, described by two features, the number of links in the email and the share of capital letters in percent. Spam tends to have more of both, but not always, and some normal emails look like spam and the other way around.
 
-Start with the number of links alone and fit an ordinary line to the 0s and 1s by least squares. The line goes up, which is right, but it doesn't stay between 0 and 1. At 12 links it predicts 1.52, which can't be a probability, and below zero links it would go negative. A line goes on forever in both directions, and probabilities don't.
+Start with the number of links alone and fit an ordinary line to the 0s and 1s by least squares. The line goes up, which is right, but it doesn't stay between 0 and 1. At 12 links it predicts 1.52, which can't be a probability. A line goes on forever in both directions, so it always leaves the range from 0 to 1, above 1 on one side and below 0 on the other.
 
 ![Two panels with the same 60 emails, number of links on the horizontal axis, each email at height 1 if spam and 0 if not. Left: a straight red line fitted by least squares, climbing out of the band between 0 and 1 above about 7.5 links. Right: a blue S-shaped curve that starts near 0, crosses 0.5 at about 3.2 links, marked with dashed lines, and flattens out just below 1](./figures/line-vs-sigmoid.svg "The straight line leaves the band between 0 and 1. The sigmoid of a straight line bends to stay inside it.")
 
@@ -84,7 +84,7 @@ $$
 
 which is the [cross-entropy](/posts/entropy/), the same one the entropy note used for 7 cats and 3 dogs. Only one of the two terms is there for each email, $\ln p_i$ for spam and $\ln(1 - p_i)$ for normal email, so the loss is the average surprise of the model at the true labels.
 
-Unlike least squares, this has no formula for the minimum, so it is found with [gradient descent](/posts/gradient-descent/). The gradient comes out surprisingly simple. By the [chain rule](/posts/the-chain-rule/), the derivative of the sigmoid cancels against the derivative of the logarithm, and what is left is
+Unlike least squares, this has no formula for the minimum, so it is found with [gradient descent](/posts/gradient-descent/). The gradient comes out surprisingly simple. The sigmoid has the derivative $\sigma'(z) = \sigma(z)\,(1 - \sigma(z))$, which is $p(1 - p)$, and by the [chain rule](/posts/the-chain-rule/) it cancels against the $1/p$ and $1/(1-p)$ from the derivative of the logarithms. What is left is
 
 $$
 \nabla_{\mathbf{w}} L = \frac{1}{n} \sum_{i=1}^{n} (p_i - y_i) \, \mathbf{x}_i
@@ -103,7 +103,7 @@ $$
 p = \sigma(-5.38 + 0.42 \cdot \text{links} + 0.31 \cdot \text{capitals})
 $$
 
-Each link adds 0.42 to the log-odds, which multiplies the odds of spam by $e^{0.42} = 1.52$. Each percentage point of capital letters multiplies them by $e^{0.31} = 1.36$. An email with 5 links and 20 % capitals gets a score of 2.85 and a 95 % chance of spam. One with a single link and 8 % capitals gets a score of $-2.51$ and an 8 % chance. The final cross-entropy is 0.399, and 51 of the 60 emails, 85 %, land on the right side.
+Each link adds 0.42 to the log-odds, which multiplies the odds of spam by $e^{0.42} = 1.52$. An email with 5 links and 20 % capitals gets a score of 2.85 and a 95 % chance of spam. In all, 51 of the 60 emails land on the right side.
 
 ## The decision boundary
 
@@ -117,7 +117,9 @@ That is the equation of a straight line with two features, and of a plane or a f
 
 ![A 3D surface over number of links and share of capital letters, with the probability of spam as the height. The surface is blue and close to 0 over few links and few capitals, and rises in an S-shape to red and close to 1 over many links and many capitals. Blue dots for normal emails lie on the floor, red dots for spam at height 1, and a black line on the floor marks the decision boundary, below a dashed line where the surface crosses 0.5](./figures/probability-surface.svg "The probability of spam over both features. The sheet crosses 0.5 along a straight line, and that line on the floor is the decision boundary.")
 
-The boundary is always straight, whatever the data looks like. That is the strength and the limit of logistic regression. The model is simple, fast to train and easy to read, but it can only split the data with a straight cut. As in linear regression, new features like squares or products of the old ones can bend the boundary, but they have to be chosen by hand.
+The boundary is always straight, whatever the data looks like. That is the strength and the limit of logistic regression. The model is simple, fast to train and easy to read, but it can only split the data with a straight cut.
+
+## More than two classes
 
 With more than two classes, such as the digits 0 to 9, the model computes one score per class, $z_k = \mathbf{w}_k \cdot \mathbf{x} + b_k$, and the softmax function turns all of them into probabilities that add up to 1:
 
@@ -153,10 +155,14 @@ All three models are built the same way, from three choices:
 | logistic regression | 0 or 1 | Bernoulli | $p = \sigma(z)$ | cross-entropy |
 | Poisson regression | count | Poisson | $\lambda = e^z$ | Poisson negative log-likelihood |
 
-Models built this way are called generalized linear models (GLMs). The inverse of the function in the fourth column, the one that takes the mean back to the score, is called the link function. For logistic regression it is the log-odds, and for Poisson regression the logarithm. The same recipe works for other targets too, such as waiting times or proportions, by picking a distribution that fits them.
+Models built this way are called generalized linear models (GLMs). The inverse of the function in the "score to mean" column, the one that takes the mean back to the score, is called the link function. For logistic regression it is the log-odds, and for Poisson regression the logarithm. The same recipe works for other targets too, such as waiting times or proportions, by picking a distribution that fits them.
 
 Simply put, the linear score does the actual work of weighing the features, and the rest only adapts it to the kind of target. That is why the idea is so useful. One model with one kind of gradient covers numbers, classes and counts, and its weights can always be read off as the effect of one feature with the others held fixed.
 
+## What a straight cut can't do
+
+The price of that simplicity is the same in all three. The score is a weighted sum, so each feature can only push it up or down at a fixed rate, and a classifier's boundary is always flat. New features like $t^2$ or the product of two features can bend it, as in the degree-7 curve, but a person has to choose them by hand, and choosing too many brings its own problem, as the [next note](/posts/overfitting-and-generalization/) shows. The methods after that find curved boundaries in other ways, and [neural networks](/posts/multilayer-perceptron/) finally learn the features themselves.
+
 ## Summary
 
-A linear model computes a score $z = \mathbf{w} \cdot \mathbf{x} + b$, a weighted sum of the features. Linear regression uses the score as the prediction, and with many features it is still least squares, now fitting a plane instead of a line. Logistic regression passes the score through the sigmoid to get a probability, so the score is the log-odds. It is trained by minimising the cross-entropy with gradient descent, and its decision boundary, where the score is zero, is always straight. Poisson regression takes the exponential of the score to get a positive count. All three are generalized linear models, a linear score, a function that maps it to the target's range, and a distribution that gives the loss.
+A linear model computes a score $z = \mathbf{w} \cdot \mathbf{x} + b$, a weighted sum of the features. Linear regression uses the score as the prediction, and with many features it is still least squares, now fitting a plane instead of a line. Logistic regression passes the score through the sigmoid to get a probability, so the score is the log-odds. It is trained by minimising the cross-entropy with gradient descent, and its decision boundary, where the score is zero, is always straight. Poisson regression takes the exponential of the score to get a positive count. All three are generalized linear models, a linear score, a function that maps it to the target's range, and a distribution that gives the loss. Their limit is the straight cut, which only features chosen by hand can bend.

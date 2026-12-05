@@ -18,7 +18,7 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-An autoencoder is a neural network trained to rebuild its own input after squeezing it through a narrow middle layer. The middle layer is much smaller than the input, so the network has to find a short description of each example that still holds enough to rebuild it. These descriptions are called latent codes, and the space they live in is the latent space. With a small change, the same idea gives a generative model, a network that can make new examples that look like the ones it was trained on.
+An autoencoder is a neural network trained to rebuild its own input after squeezing it through a narrow middle layer. The middle layer is much smaller than the input, so the network has to find a short description of each example that still holds enough to rebuild it. These descriptions are called latent codes, and the space they live in is the latent space. The networks in the earlier notes learned their features to predict a label, while an autoencoder learns them from the inputs alone, which makes it a learned, nonlinear version of [PCA](/posts/principal-component-analysis/). With a small change, the same idea gives a generative model, a network that can make new examples that look like the ones it was trained on.
 
 ## The toy images
 

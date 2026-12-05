@@ -18,7 +18,7 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-Evaluating a model means measuring how well it does on new data, with a number that fits the task. The [overfitting note](/posts/overfitting-and-generalization/) settled which data to measure on, a test set the model never saw. This note is about what to measure, and how to keep the measurement honest.
+Evaluating a model means measuring how well it does on new data, with a number that fits the task. The [previous note](/posts/regularization/) chose $\lambda$ by comparing errors on a validation set, and the [overfitting note](/posts/overfitting-and-generalization/) settled which data to measure on. This note is about which number to compare, and how to keep the measurement honest.
 
 The [what is machine learning note](/posts/what-is-machine-learning/) split tasks into two kinds. In regression, the target is a number, like a house price. In classification, it is a category, like spam or not spam. The [linear models note](/posts/linear-models/) had one of each, linear regression for prices and logistic regression for spam. The two kinds of task need different metrics, because "how far off" means something different for a number than for a category.
 
@@ -101,7 +101,7 @@ The same four counts are often written as a 2×2 table, called the confusion mat
 | **actual spam** | 11 (TP) | 9 (FN) |
 | **actual normal** | 4 (FP) | 176 (TN) |
 
-When one number is needed, the F1 score combines the two as their harmonic mean, $F_1 = 2 \cdot \frac{\text{precision} \cdot \text{recall}}{\text{precision} + \text{recall}}$, here 0.63. It is only high when both are high.
+When one number is needed, the F1 score combines the two in a way that is only high when both are high.
 
 ## Thresholds
 
@@ -114,25 +114,23 @@ The threshold 0.5 is a choice, not part of the model. The model gives a probabil
 
 The dots are placed so that emails with a higher probability of spam sit closer to the centre, so every threshold is a circle. Most spam is near the middle, which is what a good model should do, but some of it sits farther out than some normal emails, and no circle can separate them perfectly.
 
-At 0.9, the circle is small and careful. It flags only 10 emails, 8 of them spam, for a precision of 0.80 but a recall of only 0.40. At 0.1, it catches 17 of the 20 spam emails, a recall of 0.85, but it also flags 16 normal ones, and the precision falls to 0.52. At 0.02, it catches 19 spam emails along with 54 normal ones.
+At 0.9, the circle is small and careful, with a precision of 0.80 but a recall of only 0.40. At 0.1, it catches 17 of the 20 spam emails, a recall of 0.85, but the precision falls to 0.52.
 
 So precision and recall pull against each other, and the right threshold depends on what a mistake costs. For a spam filter, a lost important email is worse than a little spam, so precision matters more and the threshold stays high. For a screening test for a disease, a missed case is the expensive mistake, so recall matters more and the threshold goes low.
 
 ## The ROC curve
 
-To judge the model itself, apart from any one threshold, sweep the threshold through all values and record two rates at each. The true positive rate is the recall, the share of spam that is caught. The false positive rate is the share of normal email that gets flagged, $\text{FP} / (\text{FP} + \text{TN})$. Plotting one against the other gives the ROC curve (receiver operating characteristic, a name from radar engineering).
+To judge the model itself, apart from any one threshold, sweep the threshold through all values and record two rates at each. The true positive rate is the recall, the share of spam that is caught. The false positive rate is the share of normal email that gets flagged, $\text{FP} / (\text{FP} + \text{TN})$. Plotting one against the other gives the ROC curve (receiver operating characteristic).
 
 ![A step curve rising from the bottom left to the top right corner, climbing steeply at first and hugging the top left corner, with the area under it shaded yellow. A dashed diagonal line marks guessing. Two points are marked: threshold 0.5 at a false positive rate of about 0.02 and a true positive rate of 0.55, and threshold 0.1 at about 0.09 and 0.85. The area under the curve is 0.95](./figures/roc.svg "Each point on the curve is one threshold. A good model climbs steeply, catching most spam before it flags much normal email.")
 
-The curve starts at the bottom left, where the threshold is so high that nothing is flagged, and ends at the top right, where everything is. The threshold 0.5 sits at a false positive rate of 0.02 and a true positive rate of 0.55. The threshold 0.1 sits at 0.09 and 0.85. A model that guesses at random follows the dashed diagonal, since it flags spam and normal email at the same rate.
+The curve starts at the bottom left, where the threshold is so high that nothing is flagged, and ends at the top right, where everything is. A model that guesses at random follows the dashed diagonal, since it flags spam and normal email at the same rate.
 
-The area under the curve, the AUC, sums the whole curve up in one number. Here it is 0.95. It has a plain meaning. Pick one spam email and one normal email at random, and the AUC is the probability that the model gives the spam the higher score. An AUC of 0.5 is guessing and 1 is a perfect ranking.
-
-With rare positives, the false positive rate can look small even when the flagged emails are full of mistakes, because it divides by the large number of normal emails. In that case, a precision-recall curve, precision against recall for every threshold, gives a more honest picture.
+The area under the curve, the AUC, sums the whole curve up in one number. Here it is 0.95. It has a plain meaning. Pick one spam email and one normal email at random, and the AUC is the probability that the model gives the spam the higher score. An AUC of 0.5 is guessing and 1 is a perfect ranking. With very rare positives, the false positive rate can look small even when the flags are full of mistakes, and precision against recall gives a more honest picture.
 
 ## Cross-validation
 
-The overfitting note split the data into training, validation and test sets. With little data, setting aside a validation set hurts twice. The model trains on fewer points, and the validation score rests on only a few of them, so it depends a lot on which points ended up there.
+A good metric is only half of it. The rest of this note is about keeping the measurement honest, starting with the data it is measured on. The overfitting note split the data into training, validation and test sets. With little data, setting aside a validation set hurts twice. The model trains on fewer points, and the validation score rests on only a few of them, so it depends a lot on which points ended up there.
 
 Cross-validation reuses the data instead. In k-fold cross-validation, split the training data into $k$ equal parts, called folds. Train on $k - 1$ of them and score the model on the one left out. Repeat $k$ times, so that every fold is left out once, and average the $k$ scores.
 
@@ -140,7 +138,7 @@ Cross-validation reuses the data instead. In k-fold cross-validation, split the 
 
 Every point is used for validation once and for training $k - 1$ times, so nothing is wasted, and the average over $k$ scores is steadier than a single one. The cost is training the model $k$ times. Common choices are $k = 5$ or $k = 10$.
 
-For the 20 points from the overfitting note, 5-fold cross-validation gives an average validation error of 0.332 for degree 1, 0.140 for degree 3 and 0.148 for degree 4, while the errors above degree 8 run into the hundreds and beyond. It picks degree 3, the same degree that did best on the 2,000 test points, and it needed no separate validation set to do so. The test set still stays locked away until the very end.
+For the 20 points from the overfitting note, 5-fold cross-validation gives an average validation error of 0.140 for degree 3, the lowest, while the errors above degree 8 run into the hundreds. It picks degree 3, the same degree that did best on the 2,000 test points, and it needed no separate validation set to do so. The test set still stays locked away until the very end.
 
 ## Leakage
 
@@ -161,3 +159,5 @@ A related problem is a test set that doesn't match real use. A spam filter teste
 ## Summary
 
 Simply put, the metric has to fit the task. For regression, RMSE and MAE give a typical miss in the units of $y$, and R² compares the model to predicting the mean, as the share of the variation it explains. It can be negative on new data. For classification, accuracy hides failures on rare classes, so the predictions are split into true and false positives and negatives. Precision is the share of flags that are right, and recall is the share of positives that get caught. The threshold trades one against the other, and the ROC curve and its AUC judge the model over all thresholds at once. Cross-validation lets every point serve for both training and validation, and the whole evaluation is only as good as the wall between training and test data. Leakage through that wall makes a model look better than it is.
+
+With a loss, a way to control overfitting and an honest way to measure, the groundwork is in place. The only model so far is still the straight cut of a linear model, though, and the [next note](/posts/k-nearest-neighbors/) starts on methods that can follow a curved boundary without anyone choosing the features that bend it.

@@ -20,9 +20,11 @@ Published posts (draft: false) can't contain placeholders: the build stops and n
 
 A support vector machine (SVM) is a linear classifier that draws the boundary with the widest possible margin between the classes. When two classes can be separated by a line, many lines will do it. The SVM picks the one that stays as far as possible from the nearest points of both classes, like the widest street that fits between them.
 
+kNN, trees and ensembles got curved boundaries by giving up the straight line. The SVM goes back to it, chooses it more carefully, and then, through kernels, gets curves while keeping all the maths of a straight line.
+
 ## The widest street
 
-The running example is a dataset of 569 breast tumours, each measured from a microscope image of cells taken with a needle biopsy, and labelled benign or malignant. Two measurements of the cell nuclei already separate the classes well. The worst radius is the average size of the three largest nuclei in the image, and the worst concave points measures how many dents their outlines have. Malignant tumours tend to have larger nuclei with more irregular outlines. 400 tumours are used for training, 149 of them malignant, and 169 for testing.
+The running example is a dataset of 569 breast tumours, labelled benign or malignant. Two measurements of the cell nuclei in a microscope image already separate the classes well, the worst radius (the average size of the three largest nuclei) and the worst concave points (how many dents their outlines have). Malignant tumours tend to have larger nuclei with more irregular outlines. 400 tumours are used for training, 149 of them malignant, and 169 for testing.
 
 The boundary is a line where the linear score from the [linear models note](/posts/linear-models/) is zero:
 
@@ -71,25 +73,15 @@ With $C = 0.003$, violations are cheap, so the street is wide, and 254 of the 40
 
 Like the [regularization](/posts/regularization/) strength, $C$ trades bias against variance. Small $C$ means a stiff, heavily regularized boundary, large $C$ means one that bends to individual points, and the value is chosen by [cross-validation](/posts/evaluating-models/). Simply put, the $\frac{1}{2}\|\mathbf{w}\|^2$ term is a ridge penalty, and the hinge loss is the data term.
 
-## Three ways to draw a line
-
-Logistic regression, the SVM and linear discriminant analysis (LDA) all draw a straight boundary, but they choose it in different ways.
-
-Logistic regression minimizes the cross-entropy, which is never exactly zero, so every training point pulls on the line a little, even one far on the right side. The SVM's hinge loss is exactly zero for points safely outside the street, so only the points near the boundary matter.
-
-LDA takes a third route. It models each class as a cloud with the shape of a [normal distribution](/posts/random-variables-and-distributions/), with its own mean and a [covariance matrix](/posts/covariance-and-correlation/) shared by both classes. A new point is assigned to the class that makes it more probable, by [Bayes' theorem](/posts/bayes-theorem/). Because the two clouds have the same shape, the boundary where they are equally likely is a straight line. Like [naive Bayes](/posts/naive-bayes/), LDA describes how each class generates its data, but it doesn't assume the features are independent, since the covariance captures how they move together. Here, the benign cloud is centred at a radius of 13.4 and 0.072 concave points, and the malignant one at 21.0 and 0.183.
-
-On the tumour test set, the three lines are nearly the same. Logistic regression gets 93.5 % right, the SVM with $C = 1$ 94.1 %, and LDA 94.7 %, a difference of two tumours out of 169. With clean data and good features, the choice of line matters less than the features themselves. The differences show with outliers, which pull on logistic regression and LDA but not on an SVM unless they come close to the street, and when the classes really are normal clouds, which is where LDA is at its best.
-
 ## The kernel trick
 
 Some classes can't be separated by any line. In the left panel below, one class sits inside a ring of the other.
 
 ![Left: 60 blue points in a disc at the centre and 60 red points in a ring around them, with a dashed circle between the two classes. Right: the same points lifted into 3D with the height x₁² + x₂², the blue points low near the bottom of a bowl and the red points higher up its sides, with a flat yellow plane between them](./figures/kernel-lift.svg "Adding the feature x₁² + x₂² lifts the points onto a bowl, and the circle in 2D becomes a flat plane in 3D.")
 
-Adding the feature $x_1^2 + x_2^2$, the squared distance from the centre, lifts every point onto a bowl. The inner class stays low and the ring ends up higher, so a flat plane separates them. A linear boundary in the lifted space is a circle back in the original one.
+Adding the feature $x_1^2 + x_2^2$, the squared distance from the centre, lifts every point onto a bowl. The inner class stays low and the ring ends up higher, so a flat plane separates them. A linear boundary in the lifted space is a circle back in the original one. This is the hand-made feature from the [linear models note](/posts/linear-models/), a square that bends a straight boundary.
 
-This trick works with any classifier, but SVMs make it cheap. The solution of the SVM can be written using only dot products between training points, $\mathbf{x}_i \cdot \mathbf{x}_j$, never the points themselves. A kernel is a function that gives the dot product in some lifted space directly from the original points, without ever building the lifted features. The most common one, the RBF kernel,
+This trick works with any classifier, but SVMs make it cheap. The derivation is longer than this note, but the solution of the SVM can be written using only dot products between training points, $\mathbf{x}_i \cdot \mathbf{x}_j$, never the points themselves. A kernel is a function that gives the dot product in some lifted space directly from the original points, without ever building the lifted features. The most common one, the RBF kernel,
 
 $$
 k(\mathbf{x}, \mathbf{z}) = e^{-\gamma \|\mathbf{x} - \mathbf{z}\|^2}
@@ -97,7 +89,11 @@ $$
 
 is a similarity that is 1 for identical points and falls towards 0 with distance, much like the idea behind k-nearest neighbors. It corresponds to a lifted space with infinitely many dimensions, which could never be built, but its dot products take one line to compute. The number $\gamma$ sets how far each point's influence reaches, and like $C$, it is chosen by cross-validation.
 
+The kernel saves building the features, but not choosing them. Someone still has to pick the kernel, and with it the idea of which points count as similar, just as someone picked $x_1^2 + x_2^2$ for the ring.
+
 ## Where SVMs stand
+
+On the tumours, the SVM's line is nearly the same as the ones from other methods. Logistic regression minimizes the cross-entropy, which is never exactly zero, so every point pulls on its line a little, while the hinge loss ignores points safely outside the street. Linear discriminant analysis (LDA) models each class as a [normal](/posts/random-variables-and-distributions/) cloud with a shared [covariance matrix](/posts/covariance-and-correlation/) and draws the line where the two clouds are equally likely, like [naive Bayes](/posts/naive-bayes/) without the independence assumption. On the test set, logistic regression gets 93.5 % right, the SVM with $C = 1$ 94.1 %, and LDA 94.7 %, a difference of two tumours out of 169. With clean data and good features, the choice of line matters less than the features themselves.
 
 In the 1990s and 2000s, kernel SVMs were among the best classifiers available, for tasks from handwriting to text classification. They are still a good choice for small and medium datasets, and for data with many features, like text.
 
@@ -105,4 +101,4 @@ Their limits are practical. A kernel SVM compares every training point with ever
 
 ## Summary
 
-Simply put, an SVM draws the boundary with the widest street between the classes. Maximizing the margin $2 / \|\mathbf{w}\|$ is a constrained optimization problem, and only the points on the edges of the street, the support vectors, have nonzero multipliers and decide the boundary. The soft margin lets points into the street at a cost set by $C$, through the hinge loss. Logistic regression and LDA draw straight boundaries too, from all the points and from class clouds respectively. Kernels make the boundary curved by working in a lifted space through dot products alone, and the RBF kernel does it with a similarity based on distance.
+Simply put, an SVM draws the boundary with the widest street between the classes. Maximizing the margin $2 / \|\mathbf{w}\|$ is a constrained optimization problem, and only the points on the edges of the street, the support vectors, have nonzero multipliers and decide the boundary. The soft margin lets points into the street at a cost set by $C$, through the hinge loss. Kernels make the boundary curved by working in a lifted space through dot products alone, and the RBF kernel does it with a similarity based on distance, but the kernel itself is still chosen by hand. On good features, the SVM, logistic regression and LDA draw nearly the same line.
