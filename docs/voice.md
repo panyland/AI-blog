@@ -1,6 +1,6 @@
 # Writing voice
 
-Read this before drafting any post. Add a rule each time a draft gets corrected.
+Read this before drafting any post, together with `docs/teaching.md` (how a note teaches: coherence, depth, figures, examples). This file is about how the text sounds. Add a rule each time a draft gets corrected.
 
 ## The author's brief (wins over everything below)
 
@@ -13,12 +13,12 @@ Read this before drafting any post. Add a rule each time a draft gets corrected.
 - Concrete examples over abstract explanation.
 - Don't reach for everyday toy examples (coffee shop bills, shopping baskets) by default. Use one only now and then, where it really helps. Mathematical ideas can be explained on their own terms, with plain numbers.
 - Keep examples in the AI and data context. No physics examples, and no surveys of "different interpretations": give the one view that is most useful for AI. Exception: where a second reading matters later (e.g. probability as frequency or as degree of belief), note it briefly in plain words, without school names.
-- Only use ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML.
+- Build only on ideas the blog has already introduced. Before machine learning has been covered, don't mention models, training or ML. A phrase linking ahead to a later note is fine (see below), but the text must not depend on it.
 - Keep each post to its own topic. Leave out tools that belong to a later post (e.g. no dot product in the vectors post).
 - No libraries or tools by name (scikit-learn, XGBoost, ...) and no "this is real data from X". Describe what a dataset is, not where it comes from; the blog teaches concepts.
 - Every mention of an earlier post links to it inline, and the posts are called notes in the text, e.g. "the [vectors note](/posts/vectors/)". The one right before can be called "the [previous note](...)", which reads better than repeating its name, and is still linked.
 - Where it reads naturally, link the concept itself instead of naming the note: "by the [law of large numbers](/posts/...)", not "by the law of large numbers from the [law of large numbers note](/posts/...)". Use "the X note" only when the sentence is about what that note did.
-- Never talk about what comes next: no "What comes next" section, no teasers for the next post.
+- Linking ahead is fine where it helps the text flow, e.g. "the [attention note](/posts/attention-and-transformers/) shows how". Keep it to a phrase or a sentence, never a whole section about what comes next. (Changed 2026-12-05; the old no-teasers rule is gone.)
 - A "Why it matters for AI and data" section is optional. Add one only when the topic has a real, direct use worth a section of its own; don't force it into every note.
 
 ## Habits from the author's own writing
@@ -34,6 +34,7 @@ Taken from their earlier sport-science blog (`~/Projects/bpa-blog/archive`, the 
 - **Be honest about limits.** "although there is no rigorous evidence to prove it", "this evidence was deemed pretty weak". Say when something is a simplification or not the whole story. Don't oversell.
 - **Plain words now and then.** "just measure", "simply look at", "pretty weak". Emphasis by capitals is rare but theirs: "but NOT to the intracellular fluid".
 - **Real numbers.** "up to a 13 % improvement", "a decrease of 2% of body weight". Prefer a specific number to "significant" or "a lot".
+- **One headline number per claim.** A result needs one clear contrast ("from 92 % to 61 %"), not a run of four percentages. Tables and figures hold the rest; don't repeat their numbers in the prose.
 - **One idea per paragraph**, with the point in the first sentence.
 
 ## Don't carry over

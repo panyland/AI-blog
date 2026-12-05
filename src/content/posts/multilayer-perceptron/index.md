@@ -44,9 +44,9 @@ $$
 
 The weights and the bias are the neuron's parameters, the numbers that training adjusts. The activation has no parameters, it is chosen in advance and stays the same.
 
-A small example makes it concrete. Take the inputs $\mathbf{x} = (2, 1, 3)$, the weights $\mathbf{w} = (0.5, -1, 0.25)$ and the bias $b = 0.5$. The score is $z = 1 - 1 + 0.75 + 0.5 = 1.25$. What comes out depends on the activation. With the sigmoid it is $\sigma(1.25) = 0.78$, and with ReLU, described below, it is simply 1.25. With a bias of $-1$ instead, the score would be $-0.25$, the sigmoid would give 0.44 and ReLU would give 0.
+A small example makes it concrete. Take the inputs $\mathbf{x} = (2, 1, 3)$, the weights $\mathbf{w} = (0.5, -1, 0.25)$ and the bias $b = 0.5$. The score is $z = 1 - 1 + 0.75 + 0.5 = 1.25$. With the [sigmoid](/posts/linear-models/) as the activation, the output is $\sigma(1.25) = 0.78$. With a bias of $-1$ instead, the score would be $-0.25$ and the output 0.44.
 
-With the sigmoid as its activation, one neuron is exactly logistic regression. The name of the network comes from the perceptron, a model from 1958 that was a single neuron with a step function as its activation. The neuron is also loosely inspired by a brain cell, which collects signals from other cells and fires when their total is strong enough. That is where the comparison ends, and the networks here are simply functions built from weighted sums.
+With the sigmoid as its activation, one neuron is exactly logistic regression. The name of the network comes from the perceptron, a model from 1958 that was a single neuron with a step function as its activation. The neuron is loosely inspired by a brain cell, but the networks here are simply functions built from weighted sums.
 
 ## Activation functions
 
@@ -57,7 +57,7 @@ The activation decides what the neuron does with its score. Four of them are wor
 - **Step**, the original perceptron's activation, gives 1 for a positive score and 0 otherwise. Its slope is 0 everywhere except at the jump, so [gradient descent](/posts/gradient-descent/) gets no signal from it, and it is no longer used.
 - **Sigmoid**, $\sigma(z) = 1/(1 + e^{-z})$, is a smooth version of the step. It squashes any score into the range from 0 to 1.
 - **Tanh** has the same S-shape, but goes from $-1$ to 1 and is centred at 0. A score of 2 gives 0.96, and $-2$ gives $-0.96$.
-- **ReLU** (rectified linear unit), $\max(0, z)$, keeps a positive score as it is and turns a negative one into 0.
+- **ReLU** (rectified linear unit), $\max(0, z)$, keeps a positive score as it is and turns a negative one into 0. The example neuron above would give 1.25, or 0 with the bias of $-1$.
 
 ReLU is the default for the neurons inside a network today. It is cheap to compute, and its slope is 1 for every positive score. The sigmoid and tanh flatten out for large scores in either direction, where their slope is almost 0. At $z = 5$, the slope of the sigmoid is only 0.0066, so a neuron there barely reacts when its weights change, and training slows down.
 
@@ -85,7 +85,7 @@ Each neuron adds one bend, and the weights decide where the bends are and how sh
 
 Without the activation, all of this falls apart. Remove the ReLU from the three neurons, and each one is a straight line, $x$, $x - 1.5$ and $x - 3$. Adding straight lines gives a straight line, here $x - 2(x - 1.5) + 2(x - 3) = x - 3$.
 
-The same holds for whole layers. Two layers without activation give
+The same holds for whole layers. Two layers without activation, with a superscript marking the layer each weight matrix and bias belongs to, give
 
 $$
 W^{(2)}\big(W^{(1)}\mathbf{x} + \mathbf{b}^{(1)}\big) + \mathbf{b}^{(2)} = \big(W^{(2)}W^{(1)}\big)\mathbf{x} + \big(W^{(2)}\mathbf{b}^{(1)} + \mathbf{b}^{(2)}\big)
@@ -125,7 +125,7 @@ Simply put, an MLP is a linear model whose features are computed by the hidden l
 
 Training is gradient descent on that loss, over all the weights and biases of all layers at once, usually with [mini-batches](/posts/stochastic-gradient-descent/) and [Adam](/posts/momentum-and-adam/). Each gradient follows from the [chain rule](/posts/the-chain-rule/), since the loss depends on the first layer's weights through every layer after it.
 
-One thing is different from logistic regression. The loss of a network with hidden layers isn't convex, so gradient descent can end up in different places from different random starts. In practice, large networks find good solutions anyway, but two networks trained the same way rarely end up with the same weights.
+One thing is different from logistic regression. The loss of a network with hidden layers isn't [convex](/posts/convexity/), so gradient descent can end up in different places from different random starts. In practice, large networks find good solutions anyway, but two networks trained the same way rarely end up with the same weights.
 
 ## How many parameters
 
@@ -135,9 +135,9 @@ $$
 \underbrace{64 \cdot 32 + 32}_{\text{hidden layer}} + \underbrace{32 \cdot 10 + 10}_{\text{output layer}} = 2080 + 330 = 2410
 $$
 
-parameters, compared with 650 for softmax regression on the same pixels. On the 400 test digits, it reads 97.0 to 97.5 % correctly, depending on the random start, against 96.75 % for softmax regression and 98.3 % for kNN. On small, clean images like these, the hidden layer barely helps, because the pixels are already good features.
+parameters, compared with 650 for softmax regression on the same pixels. On the 400 test digits, it reads 97.0 to 97.5 % correctly, depending on the random start, against 96.75 % for softmax regression. On small, clean images like these, the hidden layer barely helps, because the pixels are already good features.
 
-The count grows fast with the input. For 28×28 images and 128 hidden neurons, the same network already has 101,770 parameters. For a 1000×1000 colour photo, a first layer of only 1,000 neurons would need 3 billion weights, since every neuron connects to every one of the 3 million inputs.
+The count grows fast with the input. For larger digit images of 28×28 pixels and 128 hidden neurons, the same network already has 101,770 parameters. For a 1000×1000 colour photo, a first layer of only 1,000 neurons would need 3 billion weights, since every neuron connects to every one of the 3 million inputs.
 
 ## Summary
 

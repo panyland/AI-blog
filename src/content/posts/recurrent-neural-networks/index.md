@@ -28,7 +28,7 @@ A [multilayer perceptron](/posts/multilayer-perceptron/) takes a fixed number of
 
 ## A toy task
 
-The running example is built to test exactly one thing, how far back an RNN can remember. Each sequence starts with one of four symbols, A, B, C or D, given as a one-hot vector of 8 numbers, all 0 except a single 1. After the symbol come a number of steps of pure noise, 8 random numbers per step, and this number is called the delay. At the end, the network has to say which symbol came first.
+The running example is built to test exactly one thing, how far back an RNN can remember. Each sequence starts with one of four symbols, A, B, C or D, given as a one-hot vector of 8 numbers, all 0 except a single 1, so that it has the same length as every later input. After the symbol come a number of steps of pure noise, 8 random numbers per step, and this number is called the delay. At the end, the network has to say which symbol came first.
 
 The task is trivial to state, and guessing gets 25 % right. But the answer is all at step 0, and everything after it is noise that the network has to read and then ignore. The delay is a dial for how long the memory has to last.
 
@@ -40,7 +40,7 @@ $$
 \mathbf{h}_t = \tanh\big(W_x \mathbf{x}_t + W_h \mathbf{h}_{t-1} + \mathbf{b}\big)
 $$
 
-It is the layer from the multilayer perceptron note, with one extra input, its own output from the step before. The hidden state starts at $\mathbf{h}_0 = \mathbf{0}$ before the first item. After the last step, an output layer turns the final hidden state into the answer, here a softmax over the four symbols, $\mathbf{p} = \text{softmax}(W_y \mathbf{h}_T + \mathbf{b}_y)$.
+It is the layer from the multilayer perceptron note, with one extra input, its own output from the step before. It uses tanh instead of ReLU, which keeps the state between $-1$ and 1 however often it is fed back in. The hidden state starts at $\mathbf{h}_0 = \mathbf{0}$ before the first item. After the last step, an output layer turns the final hidden state into the answer, here a softmax over the four symbols, $\mathbf{p} = \text{softmax}(W_y \mathbf{h}_T + \mathbf{b}_y)$.
 
 The sizes are worth keeping track of. In the toy task, each input $\mathbf{x}_t$ has 8 numbers, and the hidden state has 16. So $W_x$ is a 16×8 matrix, taking 8 numbers to 16, and $W_h$ is 16×16, taking the old state to a new one of the same size. The output layer $W_y$ takes 16 numbers to 4. In all, the RNN has $128 + 256 + 16 + 64 + 4 = 468$ parameters, however long the sequence is.
 
@@ -59,20 +59,18 @@ The only new thing is the shared weights. $W_h$ is used at every step, so it rea
 
 ## Vanishing and exploding gradients
 
-For the toy task, the important gradient is the one that gets back to step 0, where the symbol is. Between the end and step 0 lie all the steps of the delay, and by the [chain rule](/posts/the-chain-rule/), going back one step multiplies the gradient by the derivative of that step. Each step gives the same kind of factor, $W_h$ times the slope of the tanh, which is at most 1.
+For the toy task, the important gradient is the one that gets back to step 0, where the symbol is. Between the end and step 0 lie all the steps of the delay, and by the [chain rule](/posts/the-chain-rule/), going back one step multiplies the gradient by the derivative of that step. Each step gives the same kind of factor, $W_h$ times the slope of the tanh, where the slope is at most 1. Simply put, each factor stretches or shrinks the gradient by roughly the same amount.
 
-Multiply many such factors, and the result shrinks or grows exponentially. If the typical factor is 0.7, then after 50 steps it is $0.7^{50} \approx 10^{-8}$, a vanishing gradient. If it is 1.3, it is $1.3^{50} \approx 500{,}000$, an exploding gradient. Only factors very close to 1 survive a long delay.
+Multiply many such factors, and the result shrinks or grows exponentially. If each step shrinks the gradient to 0.7 of its size, then after 50 steps it is $0.7^{50} \approx 10^{-8}$, a vanishing gradient. If each step grows it 1.3 times, it is $1.3^{50} \approx 500{,}000$, an exploding gradient. Only factors very close to 1 survive a long delay.
 
 <figure>
 <div class="linear-maps single"><rnn-grad-plot rows="rnn" label="Bars over time steps 0 to 50 for the vanilla RNN, on a logarithmic axis, relative to step 50. They appear from right to left. The bars shrink steadily going back, to about one hundredth at step 40 and about one billionth at step 0."></rnn-grad-plot></div>
 <figcaption>The size of the gradient at every step, going back from the answer, for a trained vanilla RNN on a delay of 50. The axis is logarithmic, so each line down is ten thousand times smaller.</figcaption>
 </figure>
 
-The figure measures this in the trained RNN with a delay of 50. Ten steps back from the end, the gradient is 1.6 % of its size at the end. Twenty steps back, it is 0.025 %. At step 0, where the symbol is, it is about a billionth. The training signal about the symbol arrives as good as zero, so the network can't learn to keep it.
+The figure measures this in the trained RNN with a delay of 50. At step 0, where the symbol is, the gradient is about a billionth of its size at the end. The training signal about the symbol arrives as good as zero, so the network can't learn to keep it.
 
 Exploding gradients are easier to handle. Before each step of gradient descent, gradient clipping checks the size of the whole gradient and scales it down if it is above a limit, here 5. The direction stays the same, only the step is shortened. All the networks in this note were trained with clipping.
-
-The accuracy follows the gradient. With a delay of 5, the RNN gets every test sequence right. With 10 and 20, it succeeds in one training run and fails in the other. From a delay of 30 on, it guesses.
 
 ## LSTM
 
@@ -99,9 +97,9 @@ The key is the first equation. Along the cell state, there is no tanh and no wei
 <figcaption>The gradient figure again, with a trained LSTM on the same task added below the vanilla RNN. Along the cell state, the gradient reaches step 0 at full size.</figcaption>
 </figure>
 
-The bottom row measures the gradient along the cell state of a trained LSTM on the same task. Where the RNN's gradient has fallen to a billionth, the LSTM's hasn't shrunk at all. At step 0 it is even 15 times its size at the end.
+The bottom row measures the gradient along the cell state of a trained LSTM on the same task. Where the RNN's gradient has fallen to a billionth, the LSTM's hasn't shrunk at all. It even grows a little going back, since every step adds its own share through the hidden state on the way.
 
-The gates are usually started so that the forget gate is mostly open, here at about 0.95, since a network that forgets everything from the start never gets a signal about what was worth remembering. The LSTM has four of these weighted layers instead of one, so with the same 16 cells it has 1,668 parameters instead of 468.
+The gates are usually started so that the forget gate is mostly open, here at about 0.95, since a network that forgets everything from the start never gets a signal about what was worth remembering. The gates cost size, since the LSTM has four weighted layers instead of one, and about three and a half times as many parameters.
 
 The animation looks inside a trained LSTM, with a delay of 20. Four sequences differ only in their first symbol and share the same noise afterwards, and the plot follows one of the 16 cells.
 
@@ -110,7 +108,7 @@ The animation looks inside a trained LSTM, with a delay of 20. Four sequences di
 <figcaption>One cell of a trained LSTM on four sequences that differ only in their first symbol. The forget gate stays near 1, so the cell never loses what the symbol told it.</figcaption>
 </figure>
 
-At step 0, the four symbols push the cell in different directions. After that, the forget gate stays at 0.99 on average, so almost nothing is lost from one step to the next. This network doesn't just hold the value, it keeps pushing it further in the direction the symbol set, and after 20 steps of noise the cell is at 17.8 for A, 10.5 for C, $-16.8$ for B and $-14.6$ for D. The noise only adds small wiggles. Other cells split the symbols differently, and together they let the output layer tell all four apart.
+At step 0, the four symbols push the cell in different directions. After that, the forget gate stays at 0.99 on average, so almost nothing is lost from one step to the next. This network doesn't just hold the value, it keeps pushing it further in the direction the symbol set, and the noise only adds small wiggles. Other cells split the symbols differently, and together they let the output layer tell all four apart.
 
 ## GRU
 
@@ -120,7 +118,7 @@ $$
 \mathbf{h}_t = (1 - \mathbf{z}_t) \odot \mathbf{h}_{t-1} + \mathbf{z}_t \odot \tilde{\mathbf{h}}_t
 $$
 
-Where $\mathbf{z}_t$ is close to 0, the old value is simply kept, and the gradient passes back unchanged, as along the LSTM's cell state. A second gate, the reset gate, decides how much of the old state goes into the candidate. With three weighted layers, the GRU sits between the two, with 1,268 parameters here. In practice, the LSTM and GRU usually perform about the same, and the GRU is a little cheaper.
+Where $\mathbf{z}_t$ is close to 0, the old value is simply kept, and the gradient passes back unchanged, as along the LSTM's cell state. A second gate, the reset gate, decides how much of the old state goes into the candidate. With three weighted layers, the GRU sits between the two in size. In practice, the LSTM and GRU usually perform about the same, and the GRU is a little cheaper.
 
 ## How far each one remembers
 
@@ -128,7 +126,7 @@ The figure puts the three networks side by side. Each one was trained twice, wit
 
 ![Test accuracy against delay, from 5 to 80 steps, for three networks, with faint dots for the two training runs and a line through their average. The vanilla RNN, in blue, is at 100 percent at delay 5, drops to about 70 and 60 percent on average at delays 10 and 20 with the two runs far apart, and sits at the guessing level of 25 percent from delay 30 on. The LSTM, in orange, stays at 100 percent up to delay 30, averages about 86 percent at delay 50, and falls to 25 percent at delay 80. The GRU, in purple, stays at 100 percent at every delay](./figures/accuracy-vs-delay.svg "Test accuracy against delay. The vanilla RNN forgets after about 10 to 20 steps, while the gated networks remember much longer.")
 
-The vanilla RNN works for short delays and is unreliable from 10 steps on. From 30 steps it guesses. The LSTM remembers perfectly up to 30 steps. At 50, one of its two runs is still at 99.8 % and the other drops to 72.7 %, and at 80 neither run learns the task within the 1,500 training steps. The GRU gets 100 % at every delay tested. On a different task, the order could just as well be the other way around between the two gated networks, but both are far ahead of the vanilla RNN.
+The vanilla RNN works for short delays and is unreliable from 10 steps on, and from 30 steps it guesses. The LSTM remembers perfectly up to 30 steps, starts to slip at 50, and at 80 neither run learns the task within the 1,500 training steps. The GRU gets 100 % at every delay tested. On a different task, the order could just as well be the other way around between the two gated networks, but both are far ahead of the vanilla RNN.
 
 ## Limits
 

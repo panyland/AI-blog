@@ -32,6 +32,7 @@ A placeholder is `[[kind: request]]`, usually on its own line. Ignore any placeh
 
 - **Never** change the author's prose, headings or existing blocks, only the placeholder text itself.
 - Math must be KaTeX-compatible (https://katex.org/docs/supported.html): no `\newcommand` across blocks, no `\label`, no `align` environment (use `aligned` inside `$$`).
+- A display formula must fit the text column (about 680 px) so the page gets no horizontal scroll bar: break long formulas over lines with `aligned`.
 - Tables and numbers must be correct. If a placeholder asks for results you can't know (for example, "my accuracy on dataset X"), leave the placeholder in place and say so in the report rather than inventing numbers. Well-known reference values (published benchmark figures, standard constants) are fine.
 - If a request is ambiguous, pick the most standard reading for the post's topic and mention the choice in the report.
 

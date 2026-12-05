@@ -50,11 +50,11 @@ The feature map is smaller than the image. A 3×3 filter fits in only 6 position
 
 Different filters find different patterns. The figure applies four of them to the same image.
 
-![Top row: four 3 by 3 filters with their weights. Vertical edges: minus 1, 0, 1 in each row. Horizontal edges: minus 1s in the top row, 0s in the middle and 1s at the bottom. Diagonal edges: 1s in the top right, minus 1s in the bottom left and 0s on the diagonal. Blur: 1/9 everywhere. Bottom row: the 8 by 8 input image of the C shape, and the four 6 by 6 feature maps. The vertical-edge map is orange along the left side of the C and purple along its right edges. The horizontal-edge map is orange along the top edges and purple along the bottom edges. The diagonal map lights up at the corners. The blur map is a soft grey version of the C](./figures/filter-gallery.svg "Four filters on the same image. Each feature map shows where its filter's pattern appears, positive in orange and negative in purple.")
+![Top row: four 3 by 3 filters with their weights. Vertical edges: minus 1, 0, 1 in each row. Horizontal edges: minus 1s in the top row, 0s in the middle and 1s at the bottom. Diagonal edges: 1s in the top right, minus 1s in the bottom left and 0s on the diagonal. Blur: 1/9 everywhere. Bottom row: the 8 by 8 input image of the C shape, and the four 6 by 6 feature maps. The vertical-edge map is orange along the left side of the C and blue along its right edges. The horizontal-edge map is orange along the top edges and blue along the bottom edges. The diagonal map lights up at the corners. The blur map is a soft grey version of the C](./figures/filter-gallery.svg "Four filters on the same image. Each feature map shows where its filter's pattern appears, positive in orange and negative in blue.")
 
 The horizontal-edge filter is the vertical one turned on its side, and it lights up along the top and bottom of the C. The diagonal filter responds most at the corners, where the edges are diagonal. The blur filter averages the 9 pixels, so its map is a softened copy of the image.
 
-A filter is just a neuron. It has 9 weights and a bias, computes a weighted sum of its inputs and passes it through an activation, usually ReLU, exactly as in the multilayer perceptron note. The difference is that the same neuron is applied at every position of the image, and its outputs at all positions together form the feature map. So a vertical edge is found wherever it is, at the cost of 10 parameters, not one weight per pixel.
+A filter is just a neuron. It has 9 weights and a bias, computes a weighted sum of its inputs and passes it through an activation, usually ReLU, exactly as in the multilayer perceptron note. The difference is that the same neuron is applied at every position of the image, and its outputs at all positions together form the feature map. The maps above show the sums before the activation, which is why they still have negative values. So a vertical edge is found wherever it is, at the cost of 10 parameters, not one weight per pixel.
 
 ## Learned, not designed
 
@@ -73,7 +73,7 @@ A colour image already has 3 channels, red, green and blue, so it is a block of 
 <figcaption>A convolution on an input with 3 channels. Each filter has one slice per input channel, and the slices' sums are added into one output value. Two filters give two output maps.</figcaption>
 </figure>
 
-At the window in row 1, column 2, filter 1's three slices give $-2$, 1 and 2, and with a bias of 0 the output is 1. Filter 2 has a 1 in the centre of each slice and a bias of 1, so it simply adds up the three channels at the centre pixel, plus 1. The rule for the dimensions is short:
+Filter 2 has a 1 in the centre of each slice and a bias of 1, so it simply adds up the three channels at the centre pixel, plus 1. The rule for the dimensions is short:
 
 - A filter always spans **all** input channels, so its size is $k \times k \times c_{\text{in}}$.
 - Each filter gives **one** output map, so the number of filters is the number of output channels, $c_{\text{out}}$.
@@ -95,30 +95,19 @@ After a few layers, the network should look at larger areas and work with fewer 
 
 Max pooling keeps the information "this pattern appeared somewhere in this block" and drops exactly where. So a pattern that moves by one pixel usually gives the same pooled value, which makes the network a little less sensitive to small shifts. Channels are pooled one by one, so pooling halves the height and width but keeps the number of channels.
 
-Stacking layers also lets each neuron see more of the image. A neuron after one 3×3 convolution depends on a 3×3 patch of the input. A neuron after a second 3×3 convolution depends on 3×3 neurons of the first layer, each of which saw its own 3×3 patch, so together it sees a 5×5 patch of the input. This area is called the receptive field, and pooling and stride make it grow much faster.
+Stacking layers also lets each neuron see more of the image. A neuron after one 3×3 convolution depends on a 3×3 patch of the input. A neuron after a second 3×3 convolution depends on 3×3 neurons of the first layer, each of which saw its own 3×3 patch, so together it sees a 5×5 patch of the input. This area is called the receptive field, and pooling and stride make it grow much faster, since each of their outputs already covers several positions of the layer before.
 
 ![Three grids side by side. Left: a 7 by 7 input with the central 5 by 5 block shaded orange. Middle: the 5 by 5 map after the first 3 by 3 convolution, with the central 3 by 3 block shaded. Right: the 3 by 3 map after the second convolution, with only the centre cell shaded](./figures/receptive-field.svg "One neuron after two 3×3 convolutions depends on a 3×3 patch of the layer before, and that on a 5×5 patch of the input.")
 
 ## The whole network
 
-A CNN stacks these pieces into blocks of convolution, ReLU and pooling. Each block makes the maps smaller and adds channels, so the network trades position for meaning. Early layers keep a fine grid of simple features, and later layers have a coarse grid of complex ones. At the end, the maps are turned into a plain vector, and a fully connected layer with a softmax gives the class probabilities, as in the multilayer perceptron note.
+A CNN stacks these pieces into blocks of convolution, ReLU and pooling. Each block makes the maps smaller and adds channels, so the network trades position for meaning. Early layers keep a fine grid of simple features, and later layers have a coarse grid of complex ones. At the end, a fully connected layer with a softmax gives the class probabilities, as in the multilayer perceptron note, so the maps first have to become one vector. Flattening lines up all their numbers, which keeps the positions. Global max pooling keeps only the largest value of each map, which says how strongly each pattern appeared anywhere in the image.
 
-The figure shows the network used in the experiment below, with the shape of the data after every step. The images are 16×16 pixels in grey, so 1 channel.
+The figure shows the network used in the experiment below, with the shape of the data after every step. The images are 16×16 pixels in grey, so 1 channel, and the network uses global max pooling, for a reason the experiment shows.
 
 ![A row of boxes from left to right, each labelled with its shape. 16 by 16 by 1, the input image. A conv 3 by 3 with 8 filters and ReLU, 80 parameters, gives 16 by 16 by 8. Max pooling 2 by 2 gives 8 by 8 by 8. A conv 3 by 3 by 8 with 16 filters and ReLU, 1,168 parameters, gives 8 by 8 by 16. Global max pooling gives 16 numbers, one per map. A fully connected layer with 34 parameters gives 2 outputs, X or plus, through a softmax](./figures/architecture.svg "The shape of the data through a small CNN. Convolutions with padding keep the height and width and set the channels, pooling halves the height and width.")
 
-Step by step, the shapes follow the rules above:
-
-| Step | Output shape | Parameters |
-| :--- | :--- | ---: |
-| input | 16 × 16 × 1 | |
-| conv 3×3, 8 filters, padding 1, ReLU | 16 × 16 × 8 | $3 \cdot 3 \cdot 1 \cdot 8 + 8 = 80$ |
-| max pool 2×2 | 8 × 8 × 8 | 0 |
-| conv 3×3, 16 filters, padding 1, ReLU | 8 × 8 × 16 | $3 \cdot 3 \cdot 8 \cdot 16 + 16 = 1{,}168$ |
-| global max pool | 16 | 0 |
-| fully connected, softmax | 2 | $16 \cdot 2 + 2 = 34$ |
-
-The second convolution's filters are 3×3×8, because its input has 8 channels. The last step before the fully connected layer can be done in two ways. Flattening lines up all $8 \cdot 8 \cdot 16 = 1{,}024$ numbers into one vector, which keeps the positions. Global max pooling keeps only the largest value of each of the 16 maps, which says how strongly each pattern appeared anywhere in the image. This network uses global pooling, and the experiment shows why. In all, it has 1,282 parameters.
+The second convolution's filters are 3×3×8, because its input has 8 channels, so it has $3 \cdot 3 \cdot 8 \cdot 16 + 16 = 1{,}168$ parameters. In all, the network has 1,282.
 
 ## A test with shifted shapes
 
