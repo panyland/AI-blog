@@ -304,6 +304,7 @@ h3 { font-size: 1.25rem; }
 .page-head { margin-bottom: 2rem; }
 .page-head h1 { font: 700 3rem/1.1 var(--hand); margin: 0 0 0.5rem; }
 .page-lede { color: var(--muted); font-size: 1.15rem; margin: 0; }
+.stage-story { max-width: 46rem; margin: 0.75rem 0 0; color: var(--muted); font-size: 1.2rem; line-height: 1.65; }
 .note-search { display: block; margin: 0 0 1rem; }
 .note-search input { width: 100%; padding: 0.6rem 0.9rem; font: inherit; font-size: 1.1rem; color: var(--fg); background: var(--paper); border: 2px solid var(--border); border-radius: 6px; }
 .note-search input:focus { outline: none; border-color: var(--marker); }
@@ -311,9 +312,9 @@ h3 { font-size: 1.25rem; }
 .post-list li[hidden] { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.stage-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: center; margin-bottom: 2rem; }
+.stage-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: start; margin-bottom: 2rem; }
 .stage-head h1 { font: 700 3rem/1.1 var(--hand); margin: 0 0 0.75rem; }
-.stage-head-art { border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--lift); overflow: hidden; }
+.stage-head-art { border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--lift); overflow: hidden; margin-top: 2.5rem; }
 .stage-head + .trail { margin-bottom: 2rem; }
 @media (max-width: 760px) { .stage-head { grid-template-columns: 1fr; } }
 

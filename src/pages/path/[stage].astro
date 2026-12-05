@@ -25,7 +25,7 @@ const next = STAGES[index + 1];
       <div>
         <p class="card-meta">Stage {index + 1} of {STAGES.length}</p>
         <h1>{stage.title}</h1>
-        <p class="page-lede">{stage.blurb}</p>
+        <p class="stage-story">{stage.story}</p>
       </div>
       <div class="card-art stage-head-art">
         <StageArt kind={stage.slug} seed={stage.slug} />

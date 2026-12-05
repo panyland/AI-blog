@@ -119,21 +119,26 @@ const deep = (() => {
   return { layers, pick, edges };
 })();
 
-// LLMs and AI agents: one token attending back over the sentence before it.
-const llm = (() => {
-  const words = ['the', 'model', 'reads', 'every', 'token', 'first'];
-  const x0 = 16, w = 42, gap = 6, y = 128;
-  const boxes = words.map((t, i) => ({ t, x: x0 + i * (w + gap), cx: x0 + i * (w + gap) + w / 2 }));
-  const q = 3 + Math.floor(r() * 3);
-  const arcs = boxes.slice(0, q).map((b) => {
-    const h = 18 + (boxes[q].cx - b.cx) * 0.38;
-    const top = f(y - h);
-    return {
-      d: `M${f(boxes[q].cx)} ${y} C ${f(boxes[q].cx)} ${top}, ${f(b.cx)} ${top}, ${f(b.cx)} ${y}`,
-      width: 1 + r() * 4,
-    };
+// AI agents: a language model in a loop, thinking, using a tool and observing the result, until the goal is reached.
+const agent = (() => {
+  const cx = 150, cy = 92, rx = 98, ry = 58;
+  const steps = ['think', 'use tool', 'observe'];
+  const ang = [-90, 30, 150].map((d) => (d * Math.PI) / 180);
+  const pos = ang.map((t) => ({ x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t) }));
+  const boxes = steps.map((t, i) => ({ t, w: t.length > 5 ? 70 : 58, ...pos[i] }));
+  // Clockwise arcs along the ellipse between the boxes, each ending in an arrowhead.
+  const arcs = ang.map((t0, i) => {
+    const t1 = i === 2 ? ang[0] + 2 * Math.PI : ang[i + 1];
+    const a0 = t0 + 0.55, a1 = t1 - 0.55;
+    const pts = Array.from({ length: 17 }, (_, k) => {
+      const t = a0 + ((a1 - a0) * k) / 16;
+      return { x: cx + rx * Math.cos(t), y: cy + ry * Math.sin(t) };
+    });
+    const [p, q] = [pts[15], pts[16]];
+    const head = arrow(p.x, p.y, q.x, q.y).split(' M')[1];
+    return pts.map((pt, k) => `${k ? 'L' : 'M'}${f(pt.x)} ${f(pt.y)}`).join(' ') + ' M' + head;
   });
-  return { boxes, q, arcs, w, y };
+  return { cx, cy, boxes, arcs };
 })();
 
 const labels: Record<StageSlug, string> = {
@@ -142,7 +147,7 @@ const labels: Record<StageSlug, string> = {
   optimization: 'Contour plot with gradient descent steps converging on the minimum',
   'classical-ml': 'Two classes of points separated by a line with a margin',
   'deep-learning': 'A layered neural network with one path through it highlighted',
-  'llms-agents': 'A sentence of tokens with attention arcs from one token back to the others',
+  'llms-agents': 'A language model at the centre of a loop: think, use a tool, observe, and again, with a goal flag beside it',
 };
 ---
 
@@ -228,13 +233,19 @@ const labels: Record<StageSlug, string> = {
     {
       kind === 'llms-agents' && (
         <>
-          {llm.arcs.map((a) => <path class="attn" d={a.d} style={`stroke-width:${f(a.width)}`} />)}
-          {llm.boxes.map((b, i) => (
+          {agent.boxes.map((bx) => <line class="soft dashed" x1={agent.cx} y1={agent.cy} x2={f(bx.x)} y2={f(bx.y)} />)}
+          {agent.arcs.map((d) => <path class="ink" d={d} />)}
+          <circle class="node hot" cx={agent.cx} cy={agent.cy} r="20" />
+          <text class="token-text on-hot" x={agent.cx} y={agent.cy + 5}>LLM</text>
+          {agent.boxes.map((bx) => (
             <>
-              <rect class:list={['token', { hot: i === llm.q }]} x={b.x} y={llm.y} width={llm.w} height="24" rx="4" />
-              <text class:list={['token-text', { 'on-hot': i === llm.q }]} x={b.cx} y={llm.y + 17}>{b.t}</text>
+              <rect class="token" x={f(bx.x - bx.w / 2)} y={f(bx.y - 12)} width={bx.w} height="24" rx="4" />
+              <text class="token-text" x={f(bx.x)} y={f(bx.y + 5)}>{bx.t}</text>
             </>
           ))}
+          <path class="flag-line" d="M282 150 V58" />
+          <path class="hot" d="M283 59 L308 67 L283 76 Z" />
+          <path class="ink thin" d="M270 150 H296" />
         </>
       )
     }
