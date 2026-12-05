@@ -9,7 +9,7 @@ export const STAGES = [
     slug: 'foundations',
     title: 'Foundations',
     blurb: 'The core ideas of linear algebra and calculus.',
-    story: "Modern AI is built on a fairly small amount of mathematics, mostly linear algebra and calculus. This stage covers the parts the rest of the series uses.",
+    story: "Modern AI is built on a fairly small amount of mathematics, mostly linear algebra and calculus. This stage covers the parts that the rest of the series uses.",
   },
   {
     slug: 'statistics',
@@ -33,7 +33,7 @@ export const STAGES = [
     slug: 'deep-learning',
     title: 'Deep Learning',
     blurb: 'Artificial neural networks, originally inspired by the human brain.',
-    story: "Many problems in machine learning are not solvable with classical models. This stage covers larger and more complex models, that use artificial neural networks that were originally inspired by the idea of biological neural networks in the human brain.",
+    story: "Many problems in machine learning are not solvable with classical models. This stage covers larger and more complex models built from artificial neural networks that were originally inspired by biological neural networks of the human brain.",
   },
   {
     slug: 'llms-agents',

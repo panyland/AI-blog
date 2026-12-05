@@ -1,0 +1,43 @@
+---
+// The notes of one stage on a sheet of ruled paper. The trail from the map above continues down the left
+// margin, with one stop per note: yellow when written, dashed when still a draft.
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../utils/base';
+import { readingTime } from '../utils/posts';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+const minutes = posts.filter((p) => !p.data.draft).reduce((sum, p) => sum + readingTime(p.body), 0);
+const total = minutes < 90 ? `${minutes} min` : `about ${Math.round(minutes / 30) / 2} hours`;
+const written = posts.filter((p) => !p.data.draft).length;
+---
+
+<div class="note-sheet card">
+<p class="note-sheet-head">
+  <span>{posts.length} {posts.length === 1 ? 'note' : 'notes'}</span>
+  {written > 0 && <span>{total} of reading</span>}
+  {written < posts.length && <span>{posts.length - written} still to write</span>}
+</p>
+
+<ol class="note-list">
+  {
+    posts.map((post, i) => (
+      <li class:list={{ "is-draft": post.data.draft }}>
+        <a class="note-row" href={url(`/posts/${post.id}/`)}>
+          <span class="note-number" aria-hidden="true">{i + 1}</span>
+          <span class="note-main">
+            <span class="note-title">{post.data.title}</span>
+            {post.data.description && <span class="note-desc">{post.data.description}</span>}
+          </span>
+          <span class="note-meta">
+            {post.data.draft ? <span class="draft">draft</span> : `${readingTime(post.body)} min`}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+</div>

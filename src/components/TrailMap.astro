@@ -29,12 +29,12 @@ const stops = STAGES.map((stage, i) => {
   const high = i % 2 === 1;
   // Title lines stack away from the trail; the count sits nearest the dot.
   const extra = (lines.length - 1) * 26;
-  const titleY = high ? positions[i].y - 66 - extra : positions[i].y + 62;
+  const titleY = high ? positions[i].y - 76 - extra : positions[i].y + 68;
   return {
     ...stage,
     lines,
     titleY,
-    countY: high ? positions[i].y - 44 : positions[i].y + 84 + extra,
+    countY: high ? positions[i].y - 48 : positions[i].y + 94 + extra,
     ...positions[i],
     number: i + 1,
     n,
@@ -42,6 +42,10 @@ const stops = STAGES.map((stage, i) => {
     high: i % 2 === 1,
     href: url(`/path/${stage.slug}/`),
     current: stage.slug === current,
+    // One invisible box over the title, count and dot, so the hover doesn't flicker in the gaps between them.
+    half: Math.max(36, ...lines.map((l) => l.length * 6.1)),
+    hitTop: high ? titleY - 26 : positions[i].y - 32,
+    hitBottom: high ? positions[i].y + 32 : positions[i].y + 100 + extra,
   };
 });
 // Smooth S-curves between neighbouring stops, with a short lead-in and lead-out.
@@ -56,15 +60,19 @@ const trail =
 ---
 
 <nav class="trail" aria-label="Learning path">
-  <svg class="art trail-map" viewBox="0 -28 1000 340" role="presentation">
+  <svg class="art trail-map" viewBox="0 -40 1000 352" role="presentation">
     <path class="trail-bed" d={trail} />
     <path class="trail-line" d={trail} filter="url(#pencil)" />
     {
       stops.map((s) => (
-        <a href={s.href} aria-current={s.current ? 'page' : undefined} class:list={['stop', { empty: s.n === 0 }]}>
-          {s.current && <circle class="flag" cx={s.x} cy={s.y} r="36" />}
+        <a href={s.href} aria-current={s.current ? 'page' : undefined} class:list={['stop', { empty: s.n === 0, current: s.current }]}>
+          {s.current && <circle class="stop-halo" cx={s.x} cy={s.y} r="37" />}
           <circle class:list={['stop-dot', { hot: s.n > 0 }]} cx={s.x} cy={s.y} r="26" filter="url(#pencil)" />
           <text class="stop-number" x={s.x} y={s.y + 9}>{s.number}</text>
+          <rect class="stop-hit" x={s.x - s.half - 12} y={s.hitTop} width={2 * s.half + 24} height={s.hitBottom - s.hitTop} />
+          {s.lines.map((line, j) => (
+            <line class="stop-mark" x1={s.x - line.length * 6.1} x2={s.x + line.length * 6.1} y1={s.titleY + j * 26 + 1} y2={s.titleY + j * 26 + 1} />
+          ))}
           <text class="stop-title" x={s.x} y={s.titleY}>
             {s.lines.map((line, j) => <tspan x={s.x} dy={j ? 26 : 0}>{line}</tspan>)}
           </text>

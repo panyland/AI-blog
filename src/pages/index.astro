@@ -38,9 +38,9 @@ const first = postsInStage(posts, STAGES[0].slug)[0];
           const count = postsInStage(posts, stage.slug).length;
           return (
             <li class="card stage-card">
-              <a class="card-art" href={href} tabindex="-1" aria-hidden="true">
+              <div class="card-art" aria-hidden="true">
                 <StageArt kind={stage.slug} seed={stage.slug} />
-              </a>
+              </div>
               <div class="card-body">
                 <p class="card-meta">
                   <span>Stage {i + 1} of {STAGES.length}</span>
