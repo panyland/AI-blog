@@ -8,153 +8,123 @@ stage: deep-learning
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
-A diffusion model generates data by starting from pure noise and removing it a little at a time, with a network trained to remove noise. Training only ever shows the network noisy versions of real examples and asks it to say what noise was added. Run backwards from random noise, the same network then produces new examples, one small step at a time. Diffusion models are the standard way to generate images today.
+A diffusion model is a generative model that makes new data by starting from pure random noise and removing the noise a little at a time. It is the standard way to generate images today.
 
 ## Why another generative model
 
 The [previous note](/posts/autoencoders/) ended with two generative models, and both have a catch. A variational autoencoder makes blurry images, because its squared-error loss rewards averaging over what the decoder is unsure of. A GAN makes sharp images, but its two networks have to be trained against each other, and that training is unstable.
 
-A diffusion model has neither problem. It is trained with one plain squared-error loss, like the [denoising autoencoder](/posts/autoencoders/#denoising-autoencoders), with no second network to fight and no balance between two terms. And it makes sharp images, because it never has to produce a whole image in one go. The idea was first published in 2015, but it took until 2020 to make it work well, and within two years it had replaced GANs for generating images.
+A diffusion model has neither problem. It is trained with one plain squared-error loss, with no second network to fight, and it still makes sharp images.
+
+The idea has three parts. Take the training images and add noise to them, step by step, until only noise is left. Train a network to say what noise was added. Then start from fresh noise and let the network remove it, and a new image comes out. This note takes the three parts in that order.
 
 ## Adding noise
 
-The first half of a diffusion model is fixed and has nothing to learn. It takes a clean example and destroys it step by step, by adding a little noise at each step. This is called the forward process.
+The training set is a collection of images of one kind, and the model will learn to make more images of that kind. Here they are the 16×16 blob images from the autoencoder note, a dark circle or square on a white background, with pixel values from −1 (white) to 1 (black).
 
-The examples are the 16×16 blob images from the autoencoder note, with the pixel values rescaled to run from −1 (white) to 1 (black). Each step shrinks the image a little and adds a little [normal](/posts/random-variables-and-distributions/) noise:
-
-$$
-\mathbf{x}_t = \sqrt{1 - \beta_t}\, \mathbf{x}_{t-1} + \sqrt{\beta_t}\, \boldsymbol{\epsilon}_t
-$$
-
-Here $\mathbf{x}_t$ is the image after step $t$, $\mathbf{x}_0$ is the clean image, $\boldsymbol{\epsilon}_t$ is fresh noise with mean 0 and standard deviation 1 in every pixel, and $\beta_t$ is a small number that sets how much noise step $t$ adds. A common choice is 1,000 steps, with $\beta_t$ growing from 0.0001 at the first step to 0.02 at the last.
-
-The shrinking keeps the values at the same size. Scaling a number by $c$ scales its [variance](/posts/expectation-and-variance/) by $c^2$, and the variances of independent values [add up](/posts/sampling-and-the-law-of-large-numbers/). So if the pixels of $\mathbf{x}_{t-1}$ have variance 1, the pixels of $\mathbf{x}_t$ have variance $(1 - \beta_t) + \beta_t = 1$. Without the shrinking, the noise would pile up and the values would keep growing.
-
-Many small steps of normal noise add up to one bigger step of normal noise, so step $t$ can be reached from the clean image in one go:
+Noise is added to an image in many small steps. One step does the same thing to every pixel. It makes the value slightly smaller and adds a little [normal](/posts/random-variables-and-distributions/) noise:
 
 $$
-\mathbf{x}_t = a_t\, \mathbf{x}_0 + b_t\, \boldsymbol{\epsilon}
+x_t = \sqrt{1 - \beta}\; x_{t-1} + \sqrt{\beta}\; \epsilon
 $$
 
-The signal factor $a_t$ is the product of all the shrinking factors $\sqrt{1 - \beta_s}$ up to step $t$, and the noise factor is $b_t = \sqrt{1 - a_t^2}$, so that the variance stays 1. As the steps go on, $a_t$ falls from 1 towards 0 and $b_t$ rises from 0 towards 1.
+Here $x_{t-1}$ is the pixel before the step and $x_t$ is the pixel after it. The noise $\epsilon$ is a random number drawn fresh for every pixel and every step, from the normal distribution with mean 0 and standard deviation 1. The number $\beta$ is chosen by hand and sets the size of the step. It is small, between 0.0001 and 0.02.
 
-![Six 16 by 16 pixel images in a row. The first is a clean black circle on white, labelled step 0, signal 1.00, noise 0.00. In the next ones, labelled steps 50, 150, 300 and 600, speckled grey noise spreads over the image and the circle fades: still clear at step 150, a faint dark patch at step 300, gone at step 600. The last, step 1000, signal 0.01, noise 1.00, is pure noise](./figures/noise-strip.svg "The forward process on one blob image. Each step shrinks the image a little and adds a little noise. By step 600 nothing of the circle is visible, and at step 1000 only noise is left.")
-
-At step 1,000, the signal factor is 0.006. What is left is, for all practical purposes, pure standard normal noise in every pixel, the same $\mathcal{N}(0, I)$ that a VAE draws its codes from. Every image, circle or square, large or small, ends up as the same kind of noise.
-
-## A toy dataset in two dimensions
-
-A 16×16 image is a point in 256 dimensions, which can't be drawn. The rest of this note uses a toy dataset where every example is a point in two dimensions, like an image with only two pixels. The points lie along two arcs that curl around each other, and nothing else is allowed.
-
-Two dimensions keep everything visible. The forward process works the same, so each point is shrunk towards the origin and mixed with noise, and after enough steps the two arcs have dissolved into one round cloud of standard normal noise. The animation further down shows this happening.
-
-## Learning to remove noise
-
-The second half is the network. It is trained on one simple task, which is to look at a noisy example and say what noise was added. One training step goes like this:
-
-1. Take a clean example $\mathbf{x}_0$ from the training data.
-2. Pick a step $t$ at random between 1 and 1,000, and draw the noise $\boldsymbol{\epsilon}$.
-3. Make the noisy example $\mathbf{x}_t = a_t \mathbf{x}_0 + b_t \boldsymbol{\epsilon}$.
-4. Give the network $\mathbf{x}_t$ and $t$, and let it predict the noise, $\hat{\boldsymbol{\epsilon}}$.
-5. Take a gradient step on the squared error between the prediction and the real noise.
-
-The loss is
+Take a pixel with the value 0.8 and a step with $\beta = 0.02$. The two factors are $\sqrt{0.98} = 0.990$ and $\sqrt{0.02} = 0.141$. Say the noise drawn for this pixel is $-1$. Then
 
 $$
-L = \big\| \boldsymbol{\epsilon} - \hat{\boldsymbol{\epsilon}}(\mathbf{x}_t, t) \big\|^2
+x_t = 0.990 \cdot 0.8 + 0.141 \cdot (-1) = 0.792 - 0.141 = 0.65
 $$
 
-and it is the whole training objective. Simply put, a diffusion model is a denoising autoencoder trained at every noise level at once, with the noise level as an extra input. Predicting the noise is the same as predicting the clean example, since one follows from the other, $\mathbf{x}_0 = (\mathbf{x}_t - b_t \boldsymbol{\epsilon}) / a_t$.
+So the pixel keeps 99 % of its old value and gets a small random push.
 
-What can the best possible network do? A noisy point could have come from many clean points, so no network can know the clean point for sure. The best guess under squared error is the average of all the clean points that could have produced it, each weighted by how likely it is. For two equally likely answers, 0 and 2, guessing 1 costs a squared error of 1 either way, while guessing 0 costs 0 or 4, an average of 2, so the middle wins.
+Why make the old value smaller, and not just add the noise? Because the image has to fade away. If noise were only added, the clean image would still be there at full strength after any number of steps, under more and more noise. Multiplying by a number just under 1 at every step makes it fade a little each time.
 
-For the toy data, this best guess can be computed exactly, because the data was made by hand from a known formula. All figures and animations below use that exact guess in place of a trained network. They show what a perfectly trained network would do, and nothing in this note is actually trained.
+The two square roots are chosen so that the pixel values stay the same size while this happens. Scaling a number by $c$ scales its [variance](/posts/expectation-and-variance/) by $c^2$, and the variances of independent values [add up](/posts/sampling-and-the-law-of-large-numbers/). So if the pixel has variance 1 before the step, it has variance $(1 - \beta) + \beta = 1$ after it. The image loses exactly as much variance as the noise brings in.
 
-![Three panels, each with the two grey arcs of the data. Blue dots are noisy points and an arrow goes from each to an orange dot, the best guess of its clean point. Left, step 700, noise 1.00: the noisy points are spread far and wide, and every arrow ends at the same spot in the middle, between the two arcs, where there is no data. Middle, step 250, noise 0.69: the guesses spread out towards the arcs but many still land between them. Right, step 60, noise 0.20: the noisy points sit close to the arcs and each guess lands on the arc next to it](./figures/denoiser-guess.svg "The best guess of the clean point at three noise levels. With heavy noise, the guess is the average of all the data, in the empty middle. With little noise, it is the nearest point on an arc.")
+A common choice is 1,000 steps, with $\beta$ growing evenly from 0.0001 at the first step to 0.02 at the last. The figure shows one image along the way. The two numbers under each image say how much of the original image is left (the signal) and how much noise there is.
 
-The figure shows the catch. With heavy noise, a noisy point says almost nothing about where it came from, so the best guess is the average of the whole dataset, a point in the middle between the two arcs, where there is no data at all. This is the blurry average of the VAE again. With little noise, the guess lands right on the arc nearby, sharp and correct.
+![Six 16 by 16 pixel images in a row. The first is a clean black circle on white, labelled step 0, signal 1.00, noise 0.00. In the next ones, labelled steps 50, 150, 300 and 600, speckled grey noise spreads over the image and the circle fades: still clear at step 150, a faint dark patch at step 300, gone at step 600. The last, step 1000, signal 0.01, noise 1.00, is pure noise](./figures/noise-strip.svg "One blob image as noise is added. The circle is still clear at step 150, barely visible at step 300 and gone by step 600. At step 1,000 only noise is left.")
 
-## Generating step by step
+After 1,000 steps less than 1 % of the original image is left. Every pixel is, for all practical purposes, pure normal noise with mean 0 and standard deviation 1. Every image, circle or square, large or small, ends up as the same kind of noise.
 
-To generate, run the process backwards. Start from pure noise, a point drawn from $\mathcal{N}(0, I)$, which is where every example ends up at step 1,000. Then repeat for $t = 1000, 999, \dots, 1$:
+Nothing has been learned so far. Adding noise is a fixed recipe. Its use is that it makes training examples for the network.
 
-1. Predict the noise $\hat{\boldsymbol{\epsilon}}$ in the current point.
-2. Remove a small part of it, the part that step $t$ of the forward process added.
-3. Add a little fresh noise, smaller than what was removed.
+## Training a network to predict the noise
 
-After the last step, the point is a new example. The exact amounts in steps 2 and 3 follow from the forward process, and their derivation is longer than this note, but the idea is just to undo one step at a time.
+The network gets a noisy image and has to say what noise was added to it. The right answer is known for every training example, because the noise was just added by hand. So the added noise is the label, and no one has to label anything.
 
-The small steps get around the blurry average. One big jump straight from pure noise to the best guess of the clean point would land every sample in the same place, the average of the data. On the toy data, 2,000 such jumps all land within 0.02 of the centre between the arcs, and not one of them on the data. Step by step, each step only has to move the point a little. The early steps, with heavy noise, move it roughly towards the middle of the data, and the later steps, with less noise, have enough information to pull it onto one arc. With 1,000 small steps, 99.7 % of the 2,000 generated points end up on the arcs.
+One training step goes like this:
 
-The fresh noise in step 3 keeps the samples different from each other. Two runs that start from different noise end up in different places on the arcs, and the added noise lets each run still change its mind early on.
+1. Take a clean image from the training set.
+2. Pick a step number $t$ at random, between 1 and 1,000.
+3. Add noise to the image up to step $t$, and keep the noise that was added.
+4. Give the network the noisy image and the step number $t$, and let it predict the noise.
+5. Compare the predicted noise with the noise that was added, and take a [gradient step](/posts/stochastic-gradient-descent/) to make the difference smaller.
 
-The animation shows both halves. First the data dissolves into noise, then fresh noise points are denoised one step at a time.
+The noisy images are not made beforehand. Every training step makes its own, with a new step number and new noise, so an image that comes up again later in training looks different each time. Over the whole training, the network sees lightly noised images, heavily noised ones and everything between. It has to, because generation will later pass through every noise level, from pure noise down to a clean image.
+
+The network is told the step number because the amount of noise changes the right answer. At step 50 nearly all of the image is real and only a fine grain on top is noise. At step 900 nearly everything in the image is noise.
+
+The loss is the squared difference between the added noise and the predicted noise, averaged over the pixels:
+
+$$
+L = \frac{1}{n} \sum_{i=1}^{n} \big( \epsilon_i - \hat{\epsilon}_i \big)^2
+$$
+
+Here $\epsilon_i$ is the noise that was added to pixel $i$, $\hat{\epsilon}_i$ is the network's prediction for that pixel, and $n$ is the number of pixels, 256 for these images. With only two pixels, added noise $0.6$ and $-1.2$ and predictions $0.4$ and $-0.9$, the loss would be $(0.2^2 + 0.3^2) / 2 = 0.065$. This is the same squared-error loss as in the [denoising autoencoder](/posts/autoencoders/#denoising-autoencoders), and it is the whole training objective.
+
+The animation shows five training examples, at five moments of training. Nothing in this note is actually trained. The blob images are simple enough that the best possible prediction can be computed with a formula, and the figures use it in place of a trained network. The earlier predictions in the animation are made up, mixed by hand from a random guess and that best prediction, to show what training does.
 
 <figure>
-<div class="linear-maps single"><diffusion-plot label="A square plot with two faint grey bands, the arcs where the data lies, one curving over the top left and one under the bottom right. First, 240 blue data points sit on the two arcs. Then noise is added step by step from step 0 to step 1000: the points shrink towards the middle and spread out, and by about step 400 the arcs are gone, leaving a round cloud of noise. Then 240 fresh orange noise points are denoised step by step from step 1000 back to step 0. At first they drift as a round cloud. As the noise falls, the cloud starts to bend, and in the last few hundred steps, with the noise below about 0.5, the points split up and settle onto the two arcs. A readout gives the step, the signal factor and the noise factor."></diffusion-plot></div>
-<figcaption>The forward process dissolves the data into noise. Generation runs it backwards from fresh noise, and the points only find the arcs in the last few hundred steps, when the noise is low.</figcaption>
+<div class="linear-maps single"><diffusion-train-plot label="A row of five small 16 by 16 pixel panels that appear one after another. From the left: a clean training image, a dark blob on white. Plus the added noise, shown in blue for negative and orange for positive values, marked as the label, with the step number under it. Equals the noisy image, in which the blob is partly hidden by speckle. An arrow through a box called network leads to the predicted noise. The last panel is the difference between the predicted noise and the label, and the loss is its mean square. Five examples are shown in turn: before training, early in training, midway, late in training and fully trained. Before training the predicted noise is a random pattern that has nothing to do with the added noise, the difference panel is strongly coloured and the loss is 1.92. Fully trained, the predicted noise looks like the added noise, the difference panel is almost white and the loss is 0.01."></diffusion-train-plot></div>
+<figcaption>One training example at five moments of training. Before training the predicted noise is a random guess. By the end it matches the added noise, and the difference fades to white.</figcaption>
 </figure>
 
-Most of the work happens late. For the first half of the generation, the points just drift as a cloud, because with that much noise the best the network can do is head for the middle. The arcs only appear once the noise has fallen to about half.
+Before training, the prediction is a random guess that has nothing to do with the added noise. Every training step moves it a little closer, and by the end the two are hard to tell apart.
 
-A thousand network evaluations per sample is slow. Better ways of taking the steps, which take larger steps and add less or no fresh noise, get good samples in 20 to 50 steps from the same trained network.
+The loss never reaches zero, and it can't. The network sees only the noisy image, and the same noisy image could have been made from different clean images with different noise. The more noise there is, the less the network can know about what is underneath.
 
-## Arrows towards the data
+## Generating new images
 
-There is a second way to see what the network has learned. The predicted noise points from the clean data towards the noisy point, so its negative, $-\hat{\boldsymbol{\epsilon}}$, points from the noisy point back towards where the data is likely. Drawn at every point of the plane, these directions form a field of arrows.
+The trained network can look at a noisy image and say what the noise in it is. Generation uses this in reverse. It starts from an image of pure random noise, with every pixel drawn from the normal distribution with mean 0 and standard deviation 1. That is exactly what a training image looks like after all 1,000 steps, so to the network it looks like a real image buried in noise.
 
-![Two panels of arrows on a grid, each arrow showing the direction of minus the predicted noise. Left, step 500, noise 0.96: the data, shrunk towards the origin, is a small grey patch in the middle, and every arrow points roughly straight at it, like a funnel. Right, step 40, noise 0.14: the two grey arcs are full size, and the arrows point towards the nearest arc, turning around the arcs' ends and converging on them from both sides](./figures/score-field.svg "The direction the best denoiser pushes each point. With heavy noise, all arrows point at the middle. With little noise, they point at the nearest arc. The grey points are the data, shrunk by the same signal factor as the noisy points.")
+### Why one jump fails
 
-These arrows have a precise meaning. Up to a factor of $1 / b_t$, $-\hat{\boldsymbol{\epsilon}}$ is the [gradient](/posts/partial-derivatives-and-the-gradient/) of the logarithm of the probability density of the noisy data, called the score. Like any gradient, it points in the direction where the function grows fastest, here towards points that are more likely.
+The obvious thing to do is to ask the network for the noise and subtract all of it. That should leave a clean image.
 
-So generation is close to [gradient ascent](/posts/gradient-descent/) on the log-probability, with some noise added. Each step climbs a little towards more likely examples, and the noise keeps the samples spread out instead of all climbing to the single most likely point. The landscape changes as the noise falls. With heavy noise it is one broad hill in the middle, and with little noise it has ridges along the arcs.
+It leaves a blurry smudge. In pure noise there is no image underneath, and nothing in it says whether the answer should be a circle or a square, on the left or on the right. The network has to give one answer that is as little wrong as possible for all of them, and under a squared-error loss that answer is the average of everything it could be. The average of all the blob images is a grey smudge in the middle. This is the same blur as in the VAE.
 
-## Steering with a condition
+![Three rows of eight small images. Top row, training images: sharp black circles and squares of different sizes and positions on white. Middle row, one jump: every image is the same blurry grey smudge across the middle. Bottom row, step by step: sharp black circles and squares of different sizes and positions, like the training images](./figures/one-jump.svg "Training images, and what comes out of eight pieces of pure noise. Removing all the predicted noise in one jump gives the same blurry average every time. Removing it step by step gives sharp blobs that differ from each other.")
 
-So far the model makes any example that looks like the data. Usually you want a particular kind, a square instead of a circle, or an image that matches a sentence. The network then gets the condition as one more input, next to the noisy example and the step, and it learns to predict the noise of examples that match the condition.
+In the one-jump images, 26 % of the pixels are grey, neither clearly white nor clearly black. In the training images, only 5 % are.
 
-A trick called classifier-free guidance makes the condition count more. During training, the condition is left out at random, say one time in ten, so the same network also learns to predict the noise without it. When generating, the network predicts the noise twice, once with the condition, $\hat{\boldsymbol{\epsilon}}_{\text{c}}$, and once without, $\hat{\boldsymbol{\epsilon}}_{\text{u}}$, and the step uses
+### A little at a time
 
-$$
-\hat{\boldsymbol{\epsilon}} = \hat{\boldsymbol{\epsilon}}_{\text{u}} + w \big( \hat{\boldsymbol{\epsilon}}_{\text{c}} - \hat{\boldsymbol{\epsilon}}_{\text{u}} \big)
-$$
+The fix is to remove only a small part of the predicted noise, about as much as one step added, and then ask the network again:
 
-The difference $\hat{\boldsymbol{\epsilon}}_{\text{c}} - \hat{\boldsymbol{\epsilon}}_{\text{u}}$ is the direction the condition adds, and the guidance strength $w$ sets how far to go in it. With $w = 0$ the condition is ignored, with $w = 1$ the model follows it as trained, and with $w > 1$ it goes further than trained.
+1. Start from pure noise, at step 1,000.
+2. Give the network the current image and the step number, and let it predict the noise.
+3. Remove a small part of the predicted noise. The image is now at the step before.
+4. Repeat from 2 until step 0.
 
-On the toy data, the condition is "the upper left arc".
+The first small removal leaves an image that is still almost pure noise, but not quite. By chance, the random start is a little darker in some places than in others. After a few steps the network reads that as the faint trace of a blob there, and its next prediction is a little less of an average and a little more of a guess at one particular image. That guess shapes the next image, which makes the next guess more definite still. Step by step the image settles on one blob.
 
-![Three panels of generated points, blue on the upper left arc and orange on the lower right arc, with the arcs drawn as faint grey bands. Left, w = 0: points cover both arcs about equally. Middle, w = 1: all points are on the upper left arc, spread along its whole length. Right, w = 4: all points are on the upper left arc, packed more tightly, and the end of the arc that reaches towards the other arc is almost empty](./figures/guidance.svg "Guidance towards the upper left arc. Without guidance, half the points land on each arc. With w = 1, all of them follow the condition. With w = 4, they also crowd away from the other arc, so the variety shrinks.")
+The animation shows five images being generated.
 
-Without guidance, 51 % of the points land on the upper left arc, about half, as in the data. With $w = 1$, all of them do. With $w = 4$, all of them still do, but they now crowd towards the part of the arc furthest from the other one, and the end that reaches towards it empties. Strong guidance pushes away from everything the condition doesn't describe, which makes the results match the condition more clearly but also makes them more alike. Image generators usually use a guidance strength somewhere between 3 and 10.
+<figure>
+<div class="linear-maps single"><diffusion-generate-plot label="A row of five small 16 by 16 pixel images, with a step counter running from 1,000 down to 0. All five start as pure speckled noise and stay noisy for most of the steps. In the last few hundred steps a dark blob appears in each, and they end as five sharp black circles and squares of different sizes and positions on white."></diffusion-generate-plot></div>
+<figcaption>Five images generated from pure noise, a little noise removed at each step. The blobs only appear in the last few hundred steps, and each start gives a different one.</figcaption>
+</figure>
 
-For images from text, the condition is a sentence, such as "a red square in the top corner". The network can't read words, so the sentence first has to become a list of numbers, and how words become vectors that carry their meaning is the subject of the [next note](/posts/embeddings/).
+Each image ends as a different blob, because each started from different noise. Among images made this way, 5 % of the pixels are grey, the same as in the training images.
 
-## Diffusion at scale
+The price is speed. One image takes 1,000 runs of the network, where a VAE or a GAN needs one.
 
-Real images are far larger than 16×16, and running 20 to 50 network passes over every pixel of a large image is expensive. Most image generators therefore run the diffusion in the latent space of an autoencoder. An encoder first squeezes each training image into a much smaller grid of latent codes, the diffusion model learns to generate those codes, and the decoder turns a generated code into the final image. This is the autoencoder from the [previous note](/posts/autoencoders/) put to work, as a compressor in front of the diffusion model.
+### Why the results look like the training images
 
-The network itself takes an image and returns something of the same size, the predicted noise. For a long time the standard choice was a U-Net, a [CNN](/posts/convolutional-neural-networks/) that first shrinks the image in several steps and then grows it back, with long [skip connections](/posts/residual-networks/) that carry the fine details from each shrinking step straight to the growing step of the same size. Newer models often use a transformer on small patches of the image instead. The step $t$ and the condition enter as extra inputs to every layer.
+The network has only ever seen blob images under noise. Everything it knows about what an image should look like comes from them. So when it is asked what the noise is, its answer is always "whatever is not part of a blob image". Removing that, a little at a time, can only lead to a blob image.
 
-A close relative of diffusion, called flow matching, learns the way from noise to data more directly. It connects each noise point to a data point by a straight line and trains the network to predict the direction of travel along it. Generation then follows these directions from noise to data, and since the paths are nearly straight, fewer and larger steps are enough. Many recent image models are trained this way, but the idea is the same, learning to turn noise into data a little at a time.
+With other training images the same recipe gives other results. Trained on photos of faces, the network learns what faces look like under noise, and the same steps turn random noise into a new face. The new face is not a copy of a training image. It is a new sample of the same kind.
 
-## Limits
-
-Generating is slow compared with a GAN. A GAN's generator makes an image in one pass, while a diffusion model needs a pass for every step, at least a few dozen even with good step methods.
-
-The model can only make what its training data contained. It learns the distribution of the training images, so it has no way of making a kind of image it never saw, and anything common in the training data, good or bad, is common in what it generates.
-
-And a diffusion model learns the shape of the data, not its meaning. On the toy data, it knows where the arcs lie, but it doesn't know that they are arcs. For images, it knows which pixel patterns appear together. Connecting those patterns to words, so that "a red square" means something, needs the condition from outside, as a vector that captures the meaning of the sentence.
-
-## Summary
-
-A diffusion model has two halves. The forward process, fixed and with nothing to learn, adds a little normal noise at each of many steps, shrinking the signal so that the variance stays 1, until only standard normal noise is left. The network is trained with a plain squared-error loss to predict the noise in a noisy example at a random step. The best possible prediction corresponds to the average of the clean examples that could have produced the noisy one, which is a blurry average at heavy noise and sharp at low noise. Generation starts from pure noise and removes it step by step, adding a little fresh noise each time. On a toy dataset of two arcs, one big jump lands every sample in the empty middle, while step by step 99.7 % of the samples land on the arcs. Minus the predicted noise is, up to a factor, the gradient of the log-probability, so generation is like noisy gradient ascent towards likely examples. A condition steers what is generated, and classifier-free guidance strengthens it at the cost of variety. Real image generators run the diffusion on an autoencoder's latent codes, with a U-Net or a transformer as the network, and flow matching is a close relative that takes straighter paths.
+So far the model makes any image of the kind it was trained on, and which one comes out is left to the random start. Image generators let you ask for a particular image with a sentence, such as "a red square in the top corner". For that, the network gets the sentence as one more input next to the noisy image and the step number. A network can't read words, so the sentence first has to become a list of numbers, and how words become vectors that carry their meaning is the subject of the [next note](/posts/embeddings/).

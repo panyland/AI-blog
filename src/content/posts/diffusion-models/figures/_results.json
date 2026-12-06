@@ -1,5 +1,6 @@
 {
   "T": 1000,
+  "images_in_the_set": 1302,
   "signal_at": {
     "0": 1.0,
     "50": 0.985,
@@ -16,22 +17,23 @@
     "600": 0.987,
     "1000": 1.0
   },
-  "one_jump_mean_dist_to_centre": 0.004,
-  "one_jump_max_dist_to_centre": 0.019,
-  "one_jump_share_on_data": 0.0,
-  "steps_share_on_data": 0.997,
-  "guidance": {
-    "0": {
-      "share_left": 0.506,
-      "angle_sd_deg": 67.0
-    },
-    "1": {
-      "share_left": 1.0,
-      "angle_sd_deg": 67.3
-    },
-    "4": {
-      "share_left": 1.0,
-      "angle_sd_deg": 57.9
-    }
-  }
+  "one_forward_step": {
+    "keep": 0.99,
+    "add": 0.141,
+    "result": 0.651
+  },
+  "training_animation_loss": {
+    "Before training": 1.92,
+    "Early in training": 0.71,
+    "Midway through training": 0.17,
+    "Late in training": 0.03,
+    "Fully trained": 0.01
+  },
+  "grey_pixel_share": {
+    "set_images": 0.05,
+    "one_jump": 0.262,
+    "step_by_step": 0.051
+  },
+  "one_jump_max_distance_from_average": 0.078,
+  "step_by_step_distinct_images_of_200": 186
 }
