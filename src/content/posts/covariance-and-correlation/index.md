@@ -38,7 +38,7 @@ Two random variables are independent when every entry of the table is the produc
 
 ## Continuous joint distributions
 
-For two continuous random variables, the table becomes a joint density $f(x, y)$, a surface over the $x$–$y$ plane. The probability that the pair lands in some region is the volume under the surface over that region, a double integral as in the [multiple integrals note](/posts/multiple-integrals/):
+For two continuous random variables, the table becomes a joint density $f(x, y)$, a surface over the $x$–$y$ plane. The probability that the pair lands in some region is the volume under the surface over that region, a double integral as in the [integrals note](/posts/integrals/#volume-under-a-surface):
 
 $$
 P\big((X, Y) \text{ in } R\big) = \iint_R f(x, y) \, dA

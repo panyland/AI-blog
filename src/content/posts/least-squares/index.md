@@ -62,7 +62,7 @@ $$
 A^T A \, \hat{\mathbf{x}} = A^T \mathbf{b}
 $$
 
-The word normal is an old name for perpendicular. The same result also comes out of minimising the sum of squares directly with calculus, but the details are left out here. The geometric picture is the part worth remembering. Solving these equations is a job for a computer, and for the four points it gives $c = 0.9$ and $m = 0.9$, the line in the figure.
+The word normal is an old name for perpendicular. The same result also comes out of minimising the sum of squares directly with calculus, which the [optimization problems note](/posts/optimization-problems/) shows. The geometric picture is the part worth remembering. Solving these equations is a job for a computer, and for the four points it gives $c = 0.9$ and $m = 0.9$, the line in the figure.
 
 The right angle is easy to check. The line gives $0.9$, $1.8$, $2.7$ and $3.6$ at the four points, so the error vector is $\mathbf{b} - A\hat{\mathbf{x}} = (0.1, 0.2, -0.7, 0.4)$. Its dot product with the first column $(1, 1, 1, 1)$ is $0.1 + 0.2 - 0.7 + 0.4 = 0$, and with the second column $(0, 1, 2, 3)$ it is $0 + 0.2 - 1.4 + 1.2 = 0$. The error is perpendicular to both columns, so no other line can do better.
 

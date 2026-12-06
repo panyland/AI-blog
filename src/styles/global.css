@@ -395,6 +395,8 @@ h3 { font-size: 1.25rem; }
 /* Post */
 .post-head { padding-top: 3rem; }
 .back { font: 1.1rem var(--hand); }
+.post-head .back, .post-head .meta a { background: none; }
+.post-head .back:hover, .post-head .back:focus-visible, .post-head .meta a:hover, .post-head .meta a:focus-visible { background: linear-gradient(transparent 62%, var(--marker-soft) 62%); }
 .post-head h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin: 0.75rem 0; }
 .post-dek { font-size: 1.25rem; color: var(--muted); margin: 0 0 1rem; font-style: italic; }
 .post .meta { color: var(--muted); font: 1.05rem/1.4 var(--hand); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 2.5rem; }

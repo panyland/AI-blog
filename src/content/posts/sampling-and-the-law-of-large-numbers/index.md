@@ -126,7 +126,7 @@ $$
 
 An integral can be turned into an expected value this way. If $X$ is uniform between 0 and 1, its density is 1 on that interval, so the integral formula for the expected value gives $E[f(X)] = \int_0^1 f(x) \, dx$, an ordinary integral as in the [integrals note](/posts/integrals/). The integral of $e^{-x^2}$ from 0 to 1 has no simple formula, but it can be estimated by averaging $e^{-x^2}$ over random points. Averaging over 10,000 random points gives 0.7470, and the true value is 0.7468. The standard deviation of $e^{-X^2}$ is about 0.2, so with 10,000 points the standard error is $0.2 / \sqrt{10{,}000} = 0.002$, and this run happened to land even closer.
 
-Monte Carlo really pays off with many variables. The [multiple integrals note](/posts/multiple-integrals/) showed that a grid with 10 points per variable needs 100 points in 2 dimensions but $10^{10}$ in 10, and it mentioned averaging over random points instead. This is that method, and the law of large numbers is why it works. The error of a Monte Carlo estimate shrinks as $1 / \sqrt{n}$ whatever the number of variables, so random samples can handle integrals that a grid never could.
+Monte Carlo really pays off with many variables. The [integrals note](/posts/integrals/#any-number-of-variables) showed that a grid with 10 points per variable needs 100 points in 2 dimensions but $10^{10}$ in 10, and it mentioned averaging over random points instead. This is that method, and the law of large numbers is why it works. The error of a Monte Carlo estimate shrinks as $1 / \sqrt{n}$ whatever the number of variables, so random samples can handle integrals that a grid never could.
 
 ## When it fails
 

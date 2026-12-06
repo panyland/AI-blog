@@ -22,6 +22,8 @@ A function is a rule that takes an input and gives back exactly one output. The 
 
 The rule has to give one clear answer for every input, so the same input always gives the same output. Two different inputs can still share an output, as 2 and $-2$ both give 4. Some functions also only accept certain inputs. The square root, for example, only works for numbers that are 0 or larger.
 
+Functions are where calculus starts. The [least squares note](/posts/least-squares/) found its best line with geometry and mentioned that making the sum of squared misses as small as possible with calculus gives the same line. Calculus is the maths of how functions change, and the next notes build it up from here.
+
 A function of one number can be drawn as a graph. For every input $x$, mark the point $(x, f(x))$, and all these points together form a curve. To read the output for some input, go up from $x$ on the horizontal axis until you hit the curve, and read the height.
 
 ![The curve y = x² with the points (−2, 4), (2, 4) and (3, 9) marked, and dashed lines from each point down to the x axis and across to the y axis](./figures/graph-square.svg "The graph of x². Each input x on the horizontal axis has one height on the curve, and 2 and −2 share the same height.")
@@ -45,6 +47,20 @@ $$
 ## Vectors in, numbers or vectors out
 
 Inputs and outputs don't have to be single numbers. Many useful functions take a vector and return a number. The length $\|\mathbf{v}\|$ from the [vectors note](/posts/vectors/) is one, and so is the dot product $\mathbf{w} \cdot \mathbf{v}$ with a fixed vector $\mathbf{w}$, from the [dot product note](/posts/the-dot-product/). Both take a whole vector in and give back one number.
+
+A function of two numbers can be drawn too, but its graph needs a third dimension. Take
+
+$$
+f(x, y) = x^2 + 3y^2
+$$
+
+Above each point $(x, y)$ of the plane, mark a point at height $f(x, y)$, and all these points together form a surface. This one is a bowl, lowest at $(0, 0)$, and it rises faster in the $y$ direction than in the $x$ direction, because $y^2$ is multiplied by 3.
+
+A surface is hard to read on a flat page, so it is often drawn from above as a map instead. A contour line joins all the points where the function has the same value, like the height lines on a hiking map. For the bowl, $f = 4$ along an ellipse through $(1, 1)$, $(2, 0)$ and $(0, 1.15)$, and higher values give larger ellipses around it. Where the contour lines are close together, the function changes quickly, and where they are far apart, it is nearly flat.
+
+![Left: the bowl-shaped surface f = x² + 3y², with the ellipse where f = 4 drawn on it at height 4 and the point f(1, 1) = 4 marked. Right: the same function from above as nested ellipses, the contour lines for f = 1, 2, 4, 6 and 8, with the f = 4 ellipse drawn thick and the point (1, 1) on it](./figures/surface-contours.svg "The same function twice. Each contour line on the right is the set of points at one height on the surface, so the thick ellipse is the ring at height 4.")
+
+With more than two inputs there is no picture left, but the idea stays the same. A function of $n$ numbers gives one value for every point of an $n$-dimensional space, and it can still be thought of as a landscape, with high and low places.
 
 Functions can also take a vector and return a vector. Every transformation in the [linear transformations note](/posts/linear-transformations/) was a function like that, with a vector in $\mathbb{R}^2$ going in and a vector in $\mathbb{R}^2$ coming out. The linear ones are a special, very well-behaved kind of function, the kind that keeps adding and scaling intact. The shift and the bend from the same note were functions too, just not linear ones.
 

@@ -1,7 +1,7 @@
 ---
 title: "Partial Derivatives and the Gradient"
 date: 2026-11-30
-order: 12
+order: 11
 description: ""
 tags: []
 stage: foundations
@@ -18,13 +18,13 @@ Write prose normally. Where you want something generated, drop in a placeholder 
 Published posts (draft: false) can't contain placeholders: the build stops and names them.
 -->
 
-The [derivatives note](/posts/derivatives/) was about functions of one number. But many functions take several numbers in, like the functions from the [functions note](/posts/functions/) that take a vector and return a single number. Take
+The [derivatives note](/posts/derivatives/) was about functions of one number. But many functions take several numbers in, like the bowl from the [functions note](/posts/functions/),
 
 $$
 f(x, y) = x^2 + 3y^2
 $$
 
-It takes two numbers and returns one. Its graph is a surface over the $x$–$y$ plane, shaped like a bowl that is steeper in the $y$ direction than in the $x$ direction. The question is still how fast $f$ changes. The new part is that the answer depends on which way you move.
+Its graph is a surface over the $x$–$y$ plane, steeper in the $y$ direction than in the $x$ direction. The question is still how fast $f$ changes. The new part is that the answer depends on which way you move.
 
 ## Partial derivatives
 
@@ -74,7 +74,7 @@ The other directions follow from the same formula:
 
 - **Along the gradient**, $\theta = 0$: the steepest way up.
 - **Against the gradient**, $\theta = 180°$: the steepest way down, in the direction $-\nabla f$.
-- **Perpendicular to the gradient**, $\theta = 90°$: no change at all. These directions follow the contour lines, the curves where $f$ has the same value, like the height lines on a hiking map.
+- **Perpendicular to the gradient**, $\theta = 90°$: no change at all. These directions follow the [contour lines](/posts/functions/#vectors-in-numbers-or-vectors-out), where $f$ keeps the same value.
 
 ![Contour lines of f = x² + 3y² as nested ellipses, with small gradient arrows pointing outwards everywhere. At the point (1, 1), a long arrow points uphill along the gradient (2, 6), another points downhill, and a dashed line along the contour is marked flat](./figures/contour-gradient.svg "The gradient points straight uphill, across the contour lines. Against it is the steepest way down, and along a contour line the function doesn't change.")
 

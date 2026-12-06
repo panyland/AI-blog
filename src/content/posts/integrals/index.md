@@ -1,7 +1,7 @@
 ---
 title: "Integrals"
 date: 2026-11-30
-order: 11
+order: 12
 description: ""
 tags: []
 stage: foundations
@@ -96,8 +96,58 @@ When there is no formula, a computer goes back to the strips. Adding up many thi
 
 Better shapes help. Instead of flat-topped rectangles, the trapezoid rule joins the curve's height at both edges of each strip with a straight line, which follows the curve much more closely. For $x^2$ from 0 to 1 with only 10 strips, rectangles give 0.285, while trapezoids give 0.335, already within 0.002 of the true $\tfrac{1}{3}$.
 
-## Area as a total
+## Volume under a surface
 
-Area is the picture, but the meaning is "add up". If $f(t)$ is a rate, for example how many requests a server gets per second at time $t$, the integral of $f$ over a minute is the total number of requests in that minute. Each thin strip is the rate times a tiny slice of time, and the integral adds all of them.
+So far the function had one input. A function of two numbers, $f(x, y)$, has a surface as its graph, as in the [functions note](/posts/functions/), and its integral over a region $R$ of the $x$–$y$ plane is the volume between that region and the surface above it. It is written with two integral signs:
 
-The same idea is used for data. If a curve shows how the values in some data are spread out, high where values are common and low where they are rare, then the area under the curve between two points measures what share of the values fall in that range.
+$$
+\iint_R f(x, y) \, dA
+$$
+
+where $dA$ stands for a tiny piece of area in the plane. For the simplest case, a flat surface, this is just the volume of a box. The constant function $f(x, y) = 2$ over the rectangle from 0 to 1 in $x$ and 0 to 3 in $y$ gives a box with base area 3 and height 2, so the integral is 6.
+
+For a curved surface, the strips carry over directly. Cut the region into small squares, and give each square a column as tall as the surface above one of its corners. The volume of a column is its base area times its height, so the total is easy to add up, and as the squares get smaller, the total settles on the true volume.
+
+Take $f(x, y) = x + y$ over the square from 0 to 1 in both $x$ and $y$. With the square cut into $n \times n$ pieces, each column as tall as $f$ at its corner nearest the origin, the totals are
+
+| Grid | Total volume |
+| ---: | ---: |
+| $2 \times 2$ | 0.5 |
+| $10 \times 10$ | 0.9 |
+| $100 \times 100$ | 0.99 |
+
+and they settle on 1, the true volume.
+
+![Left: the tilted plane f = x + y over the unit square, with a 5 × 5 grid of yellow columns under it. Right: the same surface cut by a vertical slice at y = 0.6, shaded red](./figures/columns-slices.svg "Left: the volume under the surface approximated by columns. Right: a single slice at a fixed y, whose areas are added up one after another.")
+
+## One variable at a time
+
+As with [partial derivatives](/posts/partial-derivatives-and-the-gradient/), the practical way to work out such an integral is to handle one variable at a time and treat the others as constants.
+
+Fix $y$, and the surface becomes an ordinary curve in $x$. Cutting the volume at that $y$ gives a flat slice, as on the right of the figure, and its area is an ordinary integral. For $f(x, y) = x + y$, with $y$ held fixed,
+
+$$
+\int_0^1 (x + y) \, dx = \frac{1}{2} + y
+$$
+
+using the antiderivative $\frac{x^2}{2} + xy$, whose derivative in $x$ is $x + y$. Each slice has its own area, which grows with $y$. Adding up the areas of all the slices from $y = 0$ to $y = 1$ gives the volume:
+
+$$
+\int_0^1 \left( \frac{1}{2} + y \right) dy = \frac{1}{2} + \frac{1}{2} = 1
+$$
+
+the same as the columns were heading for. For well-behaved functions the order doesn't matter. Slicing at fixed $x$ first and adding up along $y$ gives the same volume, just as a loaf of bread has the same amount of bread whichever way it is sliced.
+
+## Any number of variables
+
+The same works for functions of three or more variables, with one integral sign per variable, even though the "volume" can no longer be drawn. Work from the inside out, one variable at a time, and each step is an ordinary integral.
+
+Numerically, the grid of columns runs into trouble as the number of variables grows. A grid with 10 points per variable has 100 points in 2 dimensions, but $10^{10}$ points in 10 dimensions, far too many to add up. In many dimensions, computers instead evaluate the function at a large number of randomly chosen points and average the results, which gives a good estimate without filling the whole space with a grid.
+
+## Adding up as a total
+
+Area and volume are the pictures, but the meaning is "add up". If $f(t)$ is a rate, for example how many requests a server gets per second at time $t$, the integral of $f$ over a minute is the total number of requests in that minute. Each thin strip is the rate times a tiny slice of time, and the integral adds all of them.
+
+The same idea is used for data. If a curve shows how the values in some data are spread out, high where values are common and low where they are rare, then the area under the curve between two points measures what share of the values fall in that range. With two values per data point, such as the height and weight of each person, the curve becomes a surface over the plane, high where combinations are common, and the volume above a region measures what share of the data falls in that region.
+
+Simply put, an integral adds up a function over a range or a region by cutting it into small pieces. It can be worked out with an antiderivative, one variable at a time, or numerically. A share of the data, read as the chance that a randomly picked data point lands in that region, is a [probability](/posts/probability/), where the next stage starts.

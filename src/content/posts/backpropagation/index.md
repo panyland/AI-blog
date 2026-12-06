@@ -67,7 +67,7 @@ Multiplying the local derivatives gives $\frac{\partial L}{\partial w} = -0.538 
 
 The animation computes the product from the loss end. It starts with $\frac{\partial L}{\partial L} = 1$, multiplies by $-0.538$ to get $\frac{\partial L}{\partial a}$, then by $0.197$ to get $\frac{\partial L}{\partial z} = -0.106$, and only then branches off to $w$ and $b$. Each node ends up holding the derivative of the loss with respect to itself.
 
-This order saves work, because the end of the chain is shared. Both $\frac{\partial L}{\partial w}$ and $\frac{\partial L}{\partial b}$ contain the factor $\frac{\partial L}{\partial a} \cdot \frac{\partial a}{\partial z}$, and going backwards computes it once. In a network the sharing is massive, since the part of the product from each neuron to the loss is computed once and reused by every weight that feeds that neuron. The [Jacobian note](/posts/the-jacobian/) made the same point, that when the final output is a single number, multiplying from the output end is far cheaper.
+This order saves work, because the end of the chain is shared. Both $\frac{\partial L}{\partial w}$ and $\frac{\partial L}{\partial b}$ contain the factor $\frac{\partial L}{\partial a} \cdot \frac{\partial a}{\partial z}$, and going backwards computes it once. In a network the sharing is massive, since the part of the product from each neuron to the loss is computed once and reused by every weight that feeds that neuron.
 
 Simply put, each node only needs two things, the gradient arriving from the node after it and its own local derivative. It multiplies them and sends the result backwards.
 
