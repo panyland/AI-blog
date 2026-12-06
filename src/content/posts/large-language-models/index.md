@@ -22,7 +22,9 @@ A large language model (LLM) is a transformer trained on a huge amount of text t
 
 ## Predicting the next token
 
-A language model gives a probability to any piece of text. It does this one token at a time. For now, a token is a word, as in the [embeddings note](/posts/embeddings/). By the [product rule](/posts/probability/), the probability that two things both happen is the probability of the first times the [conditional probability](/posts/probability/) of the second given the first. Applied again and again, it splits the probability of a text of $n$ tokens into a product of next-token probabilities:
+The [embeddings note](/posts/embeddings/) already trained a network on this task, predicting the next word from the current word alone. A language model predicts it from all the words before, using the transformer from the [previous note](/posts/attention-and-transformers/).
+
+A language model gives a probability to any piece of text. It does this one token at a time. For now, a token is a word. By the [product rule](/posts/probability/), the probability that two things both happen is the probability of the first times the [conditional probability](/posts/probability/) of the second given the first. Applied again and again, it splits the probability of a text of $n$ tokens into a product of next-token probabilities:
 
 $$
 \begin{aligned}
@@ -49,7 +51,7 @@ Words make a poor choice of token in practice. A language has hundreds of thousa
 
 Subword tokens sit in between. Common words get a token of their own, and rare words are built from a few pieces. The usual way to find the pieces is byte-pair encoding (BPE). It starts with single characters and then repeats one step. Count every pair of neighbouring tokens in the training text, and merge the most frequent pair into a new token. Each merge adds one token to the vocabulary and makes the text shorter.
 
-Here is BPE run for real on a tiny corpus of 12 sentences in the toy language, such as "the cat chases the mouse", "the cats chase the birds" and "the dog eats meat". Each word starts with a marker `_` for the space in front of it, so the start of a word stays different from the middle. The table shows the first 14 merges.
+Here is BPE run for real on a tiny corpus of 12 sentences in the toy language, extended with a few plural forms like "cats", "birds" and "chase" that aren't among its 19 tokens, such as "the cat chases the mouse", "the cats chase the birds" and "the dog eats meat". Each word starts with a marker `_` for the space in front of it, so the start of a word stays different from the middle. The table shows the first 14 merges.
 
 | step | merged pair | new token | times in the text |
 | ---: | :--- | :--- | ---: |
@@ -78,23 +80,33 @@ Real tokenizers do the same on a large amount of text, with tens of thousands of
 
 ## Pretraining
 
-The first stage of training, on huge amounts of raw text, is called pretraining. The model is a stack of [transformer blocks](/posts/attention-and-transformers/) with the [causal mask](/posts/attention-and-transformers/), so each position can only look at itself and the positions before it. The first transformer, from 2017, was built for translation and had two parts, an encoder that read the source sentence and a decoder that wrote the translation one token at a time. A language model only needs the writing part, so this design is called decoder-only.
+The first stage of training, on huge amounts of raw text, is called pretraining. The model is a stack of [transformer blocks](/posts/attention-and-transformers/#the-transformer-block) with the [causal mask](/posts/attention-and-transformers/#the-causal-mask), so each position can only look at itself and the positions before it. The first transformer, from 2017, was built for translation and had two parts, an encoder that read the source sentence and a decoder that wrote the translation one token at a time. A language model only needs the writing part, so this design is called decoder-only.
 
-The tokens go in as [embeddings](/posts/embeddings/), one vector per token plus the position information. After the last block, each position's vector is multiplied by a matrix that gives one score per token in the vocabulary, and a softmax turns the scores into the next-token probabilities.
+The tokens go in as [embeddings](/posts/embeddings/), one vector per token plus its [position vector](/posts/attention-and-transformers/#positional-encoding). After the last block, each position's vector is multiplied by a matrix that gives one score per token in the vocabulary, and a softmax turns the scores into the next-token probabilities.
 
-The causal mask makes training very efficient. The output at position $t$ depends only on tokens 1 to $t$, so it is a fair prediction of token $t + 1$, made without seeing the answer. One pass through a sentence of $n$ tokens therefore gives $n$ predictions at once, one per position, and all of them count towards the loss.
+As the [previous note](/posts/attention-and-transformers/#the-causal-mask) showed, the mask lets one pass through a sentence of $n$ tokens give $n$ predictions at once, each made without seeing its answer, and all of them count towards the loss.
 
 ![A row of four input tokens at the bottom, the, cat, eats and fish, in blue boxes. Each sends an arrow up into a wide box labelled transformer blocks, causal mask. Inside the box, thin lines connect each input position to its own output position and to all later ones, never to earlier ones. Above the box, four target tokens in orange boxes, cat, eats, fish and a full stop, the input shifted by one. Above each target, the probability the model gives it, 0.20, 0.25, 0.38 and 0.60](./figures/next-token-training.svg "One sentence gives one prediction per position. The targets are the inputs shifted by one place, and the causal mask makes sure no position sees its own target.")
 
 The first word has nothing before it, so here it is simply given. With the made-up probabilities from before, the four losses are $-\ln 0.20 = 1.61$, $-\ln 0.25 = 1.39$, $-\ln 0.38 = 0.97$ and $-\ln 0.60 = 0.51$, so the loss for this sentence is their average, 1.12. Training computes this for every position of a mini-batch of texts, and [backpropagation](/posts/backpropagation/) and a gradient step, usually with [Adam](/posts/momentum-and-adam/), update all the weights.
 
-An [RNN](/posts/recurrent-neural-networks/) could be trained on the same task, but it has to read the positions one after another. A transformer computes all positions of a text in parallel, and this is what makes training on huge amounts of text possible.
-
-The training text is a large share of the public text on the internet plus books, articles and program code, adding up to trillions of tokens. No one labels anything, since the next token is the label, and every text provides its own.
+The training text is a large share of the public text on the internet plus books, articles and program code, adding up to trillions of tokens. Reading that much is only practical because a transformer computes all positions of a text in parallel, where an [RNN](/posts/recurrent-neural-networks/) would read them one after another. No one labels anything, since the next token is the label, and every text provides its own.
 
 The loss is often reported as perplexity, $e^{L}$, the exponential of the average loss. It turns the loss back into a number of choices. A model that spreads its probability evenly over $k$ tokens has loss $\ln k$ and perplexity $k$. The 19-word language of the embeddings note gives a model that guesses all words equally a perplexity of 19. The example sentence has perplexity $e^{1.12} = 3.06$.
 
 Simply put, a perplexity of 3 means the model is, on average, as unsure as if it were choosing among 3 equally likely tokens. Lower is better, and 1 would mean every next token is predicted with certainty. Perplexities can only be compared between models that use the same tokenizer, since longer tokens make each prediction harder but the text shorter.
+
+## Bigger is better, smoothly
+
+The striking thing about language models is how reliably they improve with size. Studies from 2020 on measured the test loss of many models, from small to very large, and found that it falls smoothly as the number of parameters, the amount of training text and the computation grow. Plotted with both axes on a logarithmic scale, the loss lies close to a straight line over many powers of ten, which is called a power law. The figure shows the shape, with made-up numbers.
+
+![A log-log plot of test loss against training compute. Seven blue points, one per model, go from small models at the top left to large models at the bottom right, and all lie close to one straight orange line falling from left to right](./figures/scaling-illustration.svg "An illustration with made-up numbers. Each point is one model, and on logarithmic axes the losses lie close to a straight line, so the loss of a larger model can be read off the line before it is trained.")
+
+This made progress predictable. A lab could train a series of small models, fit the line, and estimate the loss of a model a hundred times larger before training it. A later study found that, for a fixed amount of computation, the parameters and the training text should grow together.
+
+The result has limits. The line describes the loss, not directly what a model can do, and it is a fit that may bend outside the measured range. Text of good quality is also finite, and the largest models already use a good part of it.
+
+Each step up costs a lot. Because the line is straight on logarithmic axes, every fixed drop in loss needs many times more computation than the one before. Large models today have billions to hundreds of billions of parameters, and training one takes thousands of graphics cards for weeks or months.
 
 ## Generating text
 
@@ -125,18 +137,6 @@ Lowering the temperature to 0.5 lifts "fish" from 0.38 to 0.65, while raising it
 
 Top-p adapts to the shape of the distribution, and top-k doesn't. With $p = 0.9$, the distribution at $T = 1$ keeps 6 tokens, but the sharper one at $T = 0.5$ reaches 0.9 after only 3. When the model is sure, few tokens remain, and when many continuations are reasonable, many remain. In practice, temperature is often combined with top-p or top-k, and the best settings depend on whether the text should be exact or varied.
 
-## Bigger is better, smoothly
-
-The striking thing about language models is how reliably they improve with size. Studies from 2020 on measured the test loss of many models, from small to very large, and found that it falls smoothly as the number of parameters, the amount of training text and the computation grow. Plotted with both axes on a logarithmic scale, the loss lies close to a straight line over many powers of ten, which is called a power law. The figure shows the shape, with made-up numbers.
-
-![A log-log plot of test loss against training compute. Seven blue points, one per model, go from small models at the top left to large models at the bottom right, and all lie close to one straight orange line falling from left to right](./figures/scaling-illustration.svg "An illustration with made-up numbers. Each point is one model, and on logarithmic axes the losses lie close to a straight line, so the loss of a larger model can be read off the line before it is trained.")
-
-This made progress predictable. A lab could train a series of small models, fit the line, and estimate the loss of a model a hundred times larger before training it. A later study found that, for a fixed amount of computation, the parameters and the training text should grow together.
-
-The result has limits. The line describes the loss, not directly what a model can do, and it is a fit that may bend outside the measured range. Text of good quality is also finite, and the largest models already use a good part of it.
-
-Each step up costs a lot. Because the line is straight on logarithmic axes, every fixed drop in loss needs many times more computation than the one before. Large models today have billions to hundreds of billions of parameters, and training one takes thousands of graphics cards for weeks or months.
-
 ## Transfer learning
 
 A pretrained model is useful far beyond predicting text. To predict the next token well across trillions of tokens, the model has to pick up spelling, grammar, which words mean similar things, facts that appear often, and some of the reasoning that links one sentence to the next. All of that is stored in its weights, and it can be reused for other tasks. Reusing a model trained on one task for another is [transfer learning](/posts/embeddings/), the same idea the embeddings note showed with a CNN's last hidden layer.
@@ -163,4 +163,4 @@ Finally, the knowledge is frozen at training time. The model knows only what was
 
 ## Summary
 
-A large language model is a decoder-only transformer, with a causal mask, trained to predict the next token. By the product rule, next-token probabilities multiply into the probability of a whole text, so training by maximum likelihood is minimizing the cross-entropy on every next token, and perplexity, $e^{L}$, reports the loss as an effective number of choices. Tokens are subwords found by byte-pair encoding, which merges the most frequent pairs. On the toy corpus, it found `_the`, `_cat`, `_eat` and `_bird` and split "cats" into `_cat` `s`. Text is generated one token at a time, by sampling from the predicted distribution, reshaped by temperature, top-k or top-p. The loss falls smoothly with more parameters, data and computation, and a pretrained model can be fine-tuned for new tasks with little data. A base model continues text rather than following instructions, it sees only its context window, it can produce fluent falsehoods, and its knowledge stops at its training data.
+A large language model is a decoder-only transformer, with a causal mask, trained to predict the next token. By the product rule, next-token probabilities multiply into the probability of a whole text, so training by maximum likelihood is minimizing the cross-entropy on every next token, and perplexity, $e^{L}$, reports the loss as an effective number of choices. Tokens are subwords found by byte-pair encoding, which merges the most frequent pairs. On the toy corpus, it found `_the`, `_cat`, `_eat` and `_bird` and split "cats" into `_cat` `s`. The loss falls smoothly with more parameters, data and computation. Text is generated one token at a time, by sampling from the predicted distribution, reshaped by temperature, top-k or top-p, and a pretrained model can be fine-tuned for new tasks with little data. A base model continues text rather than following instructions, it sees only its context window, it can produce fluent falsehoods, and its knowledge stops at its training data.

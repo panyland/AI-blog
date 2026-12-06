@@ -1,0 +1,16 @@
+{
+ "random_starts": 300,
+ "random_best_share": 0.71,
+ "random_stuck_near_55.7_share": 0.27,
+ "kmeanspp_best_share": 0.967,
+ "best_J_by_k": {
+  "1": 400.0,
+  "2": 197.95,
+  "3": 56.02,
+  "4": 22.04,
+  "5": 18.49,
+  "6": 15.47,
+  "7": 13.2,
+  "8": 11.15
+ }
+}

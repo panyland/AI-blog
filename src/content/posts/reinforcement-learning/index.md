@@ -170,7 +170,7 @@ The learning rate decides how fast the policy becomes sure. With $\eta = 0.5$, 1
 
 ![Two 5 by 5 grids with the same goal and pit. Left, learning rate 0.5: the arrows along a route from S one step right, up to the top row and right along it are long, and a purple line follows that route to the goal. Elsewhere, the arrows are short and similar. Right, learning rate 10: in the start cell, one long arrow points down into the wall. A few other cells have one long arrow, and most cells have four short ones](./figures/stuck-policy.svg "The same seed with two learning rates. With 0.5, the policy finds a shortest route. With 10, a single episode made it certain that the best move at the start is down, into the wall, and it never got out.")
 
-The run on the right shows the trap. Its first episode wandered until the 50-step limit, and that one large step made the move down at the start almost certain. Moving down into the wall leaves the agent where it is, so from then on every episode is 50 steps of bumping into the wall, with a return of −0.18. It never reached the goal in 500 episodes.
+The run on the right shows the trap. Its first episode wandered until the 50-step limit, and that one large step made the move down at the start almost certain. Moving down into the wall leaves the agent where it is. The second episode still got away from the start, by chance, and fell into the pit, which made the move down even more certain. From the third episode on, every episode is 50 steps of bumping into the wall, with a return of −0.18. It never reached the goal in 500 episodes.
 
 The fix is to keep exploring for longer, with a smaller learning rate, or by adding a reward for spread-out probabilities, a high [entropy](/posts/entropy/), so that the policy only becomes sure once it has seen enough. Simply put, an agent that stops trying new things too early is stuck with whatever it found first.
 
@@ -203,6 +203,10 @@ The best-known results all rely on a deep network. Between 2013 and 2015, a sing
 A [large language model](/posts/large-language-models/) fits this picture. Its state is the text so far, its actions are the tokens it can choose next, and its next-token distribution, a softmax over the vocabulary, is a policy. Generating an answer is an episode, one token at a time.
 
 A reward doesn't have to score every token. It can score the whole answer at the end, for example whether a solution to a maths problem is correct, and the policy gradient pushes up all the tokens of the answers that scored well. Credit assignment, exploration and baselines then work exactly as on the grid, only with a vocabulary instead of four moves and a transformer with billions of weights as the policy network.
+
+The reward can also come from people. Annotators compare two answers to the same prompt, a second network, the reward model, learns to predict which one they prefer, and its score becomes the reward. This is the step that turns a [base model](/posts/large-language-models/#a-base-model-continues-text), which only continues text, into an assistant that answers.
+
+Even then, the model only writes text. It can't look anything up, so its knowledge stops at its training data and it fills gaps with plausible inventions. It can't run a program or change anything outside its context window, and it sees nothing beyond that window. The agent on the grid acted and saw the result of each move. A language model can be put in the same loop, with tools as its actions and their results as new states, and that loop is what turns it into an AI agent.
 
 ## Summary
 

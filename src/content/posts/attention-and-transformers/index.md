@@ -22,7 +22,9 @@ Attention is a way for each position in a sequence to look directly at every oth
 
 ## Why not an RNN
 
-The [RNN note](/posts/recurrent-neural-networks/) read a sequence one item at a time and carried everything it knew in a hidden state. Its "Limits" section named two problems. Step $t$ has to wait for step $t - 1$, so the steps can't run in parallel, and everything about the past has to squeeze into one fixed-size vector, however long the sequence is.
+The [previous note](/posts/embeddings/) ended with one vector per word. "fish" gets the same vector in "the cat eats fish" and in "the fish sees the cat", because the lookup never sees the other words. To tell the two apart, a word's vector has to take in the rest of the sentence.
+
+An [RNN](/posts/recurrent-neural-networks/) already does this, reading a sequence one item at a time and carrying what it has read in a hidden state, but its "Limits" section named two problems. Step $t$ has to wait for step $t - 1$, so the steps can't run in parallel, and everything about the past has to squeeze into one fixed-size vector, however long the sequence is.
 
 Attention removes both. Instead of passing information along a chain, every word gets direct access to every other word. A word at position 50 can use the word at position 2 as easily as the one at position 49, and nothing has to survive 48 steps of a hidden state on the way. All positions are computed at the same time, since none of them waits for another.
 
@@ -142,7 +144,7 @@ In the second sentence, "fish" finds "sees" instead of "eats", and the value of 
 
 ![Arrows from the origin in a plane with axes animal and food. A dashed grey arrow to (1, 1) is the value of fish on its own. A blue arrow to (0.10, 0.90), almost straight up the food axis, is fish's output in the cat eats fish. An orange arrow to (0.90, 0.05), almost along the animal axis, is fish's output in the fish sees the cat](./figures/fish-context.svg "The value of fish on its own is half animal, half food. After attention, the context pulls it towards food in one sentence and towards animal in the other.")
 
-This answers the limit from the [embeddings note](/posts/embeddings/), where a word had one vector whatever its context. The outputs of attention are contextual embeddings, vectors for a word in this particular sentence. A transformer computes them layer after layer, and each layer can refine them further using what the others found.
+This answers the problem from the start of the note, where a word had one vector whatever its context. The outputs of attention are contextual embeddings, vectors for a word in this particular sentence. A transformer computes them layer after layer, and each layer can refine them further using what the others found.
 
 The head is far from perfect, though. In "the cat eats fish", "cat" also gives 0.85 of its weight to "eats", so its output is (0.10, 0.90) too, as if the cat were food. The head only knows which verb is nearby, not whether a word comes before or after it, a problem that returns below.
 
@@ -190,7 +192,7 @@ The animation runs the same head on "the cat eats fish" with the mask. The table
 
 The first word can only look at itself, so its weight is 1. "cat" can't see "eats" yet, so its two visible scores are both 0, and it splits its weight evenly between "the" and itself. "eats" now finds only one noun, "cat", and gives it 0.89. "fish" is last, sees the whole sentence, and gets the same weights as without the mask.
 
-The mask has a useful side effect. Since no position sees its future, one pass over a sentence trains the prediction at every position at once, each from the words before it, as an RNN does by reading in order.
+The mask has a useful side effect. Since no position sees its future, one pass over a sentence trains the prediction at every position at once, each from the words before it, as an RNN does by reading in order. The [large language models note](/posts/large-language-models/) trains a transformer exactly this way.
 
 ## The transformer block
 

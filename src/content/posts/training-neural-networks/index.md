@@ -23,7 +23,7 @@ Training a neural network uses a recipe that is already familiar: a forward pass
 
 ## A toy problem
 
-Each data point has two features, $x_1$ and $x_2$, and one of two classes. Points above the wavy curve $x_2 = 0.8 \sin(2x_1)$ are class 1, and points below it are class 0. To make it realistic, 8 % of the labels are flipped at random, the noise that real data always has. So even a perfect model can only get about 92 % right.
+Each data point has two features, $x_1$ and $x_2$, and one of two classes. Points above the wavy curve $x_2 = 0.8 \sin(2x_1)$ are class 1, and points below it are class 0. To make it realistic, 8 % of the labels are flipped at random, the noise that real data always has. So even the true curve itself gets only about 90 % of the points right (90.7 % of the training points and 90.1 % of the validation points), and a network that does better on its training points has started to learn the flipped labels.
 
 There are 150 training points and 1,000 validation points, following the rule from the [overfitting note](/posts/overfitting-and-generalization/). The training set fits the weights, and the validation set judges every choice below. With only two features, the network's decision can also be drawn as a map, which the overfitting section below makes use of.
 
@@ -49,7 +49,7 @@ Starting all weights at the same nonzero value fails in a subtler way. Every hid
 
 The size of the random weights matters too. A neuron's score is a sum over all its inputs, so with $n$ inputs its [variance](/posts/expectation-and-variance/) grows $n$ times, and through many layers, any change in scale multiplies. The standard choice for ReLU networks draws each weight from a normal distribution with a standard deviation of $\sqrt{2/n}$. The $1/n$ in the variance cancels the growth from summing, and the 2 makes up for ReLU zeroing about half the scores, so the values stay about the same size from layer to layer. It was used in every run so far.
 
-The difference shows clearly in a deeper network, with five hidden layers of 64 neurons. With weights of standard deviation 1 instead of $\sqrt{2/64} = 0.18$, the network gets 77.0 % of the validation points right after 200 epochs, against 84.0 % with the scaled start.
+The difference shows clearly in a deeper network, with five hidden layers of 64 neurons. With weights of standard deviation 1 instead of $\sqrt{2/64} = 0.18$, the network gets 78.0 % of the validation points right after 200 epochs, against 84.0 % with the scaled start.
 
 ## The learning rate
 

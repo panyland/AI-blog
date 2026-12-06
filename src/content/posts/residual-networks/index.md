@@ -20,13 +20,15 @@ Published posts (draft: false) can't contain placeholders: the build stops and n
 
 A residual network is a neural network in which each layer adds its output to its input instead of replacing it. These shortcuts are called skip connections. Together with normalization, which keeps the values inside the network at a steady size, they make it possible to train networks with dozens or even hundreds of layers.
 
+The [RNN note](/posts/recurrent-neural-networks/) fought vanishing gradients across many time steps, and the LSTM's answer was a cell state updated by adding instead of multiplying. Deep networks hit the same problem across many layers, and the fix is the same idea.
+
 ## Deeper isn't automatically better
 
 The [CNN note](/posts/convolutional-neural-networks/) stacked layers so that later ones could see more of the image and combine simple features into complex ones. More layers should then mean a more capable network, and at worst one that is just as good, since extra layers could simply learn to pass their input through unchanged.
 
-In practice, plain networks stop improving after a certain depth and then get worse, which is called the degradation problem. The test is the toy problem from the [training note](/posts/training-neural-networks/), 150 points with two features, split by the wavy curve $x_2 = 0.8 \sin(2x_1)$, with 8 % of the labels flipped. Every network here has hidden layers of 32 ReLU neurons and is trained like the first run in that note, with Adam, a learning rate of 0.01, mini-batches of 32 and 200 epochs.
+In practice, plain networks stop improving after a certain depth and then get worse, which is called the degradation problem. The test is the toy problem from the [training note](/posts/training-neural-networks/), 150 points with two features, split by the wavy curve $x_2 = 0.8 \sin(2x_1)$, with 8 % of the labels flipped. Every network here has hidden layers of 32 ReLU neurons and is trained with the same data and settings as the first run in that note, with Adam, a learning rate of 0.01, mini-batches of 32 and 200 epochs. Every number here is an average over three runs, so it differs slightly from that note's single run (83.5 % of the validation points for 2 hidden layers here, 84.2 % there).
 
-Averaged over three runs, the network with 2 hidden layers classifies 91.8 % of the training points correctly, about the most possible with 8 % noise, and the one with 50 layers only 60.7 %. At 50 layers, every run ends up giving every point the larger class.
+The network with 2 hidden layers classifies 91.8 % of the training points correctly, and the one with 50 layers only 60.7 %. The true curve itself gets 90.7 % of the training points, so the small network already fits a few of the flipped labels. At 50 layers, every run ends up giving every point the larger class.
 
 This isn't [overfitting](/posts/overfitting-and-generalization/). An overfit network does better on its training points, not worse. The 50-layer network has many more parameters than it needs, but the optimization can't find good values for them. Simply put, the deep network isn't too flexible but too hard to train.
 

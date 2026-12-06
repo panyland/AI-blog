@@ -91,7 +91,7 @@ After 4 trees, the test accuracy reaches 87.4 %. After that, the largest residua
 
 Each small tree has high bias, since four steps can't describe much. But it also has low variance, since there is little room to fit noise. Boosting removes the bias one tree at a time, so the ensemble ends up flexible without any single part being flexible. A random forest does the opposite, starting from low-bias trees and averaging away their variance.
 
-The learning rate matters more than it seems. With a learning rate of 1, each tree is added in full, and the best test error, 8.4 GWh, comes after only 9 trees. With 0.1 it takes 47 trees but reaches 7.9. Small steps let later trees correct the mistakes of earlier ones instead of piling on top of them, the same reason a small step size makes gradient descent more reliable.
+The learning rate matters more than it seems. With a learning rate of 1, each tree is added in full, and the best test error, 8.3 GWh, comes after only 9 trees. With 0.1 it takes 47 trees but reaches 7.9. Small steps let later trees correct the mistakes of earlier ones instead of piling on top of them, the same reason a small step size makes gradient descent more reliable.
 
 Boosting can overfit, as both examples showed. After the pattern is learned, the trees start fitting the noise in the residuals, and the training error keeps falling while the test error rises. For the electricity demand, it rises to 9.1 GWh after 300 trees and 10.2 after 1,000. So the number of trees is chosen by early stopping. Keep adding trees while the error on validation data improves, and stop when it doesn't.
 

@@ -64,6 +64,8 @@ For classification, the obvious metric is accuracy, the share of correct predict
 
 The running example is a spam filter like the one in the linear models note, a logistic regression on the number of links and the share of capital letters. This time spam is rare. The model is trained on 2,000 emails, 10 % of them spam, and tested on 200 new ones, 20 of them spam. A filter that never flags anything is right about all 180 normal emails, so its accuracy is 90 %, and it is useless. The real model, flagging an email when its probability of spam is above 0.5, reaches 93.5 %. Accuracy makes the difference look tiny, because it is dominated by the easy normal emails.
 
+On 200 test emails, 93.5 % is itself uncertain. Its standard error is $\sqrt{0.935 \cdot 0.065 / 200} \approx 1.7\,\%$, so the [95 % confidence interval](/posts/hypothesis-testing-and-confidence-intervals/) runs from 90.1 % to 96.9 %, and it barely clears the 90 % of the filter that never flags anything.
+
 So split the predictions by what went right and what went wrong. Call spam the positive class. Each email then lands in one of four groups:
 
 - **True positive**: spam, and flagged as spam.
@@ -138,7 +140,7 @@ Cross-validation reuses the data instead. In k-fold cross-validation, split the 
 
 Every point is used for validation once and for training $k - 1$ times, so nothing is wasted, and the average over $k$ scores is steadier than a single one. The cost is training the model $k$ times. Common choices are $k = 5$ or $k = 10$.
 
-For the 20 points from the overfitting note, 5-fold cross-validation gives an average validation error of 0.140 for degree 3, the lowest, while the errors above degree 8 run into the hundreds. It picks degree 3, the same degree that did best on the 2,000 test points, and it needed no separate validation set to do so. The test set still stays locked away until the very end.
+For the 20 points from the overfitting note, 5-fold cross-validation gives an average validation error of 0.140 for degree 3, the lowest, while from degree 9 on the errors grow from about 90 into the millions. It picks degree 3, the same degree that did best on the 2,000 test points, and it needed no separate validation set to do so. The test set still stays locked away until the very end.
 
 ## Leakage
 

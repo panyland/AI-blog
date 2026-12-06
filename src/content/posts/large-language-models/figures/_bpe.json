@@ -1,0 +1,150 @@
+{
+ "corpus": [
+  "the cat chases the mouse",
+  "the cats chase the birds",
+  "the dog eats meat",
+  "the cat eats fish",
+  "the bird sees the cat",
+  "the bird eats seeds",
+  "the cat drinks milk",
+  "the fish chases the cat",
+  "the fish eat cheese",
+  "the bird sees the mouse",
+  "the cats eat meat",
+  "the dogs eat the seeds"
+ ],
+ "merges": [
+  {
+   "step": 1,
+   "a": "h",
+   "b": "e",
+   "new": "he",
+   "count": 19
+  },
+  {
+   "step": 2,
+   "a": "_",
+   "b": "t",
+   "new": "_t",
+   "count": 18
+  },
+  {
+   "step": 3,
+   "a": "_t",
+   "b": "he",
+   "new": "_the",
+   "count": 18
+  },
+  {
+   "step": 4,
+   "a": "a",
+   "b": "t",
+   "new": "at",
+   "count": 15
+  },
+  {
+   "step": 5,
+   "a": "_",
+   "b": "c",
+   "new": "_c",
+   "count": 11
+  },
+  {
+   "step": 6,
+   "a": "s",
+   "b": "e",
+   "new": "se",
+   "count": 10
+  },
+  {
+   "step": 7,
+   "a": "e",
+   "b": "at",
+   "new": "eat",
+   "count": 8
+  },
+  {
+   "step": 8,
+   "a": "_c",
+   "b": "at",
+   "new": "_cat",
+   "count": 7
+  },
+  {
+   "step": 9,
+   "a": "_",
+   "b": "eat",
+   "new": "_eat",
+   "count": 6
+  },
+  {
+   "step": 10,
+   "a": "_",
+   "b": "m",
+   "new": "_m",
+   "count": 5
+  },
+  {
+   "step": 11,
+   "a": "_",
+   "b": "b",
+   "new": "_b",
+   "count": 4
+  },
+  {
+   "step": 12,
+   "a": "_b",
+   "b": "i",
+   "new": "_bi",
+   "count": 4
+  },
+  {
+   "step": 13,
+   "a": "_bi",
+   "b": "r",
+   "new": "_bir",
+   "count": 4
+  },
+  {
+   "step": 14,
+   "a": "_bir",
+   "b": "d",
+   "new": "_bird",
+   "count": 4
+  }
+ ],
+ "start": 257,
+ "end": 124,
+ "examples": {
+  "the": [
+   "_the"
+  ],
+  "cat": [
+   "_cat"
+  ],
+  "cats": [
+   "_cat",
+   "s"
+  ],
+  "birds": [
+   "_bird",
+   "s"
+  ],
+  "eats": [
+   "_eat",
+   "s"
+  ],
+  "meat": [
+   "_m",
+   "eat"
+  ],
+  "likes": [
+   "_",
+   "l",
+   "i",
+   "k",
+   "e",
+   "s"
+  ]
+ }
+}

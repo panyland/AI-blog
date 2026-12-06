@@ -1,0 +1,17 @@
+{
+  "ridge": {
+    "best_lambda": 0.0056234133,
+    "val_error": 0.1175,
+    "test_error": 0.1064,
+    "largest_weight": 3.14,
+    "unpenalized_test_error": 2.2418,
+    "unpenalized_largest_weight": 14509.4
+  },
+  "lasso": {
+    "best_lambda": 0.02371,
+    "val_error": 0.1167,
+    "test_error": 0.1062,
+    "powers_kept": 6,
+    "powers_total": 15
+  }
+}

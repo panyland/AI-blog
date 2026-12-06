@@ -1,0 +1,12 @@
+{
+ "logistic regression": {
+  "right": 158,
+  "of": 169,
+  "accuracy": 0.9349
+ },
+ "LDA": {
+  "right": 160,
+  "of": 169,
+  "accuracy": 0.9467
+ }
+}

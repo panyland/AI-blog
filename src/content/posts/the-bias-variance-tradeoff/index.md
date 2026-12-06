@@ -62,7 +62,7 @@ Averaging over all inputs $t$ gives the test error. For the polynomials, with $\
 | degree | bias² | variance | noise | test error |
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 0.173 | 0.009 | 0.090 | 0.272 |
-| 3 | 0.003 | 0.016 | 0.090 | 0.109 |
+| 3 | 0.003 | 0.016 | 0.090 | 0.110 |
 | 12 | 0.000 | 0.100 | 0.090 | 0.190 |
 | 15 | 0.006 | 1.890 | 0.090 | 1.987 |
 

@@ -1,5 +1,5 @@
 """The toy problem for this post: points in the square [-2, 2] x [-1.5, 1.5], class 1 above the curve
-x2 = 0.8 sin(2 x1) and class 0 below it, with 12 % of the labels flipped as noise. 80 training points and 1,000
+x2 = 0.8 sin(2 x1) and class 0 below it, with 8 % of the labels flipped as noise. 150 training points and 1,000
 validation points. The network code is in _net.py."""
 import numpy as np
 

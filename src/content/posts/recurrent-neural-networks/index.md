@@ -136,6 +136,8 @@ The first is speed. Step $t$ needs the hidden state from step $t - 1$, so the st
 
 The second is the memory itself. Everything the network knows about the past has to fit into one fixed-size state, here 16 numbers, however long the sequence. Gates let information last much longer, but very long sequences still push them to the limit, as the LSTM at a delay of 80 shows.
 
+The [attention note](/posts/attention-and-transformers/) removes both.
+
 ## Summary
 
 A recurrent neural network reads a sequence one item at a time. At each step it combines the input with its hidden state from the step before, $\mathbf{h}_t = \tanh(W_x \mathbf{x}_t + W_h \mathbf{h}_{t-1} + \mathbf{b})$, with the same weights at every step. Unrolled over time, it is a deep network with shared weights, and backpropagation through time trains it, adding up each weight's gradients over all steps. Going back through many steps multiplies many factors, so the gradient vanishes or explodes, and a vanilla RNN can't learn to remember far back. Clipping tames exploding gradients. The LSTM fixes vanishing ones with a cell state that is only multiplied by a forget gate and added to, so the gradient can pass through many steps unchanged. The GRU does the same with two gates. On the toy task, the vanilla RNN forgets after 10 to 20 steps, while the gated networks remember for 50 steps or more.

@@ -1,0 +1,44 @@
+{
+ "line_test_rmse": 22.0,
+ "noise_test_rmse": 7.054,
+ "start": 87.23,
+ "tree1_thresholds": [
+  -8.43,
+  -1.23,
+  3.92
+ ],
+ "tree1_leaf_values": [
+  70.07,
+  27.7,
+  6.04,
+  -19.26
+ ],
+ "lr1_best_test_rmse": 8.348,
+ "lr1_best_trees": 9,
+ "tree2_small_leaf": {
+  "n": 3,
+  "defaults": 0,
+  "income": [
+   15.1,
+   17.4,
+   23.2
+  ],
+  "debt": [
+   24.3,
+   20.4,
+   3.9
+  ],
+  "p_after_1": [
+   0.557,
+   0.557,
+   0.557
+  ],
+  "p_after_2": [
+   0.289,
+   0.289,
+   0.289
+  ]
+ },
+ "forest_test_acc": 0.861,
+ "forest_trees_avg_test_acc": 0.7676
+}

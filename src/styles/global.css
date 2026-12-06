@@ -193,6 +193,8 @@ h3 { font-size: 1.25rem; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--fg); }
 .section-head h2 { font: 700 2.1rem/1.2 var(--hand); margin: 0 0 0.2rem; }
 .section-head a { font: 1.15rem var(--hand); }
+.section-head a, .footer-nav a { background: none; }
+.section-head a:hover, .section-head a:focus-visible, .footer-nav a:hover, .footer-nav a:focus-visible { background: linear-gradient(transparent 62%, var(--marker-soft) 62%); }
 .section .trail + .actions { justify-content: center; margin-top: 0.5rem; }
 
 

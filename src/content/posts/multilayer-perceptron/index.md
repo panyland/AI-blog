@@ -1,5 +1,5 @@
 ---
-title: "Multilayer Perceptron"
+title: "The Multilayer Perceptron"
 date: 2026-12-03
 order: 46
 description: ""
@@ -22,9 +22,9 @@ Deep learning is machine learning with models built from many layers, where each
 
 ## Why deep learning
 
-The models in the classical machine learning notes all work on features that someone chose. For the 8×8 digits in the [k-nearest neighbors note](/posts/k-nearest-neighbors/), the raw pixels were good enough, and kNN read 98.3 % of the test images correctly. But a colour photo of 1000×1000 pixels is 3 million numbers, and raw pixels say very little about what the photo shows. The same cat, moved ten pixels to the left, has dark pixels in different places, so its vector is far from the original one.
+The [previous note](/posts/principal-component-analysis/) ended the classical stage with PCA, which builds new features from the data, but only straight mixes of the old ones and without looking at the labels. Every other classical model worked on features that someone chose. For the 8×8 digits in the [k-nearest neighbors note](/posts/k-nearest-neighbors/), the raw pixels were good enough, and kNN read 98.3 % of the test images correctly. But a colour photo of 1000×1000 pixels is 3 million numbers, and raw pixels say very little about what the photo shows. The same cat, moved ten pixels to the left, has dark pixels in different places, so its vector is far from the original one.
 
-The classical answer was feature engineering. Experts designed features by hand, such as edge detectors and texture measures for images, or word counts for text, and fed those to a linear model, an SVM or a forest. This took years of work in each field, and the model could never be better than its features. The [linear models note](/posts/linear-models/) ran into the same wall on a small scale, where new features could bend the boundary, but they had to be chosen by hand.
+The classical answer was feature engineering. Experts designed features by hand, such as edge detectors and texture measures for images, or word counts for text, and fed those to a linear model, an [SVM](/posts/support-vector-machines/) or a [forest](/posts/random-forests-and-boosting/). This took years of work in each field, and the model could never be better than its features. The [linear models note](/posts/linear-models/) ran into the same wall on a small scale, where new features could bend the boundary, but they had to be chosen by hand.
 
 Deep learning learns the features too. The model is a stack of layers, and each layer computes new features from the previous layer's output. In a network trained on photos, the first layers end up responding to edges and colour blobs, the middle layers to textures and parts like eyes or wheels, and the last layers to whole objects. Nobody tells the network to do this. It happens because these features help to lower the loss. This is called representation learning, and "deep" simply refers to the number of layers.
 
@@ -135,7 +135,7 @@ $$
 \underbrace{64 \cdot 32 + 32}_{\text{hidden layer}} + \underbrace{32 \cdot 10 + 10}_{\text{output layer}} = 2080 + 330 = 2410
 $$
 
-parameters, compared with 650 for softmax regression on the same pixels. On the 400 test digits, it reads 97.0 to 97.5 % correctly, depending on the random start, against 96.75 % for softmax regression. On small, clean images like these, the hidden layer barely helps, because the pixels are already good features.
+parameters, compared with 650 for softmax regression on the same pixels. On the 400 test digits, it reads 96.75 to 97.5 % correctly over five random starts, against 96.75 % for softmax regression, so one start does no better at all. On small, clean images like these, the hidden layer barely helps, because the pixels are already good features.
 
 The count grows fast with the input. For larger digit images of 28×28 pixels and 128 hidden neurons, the same network already has 101,770 parameters. For a 1000×1000 colour photo, a first layer of only 1,000 neurons would need 3 billion weights, since every neuron connects to every one of the 3 million inputs.
 

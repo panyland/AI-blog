@@ -53,7 +53,7 @@ The spread shrinks like the [standard error](/posts/central-limit-theorem/), $\s
 | batch size $b$ | spread in $c$ | spread in $m$ |
 | ---: | ---: | ---: |
 | 1 | 2.77 | 2.39 |
-| 10 | 0.88 | 0.74 |
+| 10 | 0.87 | 0.75 |
 | 100 | 0.26 | 0.23 |
 
 Each 10 times larger batch makes the spread about $\sqrt{10} \approx 3.2$ times smaller. With a single point, the estimate often points the wrong way altogether. With 100 points, it is close to the true gradient, at a tenth of the cost.

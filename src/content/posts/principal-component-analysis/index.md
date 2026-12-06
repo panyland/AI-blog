@@ -45,7 +45,7 @@ Across the cloud, the line keeps only 9 % of the variance. Along the tilt it kee
 
 The [constrained optimization note](/posts/constrained-optimization/) already solved this problem. The variance along a direction $\mathbf{u}$ of length 1 is $\mathbf{u} \cdot \Sigma \mathbf{u}$, with the covariance matrix $\Sigma$, and maximizing it with a Lagrange multiplier gives $\Sigma \mathbf{u} = \lambda \mathbf{u}$. So the principal components are the [eigenvectors](/posts/eigenvectors-and-eigenvalues/) of the covariance matrix, and each eigenvalue is the variance along its eigenvector. The covariance matrix is symmetric, so the eigenvectors are perpendicular to each other.
 
-For the students, the covariance matrix has variances 235.2 for maths and 193.7 for physics, and a covariance of 172.9. Its eigenvalues are 388.6 and 40.2, which add up to the total 428.9, and 388.6 / 428.9 = 91 %. The first eigenvector, $(0.75, 0.66)$, weights both scores about equally, so PC1 is roughly the average score, a measure of overall ability. The second, $(0.66, -0.75)$, is maths minus physics, which says whether a student leans towards one or the other.
+For the students, the covariance matrix has variances 235.2 for maths and 193.7 for physics, and a covariance of 172.9. Its eigenvalues are 388.6 and 40.2, which add up to the total 428.8, and 388.6 / 428.8 = 91 %. The first eigenvector, $(0.75, 0.66)$, weights both scores about equally, so PC1 is roughly the average score, a measure of overall ability. The second, $(0.66, -0.75)$, is maths minus physics, which says whether a student leans towards one or the other.
 
 The full recipe for $d$ features is:
 

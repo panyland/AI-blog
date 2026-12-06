@@ -1,0 +1,19 @@
+{
+ "root_best_income_entropy": 0.851,
+ "house_split_size": {
+  "threshold": 115.5,
+  "n_left": 31,
+  "mean_left": 183.4,
+  "n_right": 29,
+  "mean_right": 352.0,
+  "error_left_share": 0.311
+ },
+ "house_split_distance": {
+  "threshold": 6.83,
+  "n_left": 33,
+  "mean_left": 303.4,
+  "n_right": 27,
+  "mean_right": 217.8,
+  "error_left_share": 0.824
+ }
+}

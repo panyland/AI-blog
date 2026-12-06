@@ -61,7 +61,7 @@ The catch is that it stops at the nearest valley, which isn't always the deepest
 <figcaption>Left: three centres start among the low spenders, and the run gets stuck with a total of 55.7. Right: a spread-out start finds the four groups, with a total of 22.0.</figcaption>
 </figure>
 
-On the left, three of the four centres start among the low spenders. They split that group between two of them, and the last two centres can't separate the big spenders from the regulars, so those end up in one cluster. Each step still lowers $J$, but it stops at 55.7, more than twice the best solution. Started from 300 random sets of four customers, k-means found the best solution 75 % of the time and got stuck like this in most of the rest.
+On the left, three of the four centres start among the low spenders. They split that group between two of them, and the last two centres can't separate the big spenders from the regulars, so those end up in one cluster. Each step still lowers $J$, but it stops at 55.7, more than twice the best solution. Started from 300 random sets of four customers, k-means found the best solution 71 % of the time and got stuck like this in most of the rest.
 
 There are two standard fixes, and both are cheap. One is to run k-means several times from different starts and keep the result with the lowest $J$. The other is a better start, called k-means++, which picks the first centre at random and each next one with a probability proportional to its squared distance from the centres chosen so far, so the centres tend to start in different groups, as on the right. With this start, 97 % of the runs found the best solution.
 
@@ -69,7 +69,7 @@ There are two standard fixes, and both are cheap. One is to run k-means several 
 
 $J$ always falls as $k$ grows, since more centres means every point is closer to one. With $k = n$, every point is its own cluster and $J = 0$. So $J$ alone can't choose $k$.
 
-For the customers, each of the first three extra clusters removes a large part of the remaining distance, taking the best $J$ from 400 with one cluster to 22 with four. After that the gains are small, and eight clusters still leave 11.5. This bend in the curve is called the elbow, and it suggests 4 clusters.
+For the customers, each of the first three extra clusters removes a large part of the remaining distance, taking the best $J$ from 400 with one cluster to 22 with four. After that the gains are small, and eight clusters still leave 11.2. This bend in the curve is called the elbow, and it suggests 4 clusters.
 
 Real data rarely has such a clear elbow. Without labels, there is no test set to measure against, so the right $k$ also depends on the use. A shop that can only run three campaigns needs three segments, whatever the elbow says.
 
