@@ -1,0 +1,37 @@
+{
+  "T": 1000,
+  "signal_at": {
+    "0": 1.0,
+    "50": 0.985,
+    "150": 0.888,
+    "300": 0.63,
+    "600": 0.161,
+    "1000": 0.006
+  },
+  "noise_at": {
+    "0": 0.0,
+    "50": 0.17,
+    "150": 0.46,
+    "300": 0.777,
+    "600": 0.987,
+    "1000": 1.0
+  },
+  "one_jump_mean_dist_to_centre": 0.004,
+  "one_jump_max_dist_to_centre": 0.019,
+  "one_jump_share_on_data": 0.0,
+  "steps_share_on_data": 0.997,
+  "guidance": {
+    "0": {
+      "share_left": 0.506,
+      "angle_sd_deg": 67.0
+    },
+    "1": {
+      "share_left": 1.0,
+      "angle_sd_deg": 67.3
+    },
+    "4": {
+      "share_left": 1.0,
+      "angle_sd_deg": 57.9
+    }
+  }
+}

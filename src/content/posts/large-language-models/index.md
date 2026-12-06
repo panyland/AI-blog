@@ -1,7 +1,7 @@
 ---
 title: "Large Language Models"
 date: 2026-12-03
-order: 55
+order: 56
 description: ""
 tags: []
 stage: deep-learning
@@ -114,7 +114,7 @@ A trained model writes by predicting, picking a token, appending it and predicti
 
 The simplest way to pick is greedy decoding, always taking the most likely token. It is predictable, but it tends to give dull text that gets stuck repeating a phrase, since a likely phrase makes itself likely again.
 
-The other way is to [sample](/posts/random-variables-and-distributions/) the next token from the distribution, like drawing a new example from any [generative model](/posts/autoencoders-and-generative-models/). After "the cat eats", "fish" then comes out 38 % of the time and "meat" 21 % of the time, so each run can give a different text.
+The other way is to [sample](/posts/random-variables-and-distributions/) the next token from the distribution, like drawing a new example from any [generative model](/posts/autoencoders/). After "the cat eats", "fish" then comes out 38 % of the time and "meat" 21 % of the time, so each run can give a different text.
 
 Plain sampling has the opposite problem. Most of the probability sits on a few sensible tokens, but thousands of unlikely tokens each have a tiny probability, and together they have a real chance of being picked. One odd token can send the rest of the text in a strange direction. Three common settings reshape the distribution before sampling.
 
@@ -160,6 +160,8 @@ The model also makes up facts. It is trained to produce probable text, not true 
 Asked for the source of a quote, for example, it may name a book and a page that don't exist.
 
 Finally, the knowledge is frozen at training time. The model knows only what was in its training text, up to the date the text was collected. Events after that date are unknown to it, and it has no way of noticing that its information is out of date.
+
+And the model only predicts text. It never acts, and nothing in pretraining tells it whether an answer was useful, only which token came next. Learning from the outcome of actions is the subject of the [reinforcement learning note](/posts/reinforcement-learning/), where the next stage starts.
 
 ## Summary
 

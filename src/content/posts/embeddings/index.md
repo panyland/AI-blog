@@ -1,7 +1,7 @@
 ---
 title: "Embeddings"
 date: 2026-12-03
-order: 53
+order: 54
 description: ""
 tags: []
 stage: deep-learning
@@ -22,7 +22,7 @@ An embedding is a learned vector that represents a discrete thing, such as a wor
 
 ## Words as numbers
 
-A network works with numbers, so text has to be turned into numbers first. The text is split into tokens, the units the model reads. For now, a token is simply a word. The set of all tokens the model knows is called the vocabulary, and each token gets a number, its index.
+A network works with numbers, so text has to be turned into numbers first. The [previous note](/posts/diffusion-models/) needed this to steer an image generator with a sentence, and every network that reads text needs it too. The text is split into tokens, the units the model reads. For now, a token is simply a word. The set of all tokens the model knows is called the vocabulary, and each token gets a number, its index.
 
 The examples in this note use a small made-up language with 19 tokens. It has five animals (cat, dog, mouse, bird, fish), four foods (meat, cheese, seeds, milk), five verbs (chases, eats, sees, likes, drinks) and five function words (the, a, and, the full stop and `<end>`, which marks the end of a text). Fish is deliberately both an animal and a food. Typical sentences are "the cat chases the mouse" and "the dog eats meat".
 
@@ -130,7 +130,7 @@ For images, the embedding comes from a network instead of a table. In the [CNN n
 
 Such an embedding is useful beyond its own task. A large CNN trained on thousands of kinds of objects describes images well in general, so a new task often needs only a new last layer on top, which is called transfer learning.
 
-The [autoencoder note](/posts/autoencoders-and-generative-models/) learned yet another kind, the code in the latent space, from the task of rebuilding the input, without any labels. Whatever the task, the recipe is the same. A network is trained on something that needs a good description of its input, and a vector inside the network ends up as that description.
+The [autoencoder note](/posts/autoencoders/) learned yet another kind, the code in the latent space, from the task of rebuilding the input, without any labels. Whatever the task, the recipe is the same. A network is trained on something that needs a good description of its input, and a vector inside the network ends up as that description.
 
 ## One vector per word
 

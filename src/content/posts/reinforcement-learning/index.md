@@ -1,10 +1,10 @@
 ---
 title: "Reinforcement Learning"
 date: 2026-12-04
-order: 56
+order: 57
 description: ""
 tags: []
-stage: deep-learning
+stage: llms-agents
 draft: false
 ---
 
@@ -19,6 +19,8 @@ Published posts (draft: false) can't contain placeholders: the build stops and n
 -->
 
 In reinforcement learning, an agent learns by acting in an environment and getting rewards for what it does. Nobody tells it the correct action. It only finds out, sometimes much later, how well things went, and it has to work out from that which of its actions were good.
+
+The [previous note](/posts/large-language-models/) ended with a model that predicts text but never acts, and whose training only ever said which token came next, never whether an answer was any good. Reinforcement learning is how a system learns from that kind of feedback, the outcome of what it does.
 
 Learning from rewards is an idea of its own, older than deep learning, and on its own it works with plain tables. Modern reinforcement learning almost always uses a neural network as the policy, the part that chooses the actions, and that combination is called deep reinforcement learning. The rewards say what is worth doing, and the network, trained with [backpropagation](/posts/backpropagation/) and gradient descent like every other network in these notes, does the learning.
 
@@ -205,8 +207,6 @@ A [large language model](/posts/large-language-models/) fits this picture. Its s
 A reward doesn't have to score every token. It can score the whole answer at the end, for example whether a solution to a maths problem is correct, and the policy gradient pushes up all the tokens of the answers that scored well. Credit assignment, exploration and baselines then work exactly as on the grid, only with a vocabulary instead of four moves and a transformer with billions of weights as the policy network.
 
 The reward can also come from people. Annotators compare two answers to the same prompt, a second network, the reward model, learns to predict which one they prefer, and its score becomes the reward. This is the step that turns a [base model](/posts/large-language-models/#a-base-model-continues-text), which only continues text, into an assistant that answers.
-
-Even then, the model only writes text. It can't look anything up, so its knowledge stops at its training data and it fills gaps with plausible inventions. It can't run a program or change anything outside its context window, and it sees nothing beyond that window. The agent on the grid acted and saw the result of each move. A language model can be put in the same loop, with tools as its actions and their results as new states, and that loop is what turns it into an AI agent.
 
 ## Summary
 

@@ -1,5 +1,5 @@
 ---
-title: "Autoencoders and Generative Models"
+title: "Autoencoders"
 date: 2026-12-04
 order: 52
 description: ""
@@ -153,9 +153,33 @@ A real VAE's map is less tidy. The factors don't have to line up with the axes, 
 
 ## Generative adversarial networks
 
-A generative adversarial network (GAN), introduced in 2014, takes a different route to the same goal. A generator network turns random standard normal numbers into an image, like a VAE's decoder, but there is no encoder and no reconstruction loss.
+A generative adversarial network (GAN), introduced in 2014, takes a different route to the same goal. It has two networks instead of an encoder and a decoder, and neither of them ever rebuilds an image.
 
-Instead, a second network, the discriminator, is a classifier that gets real and generated images and outputs the probability that its input is real. The two are trained against each other, the discriminator to tell real from fake and the generator to fool it. GANs make much sharper images than VAEs, since nothing rewards averaging, but their training is unstable, and a generator can fall into making only a few kinds of images that reliably fool the discriminator.
+The generator does the decoder's job. It takes two random standard normal numbers, the same kind of $\mathbf{z}$ that a VAE samples, and turns them into an image, for example through layers of 2, 64 and 256 neurons. But it has no encoder in front of it and no reconstruction loss, so nothing ever tells it which image a given $\mathbf{z}$ should become.
+
+The discriminator gives it feedback instead. It is an ordinary classifier, here an MLP with layers of 256, 64 and 1 neurons, whose sigmoid output $D(\mathbf{x})$ is the probability that its input $\mathbf{x}$ is a real training image rather than a generated one.
+
+![A diagram. Top left, a box with z1 and z2, labelled random noise, standard normal, feeds an orange trapezoid labelled generator, 2 to 64 to 256, which outputs a 16 by 16 image of a blob, labelled generated image. Below it, another blob image is labelled real image from the training set. Arrows from both images lead into a blue trapezoid labelled discriminator, 256 to 64 to 1, which outputs a box labelled P(real), one number from 0 to 1](./figures/gan-diagram.svg "A GAN. The generator turns random noise into an image, and the discriminator gets either a generated or a real image and says how likely it is to be real.")
+
+Training alternates between the two networks, one mini-batch at a time:
+
+1. **Discriminator step.** Take some real images and some freshly generated ones, and update only the discriminator, so it gets better at telling them apart. This is ordinary classification with the [cross-entropy](/posts/entropy/) loss, with label 1 for real and 0 for generated.
+2. **Generator step.** Generate new images, run them through the discriminator, and update only the generator, so that the discriminator's probability of "real" goes up.
+
+With $G(\mathbf{z})$ for a generated image, the two losses are
+
+$$
+\begin{aligned}
+L_D &= -\ln D(\mathbf{x}) - \ln\big(1 - D(G(\mathbf{z}))\big) \\
+L_G &= -\ln D(G(\mathbf{z}))
+\end{aligned}
+$$
+
+In the generator step, [backpropagation](/posts/backpropagation/) passes the gradient from the discriminator's output back through the discriminator, without changing its weights, and on into the generator. Simply put, the discriminator is the generator's loss function, a learned one that keeps changing as the discriminator improves.
+
+If training goes well, the generated images become so close to the real ones that the discriminator can do no better than guessing, $D = 0.5$ for every image. GANs make much sharper images than VAEs, because a blurry image is exactly what a discriminator learns to spot, so nothing rewards averaging.
+
+The training is the weak point. There is no single loss that goes steadily down, only two networks chasing each other, and the balance is fragile. If the discriminator gets too good too early, its sigmoid saturates on every generated image and the generator gets almost no gradient. And the generator can fall into mode collapse, making only a few kinds of images that reliably fool the discriminator, for example only large circles, and never squares. Many tricks were found to keep the two in balance, and by the late 2010s GANs made convincing photos of faces, but the [diffusion models note](/posts/diffusion-models/) shows the approach that has largely replaced them.
 
 ## Summary
 

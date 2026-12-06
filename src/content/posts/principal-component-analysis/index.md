@@ -89,7 +89,7 @@ The result depends on the units. A feature measured in larger numbers has a larg
 
 ## What the stage leaves open
 
-PCA builds new features from the data, but only straight combinations of the old ones, and without looking at the labels. Non-linear methods like t-SNE and UMAP draw better 2D maps, but only as pictures, not as features for a model. Every other method in this stage worked on features someone chose, the raw pixels, the words of an email, income and debt, and a kernel or a scaling on top of them. The next step is to learn the features themselves, curved and shaped by the task, which is what the [multilayer perceptron](/posts/multilayer-perceptron/) does. The [autoencoder note](/posts/autoencoders-and-generative-models/) later returns to PCA and makes it non-linear.
+PCA builds new features from the data, but only straight combinations of the old ones, and without looking at the labels. Non-linear methods like t-SNE and UMAP draw better 2D maps, but only as pictures, not as features for a model. Every other method in this stage worked on features someone chose, the raw pixels, the words of an email, income and debt, and a kernel or a scaling on top of them. The next step is to learn the features themselves, curved and shaped by the task, which is what the [multilayer perceptron](/posts/multilayer-perceptron/) does. The [autoencoder note](/posts/autoencoders/) later returns to PCA and makes it non-linear.
 
 ## Summary
 

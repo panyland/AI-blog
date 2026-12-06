@@ -1,7 +1,7 @@
 ---
 title: "Attention and Transformers"
 date: 2026-12-03
-order: 54
+order: 55
 description: ""
 tags: []
 stage: deep-learning
