@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 In the [functions note](/posts/functions/), a variable such as $x$ stood for a number, and a function turned it into exactly one output, so the same input always gave the same result. A random variable is also a variable that stands for a number, and it can take a range of values or a set of separate values. The difference is that you don't choose its value. It is decided by chance, and each possible value comes with a probability.
 
 Toss a coin three times and count the heads. The count is a random variable. It can be 0, 1, 2 or 3, and you don't know which until the tosses are done, but you can say how likely each value is. Random variables are usually written with capital letters, such as $X$, and the values they take with small letters, such as $x$. The list of possible values together with their probabilities is called the distribution of the random variable.

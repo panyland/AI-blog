@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Overfitting is when a model fits the training data too closely, so it learns the noise of that particular sample along with the pattern, and does worse on new data. Underfitting is the opposite, a model too simple to follow the pattern at all. The [previous note](/posts/linear-models/) bent a straight line by adding features like $t^2$, and nothing stops you from adding $t^3$, $t^4$ and more. Each one makes the model more flexible, and the degree-7 curve in the [what is machine learning note](/posts/what-is-machine-learning/) showed where that ends, perfect on its 8 training points and more than twice as bad as a line on new ones. This note looks at why that happens and what controls how well a model [generalizes](/posts/what-is-machine-learning/), how well it does on new data.
 
 ## Too simple and too flexible

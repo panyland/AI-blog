@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The bias-variance tradeoff splits the test error of a model into three parts. Bias is how far the model's average prediction is from the truth. Variance is how much the prediction changes when the model is trained on a different training set. Noise is the randomness in the data itself, which no model can remove. The [previous note](/posts/overfitting-and-generalization/) showed that the test error forms a U against model complexity. This note explains where the U comes from.
 
 The word bias here has nothing to do with the bias term $b$ in the [linear models note](/posts/linear-models/). It means a systematic error, the same kind of error a [biased sample](/posts/sampling-and-the-law-of-large-numbers/) makes.

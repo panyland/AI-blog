@@ -15,7 +15,7 @@ Turn one post into one or more vertical Shorts (1080×1920, under 60 s): narrati
 - If the user gave a slug or path, use `src/content/posts/<slug>/index.md`.
 - Otherwise use the most recently modified post: `ls -t src/content/posts/*/index.md | head -1`.
 
-Read the whole post. If it is mostly empty or still full of `[[...]]` placeholders, say so and stop: Shorts are cut from finished prose.
+Read the whole post. If it is mostly empty, say so and stop: Shorts are cut from finished prose.
 
 ## 2. Plan
 

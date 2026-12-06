@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A distribution lists every value a random variable can take and how likely each one is. That is often more detail than you need. Two numbers sum up most of it: the expected value, which says where the distribution is centred, and the variance, which says how spread out it is around that centre. The [previous note](/posts/random-variables-and-distributions/) wrote the normal density with two parameters, $\mu$ and $\sigma$. They turn out to be exactly these two numbers.
 
 ## Expected value

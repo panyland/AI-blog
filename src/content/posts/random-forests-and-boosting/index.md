@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Random forests and boosting both combine many decision trees into one model, called an ensemble. The [previous note](/posts/decision-trees/) ended with the weakness of a single tree: it is unstable, and a small change in the data can change the whole tree. The two methods fix this in opposite ways. A random forest grows many trees independently and averages them. Boosting grows trees one after another, and each new tree corrects what the earlier ones got wrong.
 
 ## Random forests

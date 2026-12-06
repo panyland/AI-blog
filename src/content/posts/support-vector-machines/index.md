@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A support vector machine (SVM) is a linear classifier that draws the boundary with the widest possible margin between the classes. When two classes can be separated by a line, many lines will do it. The SVM picks the one that stays as far as possible from the nearest points of both classes, like the widest street that fits between them.
 
 kNN, trees and ensembles got curved boundaries by giving up the straight line. The SVM goes back to it, chooses it more carefully, and then, through kernels, gets curves while keeping all the maths of a straight line.

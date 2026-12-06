@@ -24,26 +24,12 @@ In a post:
 - **Learning path:** `stage` is one of `foundations`, `statistics`, `optimization`, `classical-ml`, `deep-learning`, `llms-agents` (defined in `src/consts.ts`). Posts without a stage still appear in Notes.
 - **Cover:** `cover: ./image.png` replaces the generated cover drawing
 
-## Writing with /fill
+## Figures
 
-Keep three things open: the post's `index.md` in VS Code, `npm run dev` in the browser (it reloads on save), and Claude Code.
-
-Write the prose yourself. Wherever you want a formula, table, code block or figure, type a placeholder and keep going:
-
-```md
-[[math: softmax of z_i over K classes]]
-[[math inline: the gradient of L with respect to theta]]
-[[table: logistic regression vs MLP vs CNN on MNIST, params and accuracy]]
-[[code python: stable softmax with numpy]]
-[[plot: softmax output for temperatures 0.5, 1 and 2]]
-[[fig: ./whiteboard.jpg, the derivation from the lecture]]
-```
-
-Then run `/fill` in Claude Code. It replaces each placeholder in place and leaves your prose alone. Plots become a script in the post's `figures/` folder plus the SVG it draws, embedded with a caption.
+Figures are drawn by Python scripts in the post's `figures/` folder (see `CLAUDE.md`).
 
 - **Captions:** any standalone image with a title, `![alt](./figures/x.svg "Caption")`, renders with a caption under it.
 - **Plot style:** `scripts/plotstyle.py` matches the site's colours. After changing it (or a figure script), run `npm run figures` to redraw every figure, or `npm run figures -- <slug>` for one post.
-- **Safety net:** a post with `draft: false` that still contains a placeholder fails the build, naming the file and the placeholder.
 
 ## Making Shorts
 

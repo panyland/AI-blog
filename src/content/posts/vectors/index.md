@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A vector can be thought of just as a list of numbers. In the context of AI, those numbers are usually data, like measurements of some variable, the pixels of an image, or the meaning of one word (we will come back to this later). For example, the vector $(3, 2)$ holds two numbers, and $(1, 0, 4)$ holds three. There can be arbitrarily many numbers in one vector. 
 
 Geometrically, we can think of vectors as arrows in a coordinate system. Start the arrow at the origin, and the numbers (aka components) of the vector tell how far it goes along each axis. In 2D, simply put, $(3, 2)$ means 3 steps along $x$ and 2 steps along $y$.

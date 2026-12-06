@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Entropy is a single number that says how uncertain a distribution is, or equivalently, how much you learn on average when you see the outcome. The statistics notes have all been about uncertainty, but none of them has put one number on the uncertainty of a whole distribution. The [variance](/posts/expectation-and-variance/) comes closest, but it only works for numbers. A label that is cat or dog, or an image source that is phone, AI or scanner, has no mean and no spread, yet it can clearly be more or less predictable. Entropy works for any distribution. Its two relatives, cross-entropy and KL divergence, measure how far a guessed distribution is from the true one, and that turns out to be exactly what maximum likelihood was doing all along.
 
 ## Surprise

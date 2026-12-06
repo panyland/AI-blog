@@ -6,14 +6,24 @@ An Astro site that teaches AI from the maths up, in stages (Foundations → Stat
 
 Read both, every time:
 - `docs/voice.md`: how the text sounds.
-- `docs/teaching.md`: how a note teaches (coherence, depth, figures, examples).
+- `docs/teaching.md`: how a note teaches (scope, steps, pace, maths, figures, examples). The stage 1 notes (e.g. `the-dot-product`) are the model for how a note should read: small steps, every formula tried with numbers, nothing mentioned in passing. Length is free.
 
-The workflow: the author directs, Claude gives an outline in chat, and after the author replies writes the whole note in one go (prose, maths, tables, figures, animations). Then the author reviews. The `write` and `fill` skills in `.claude/skills/` describe the details.
+The workflow for a new note (one that is still unwritten):
+1. The author directs, Claude gives an outline in chat, and after the author replies writes the whole note in one go (prose, maths, tables, figures, animations).
+2. The author reviews.
+
+The workflow for reworking a note the author has picked. This applies to any written note, including ones first written with the workflow above:
+1. The author explains the topic in their own words: how they learned it and how they picture it.
+2. Claude says where that picture is right, where it is wrong or loose (always say so), and what a newcomer would still be missing.
+3. Both agree on the core in a few sentences (what the reader should be able to say afterwards) and on the structure, including the figures and animations.
+4. Claude rewrites the note, and the author reviews.
+
+The author's own explanation sets the scope: what they needed to understand the topic stays, and what they never needed probably goes. The `write` skill in `.claude/skills/` describes the details.
 
 ## Notes
 
 - A note is `src/content/posts/<slug>/index.md`. Create one with `npm run new "Title In Title Case" -- --stage <stage-slug>` (stage slugs are in `src/consts.ts`). Titles are in title case; headings inside a note are in sentence case.
-- Frontmatter: `order` sets the position in the path, `draft: true` hides a note from the build (the dev server still shows it). Set `draft: false` when it is written. A published note may contain no `[[...]]` placeholders; the build fails on them.
+- Frontmatter: `order` sets the position in the path, `draft: true` hides a note from the build (the dev server still shows it). Set `draft: false` when it is written.
 - Links to other notes: `/posts/<slug>/`. Images: `./figures/<name>.svg`.
 
 ## Maths
@@ -25,6 +35,7 @@ The workflow: the author directs, Claude gives an outline in chat, and after the
 ## Static figures
 
 - Python scripts in `src/content/posts/<slug>/figures/<name>.py`, using `from plotstyle import ...` (`scripts/plotstyle.py` sets fonts, colours, grid). Diagrams use matplotlib patches (e.g. `residual-networks/figures/skip-connection.py`).
+- For vectors, arrows or anything drawn in a coordinate system, call `origin_axes(ax)` from `plotstyle` after setting limits and ticks (`negative_x=True` / `negative_y=True` if the figure goes below zero) and use `ax.set_aspect("equal")`. Fix every random seed so a re-render gives the same figure.
 - Render: `npm run figures -- <path to .py>`. Then look at the result (render a PNG copy and view it) and fix overlapping text.
 - Embed: `![alt text describing the figure](./figures/<name>.svg "Caption: what the reader should notice.")`.
 - Files starting with `_` in `figures/` are helpers: shared code, experiments (`_experiments.py` → `_results.json`), exporters for animation data.

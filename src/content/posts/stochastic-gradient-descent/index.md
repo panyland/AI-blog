@@ -8,16 +8,6 @@ stage: optimization
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Stochastic gradient descent (SGD) is gradient descent with an estimated gradient. Each step uses a small random batch of the data, not all of it, which makes a step far cheaper but also noisy. The [previous note](/posts/gradient-descent/) computed the exact gradient at every step, which is fine for four data points. With a million, every single step would go through all million of them, and SGD is the way around that.
 
 ## The gradient is an average

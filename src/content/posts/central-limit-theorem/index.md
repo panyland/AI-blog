@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The central limit theorem says that the mean of many independent values has a normal distribution, whatever the distribution of the values themselves. In the animation of the [previous note](/posts/sampling-and-the-law-of-large-numbers/), the population had two humps and leaned to one side, but the stacks of sample means still came out as symmetric bells. The law of large numbers says where the sample mean ends up, and the standard error $\sigma / \sqrt{n}$ says how widely it spreads. The central limit theorem adds the third piece, the shape.
 
 ## Sums of dice

@@ -8,16 +8,6 @@ stage: deep-learning
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A residual network is a neural network in which each layer adds its output to its input instead of replacing it. These shortcuts are called skip connections. Together with normalization, which keeps the values inside the network at a steady size, they make it possible to train networks with dozens or even hundreds of layers.
 
 The [RNN note](/posts/recurrent-neural-networks/) fought vanishing gradients across many time steps, and the LSTM's answer was a cell state updated by adding instead of multiplying. Deep networks hit the same problem across many layers, and the fix is the same idea.

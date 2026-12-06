@@ -8,16 +8,6 @@ stage: optimization
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 An optimization problem asks for the input that makes some function as small or as large as possible. Two of the earlier notes already solved one without calling it that. [Least squares](/posts/least-squares/) looked for the line with the smallest sum of squared misses, and [maximum likelihood](/posts/maximum-likelihood-estimation/) looked for the parameter value with the largest likelihood. Both had a formula for the answer, which is the lucky exception. Most optimization problems don't have one.
 
 ## Two problems seen before

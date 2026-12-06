@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A function is a rule that takes an input and gives back exactly one output. The function $f(x) = x^2$ takes a number $x$ and returns its square, so it turns 3 into 9 and $-2$ into 4. The input is usually called $x$, and the output is written $f(x)$, read "f of x".
 
 The rule has to give one clear answer for every input, so the same input always gives the same output. Two different inputs can still share an output, as 2 and $-2$ both give 4. Some functions also only accept certain inputs. The square root, for example, only works for numbers that are 0 or larger.

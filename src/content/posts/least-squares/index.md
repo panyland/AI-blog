@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The [previous note](/posts/solving-ax-b/) ended with the most common case in practice. There are more equations than unknowns, and almost never an exact solution. Least squares is the answer to that situation. If no $\mathbf{x}$ makes $A\mathbf{x}$ equal to $\mathbf{b}$, take the $\mathbf{x}$ that makes $A\mathbf{x}$ as close to $\mathbf{b}$ as possible.
 
 Take four data points, $(0, 1)$, $(1, 2)$, $(2, 2)$ and $(3, 4)$, and look for a straight line $y = c + m t$ through them. The line has two unknowns, the intercept $c$ and the slope $m$, and each point gives one equation. For the point $(2, 2)$, for example, the line should give $c + 2m = 2$. All four equations together form a system $A\mathbf{x} = \mathbf{b}$:

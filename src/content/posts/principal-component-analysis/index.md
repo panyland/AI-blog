@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Principal component analysis (PCA) describes data with fewer features while keeping as much of its variation as possible. Like [k-means](/posts/k-means-clustering/), it works without labels, but where k-means looked for groups of similar examples, PCA looks for the few directions along which the examples differ most. It is dimension reduction, a way to change how the data is described, usually as a step before another method.
 
 ## Why fewer dimensions

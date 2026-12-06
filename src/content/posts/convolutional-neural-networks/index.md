@@ -8,16 +8,6 @@ stage: deep-learning
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A convolutional neural network (CNN) is a neural network built for images and other data laid out on a grid. Instead of connecting every neuron to every pixel, its layers slide small filters over the image, and the same filter is used at every position. These two ideas make CNNs much smaller than a multilayer perceptron of the same power, and they let a pattern learned in one place be found anywhere.
 
 ## Why images need something else

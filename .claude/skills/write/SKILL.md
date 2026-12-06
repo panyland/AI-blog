@@ -20,11 +20,12 @@ $ARGUMENTS
 ## 2. Write
 
 - Do what was asked and nothing more: one paragraph means one paragraph. Edit the `.md` in place; the author watches it live in VS Code.
-- A whole new note (after the author approved its outline in chat) is written in one go, complete: prose, maths, tables, figures and animations, made directly as described in `CLAUDE.md` and the `fill` skill, with no placeholders left.
+- A rework of a written note starts with the discussion described in `CLAUDE.md` (the author explains the topic, the core and structure are agreed), and only then the note is rewritten.
+- A whole new note (after the author approved its outline in chat) is written in one go, complete: prose, maths, tables, figures and animations, made directly as described in `CLAUDE.md`.
 - Keep the author's own examples, ideas and phrasing where they gave any. The order and angle are theirs to direct.
 - For a revision ("too long", "split that sentence"), change only the part they mean.
 - Inline math as `$...$`. When revising a part of a note, don't add a formula, table, code block or figure that wasn't asked for; mention it as a suggestion instead.
-- Don't touch frontmatter or the template comment unless asked.
+- Don't touch frontmatter unless asked.
 
 ## 3. Report
 

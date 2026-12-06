@@ -8,16 +8,6 @@ stage: deep-learning
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A large language model (LLM) is a transformer trained on a huge amount of text to predict the next token. Given "the cat eats", it gives a probability to every token that could come next. Picking one of them, adding it to the text and repeating writes new text one token at a time. Everything such a model can do comes from this one task, done at a very large scale.
 
 ## Predicting the next token

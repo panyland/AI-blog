@@ -8,16 +8,6 @@ stage: deep-learning
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Attention is a way for each position in a sequence to look directly at every other position and take a weighted average of what it finds there. The weights are computed from the data itself, so each word decides for itself which other words matter to it. A transformer is a neural network built from attention layers and small MLPs, stacked many times, and it has become the standard network for text and many other kinds of sequences.
 
 ## Why not an RNN

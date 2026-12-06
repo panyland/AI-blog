@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The chain rule tells us how to take the derivative of one function applied after another. Previously we called this composition. First $g$ turns $x$ into $u = g(x)$, then $f$ turns $u$ into $y = f(u)$, and together they make $y = f(g(x))$. The [previous note](/posts/derivatives/) showed how to find the derivative of a single function. The question now is what the derivative of the whole chain is.
 
 The answer comes from thinking of derivatives as rates. Say $g$ changes 3 times as fast as its input, so a small step in $x$ moves $u$ three times as far. And say $f$ changes 2 times as fast as its input, so a small step in $u$ moves $y$ twice as far. Then a small step in $x$ moves $u$ three times as far, and that moves $y$ twice as far again, so $y$ moves $3 \times 2 = 6$ times as far as $x$. The rates multiply.

@@ -8,16 +8,6 @@ stage: llms-agents
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 In reinforcement learning, an agent learns by acting in an environment and getting rewards for what it does. Nobody tells it the correct action. It only finds out, sometimes much later, how well things went, and it has to work out from that which of its actions were good.
 
 The [previous note](/posts/large-language-models/) ended with a model that predicts text but never acts, and whose training only ever said which token came next, never whether an answer was any good. Reinforcement learning is how a system learns from that kind of feedback, the outcome of what it does.

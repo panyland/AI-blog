@@ -8,16 +8,6 @@ stage: deep-learning
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 An embedding is a learned vector that represents a discrete thing, such as a word. Each word in a vocabulary gets its own short list of numbers, and training places these vectors so that words used in similar ways end up close together. Simply put, an embedding turns a symbol, which a network can't compute with, into a point in space, where distances and directions mean something.
 
 ## Words as numbers

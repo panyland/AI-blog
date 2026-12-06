@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 In the previous note, a matrix $A$ was a way of moving vectors. Put in a vector $\mathbf{x}$, and $A$ moves it to a new vector $A\mathbf{x}$. The equation $A\mathbf{x} = \mathbf{b}$ asks the opposite question. The result $\mathbf{b}$ is known, and the task is to find the vector $\mathbf{x}$ that $A$ moved there.
 
 Take the matrix from the [matrices note](/posts/matrices/), which moved $(1, 2)$ to $(0, 3)$. Asked backwards, the question is which $\mathbf{x}$ lands on $(0, 3)$:

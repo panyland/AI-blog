@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The notes so far have worked with distributions that were known: the heights of adult women were normal with $\mu = 165$ cm and $\sigma = 7$ cm, and 58 % of the images were cats. In practice nobody hands you the distribution. You only have data, a limited number of values drawn from it, and the distribution has to be worked out from those. Sampling is how data relates to the distribution behind it, and the law of large numbers is the reason the averages you compute from data can be trusted.
 
 ## Population and sample

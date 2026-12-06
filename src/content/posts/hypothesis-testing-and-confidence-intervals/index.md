@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 An estimate on its own says too little. A cat share of 0.583 from 1,000 images is a good guess for the population, but it is not the population, and another sample would give another number. Confidence intervals and hypothesis tests are the two standard ways to say how far the data can be trusted. A confidence interval gives the range of values that are plausible for the population. A hypothesis test checks whether one specific claim about the population fits the data. Both are built entirely from pieces the earlier notes already have: the standard error, the normal shape from the central limit theorem and the frequency reading of probability.
 
 ## Confidence intervals

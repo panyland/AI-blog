@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Machine learning is a way of building programs where the behaviour comes from examples instead of from rules a person writes. You show the program many inputs together with the right answers, and it adjusts itself until its own answers match. The [optimization notes](/posts/optimization-problems/) always started from a function to minimise that was simply given. In machine learning, that function comes from data. It measures how wrong the program's answers are on the examples, and minimising it is the learning. The foundations notes gave the language of vectors, functions and derivatives, the statistics notes a way to reason about noisy data, and this note puts all three together.
 
 ## Programs written by hand

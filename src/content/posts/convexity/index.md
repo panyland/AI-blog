@@ -8,16 +8,6 @@ stage: optimization
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A convex function is shaped like a bowl. It can be steep or flat, round or stretched, but it only ever bends upwards, so it has no second valley for a minimum to hide in. That makes convexity the most useful property an objective function can have. For a convex function, every local minimum is the global minimum, and a search that keeps going downhill can't get stuck in the wrong place.
 
 The [previous note](/posts/optimization-problems/) found that the sum of squared misses and the negative log-likelihood each had exactly one flat point, and that it was the global minimum. Both are convex, and that is the reason. To see why, and to check convexity for any function, you need to know how a function bends, and that is what the second derivative measures.

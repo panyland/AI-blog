@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The derivative of a function tells how fast the function changes at one point. On the graph of $y = f(x)$, it is the slope of the curve at that point, meaning how many steps up the curve goes for each step to the right. A positive derivative means the curve is rising, a negative one means it is falling, and a large number means it changes quickly.
 
 For a straight line this is easy, because the slope is the same everywhere. The line $y = 3x + 1$ goes up 3 for every step to the right, at every point. A curve is harder. The graph of $f(x) = x^2$ is almost flat near 0 and gets steeper and steeper further out, so its slope is different at every point. The derivative is a way to pin down that slope at a single point.

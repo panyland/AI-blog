@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Bayesian inference treats an unknown parameter as something you can be more or less sure about, and describes that with a probability distribution over its possible values. The data then updates the distribution through Bayes' theorem. This is a different starting point from the last few notes. There, a parameter such as the cat share $p$ was a fixed number, and probabilities only described the data, in the frequency sense: how often a sample would come out a certain way. The [Bayes' theorem note](/posts/bayes-theorem/) introduced the second reading of probability, how sure you are about one particular case. Bayesian inference applies that reading to the parameter itself.
 
 ## Why another approach

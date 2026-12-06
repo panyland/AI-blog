@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Maximum likelihood estimation picks the parameter values under which the data you actually observed is most probable. The earlier notes estimated a population mean with the sample mean, because that seemed the natural thing to do. But a distribution can have parameters that aren't means, and for those, "natural" gives no answer. Maximum likelihood is a general recipe that works for any distribution with any parameters. Applied to the familiar cases, it gives back the sample mean, the sample share and even least squares, which ties together several of the earlier notes.
 
 ## Likelihood

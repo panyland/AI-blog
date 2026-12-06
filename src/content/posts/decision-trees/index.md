@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A decision tree makes a prediction by asking a series of yes/no questions about the features, each one depending on the answer to the last. It is a flowchart, and each final box, called a leaf, holds a prediction. The questions aren't written by hand. They are learned from the data, one at a time, by picking the question that best separates the examples.
 
 [Naive Bayes](/posts/naive-bayes/) assumed that each feature says something on its own, and a linear model adds up one weight per feature in the same way. Neither can express that a feature matters only when another one has a certain value, unless someone builds a product feature by hand. A tree learns such interactions by itself, because each question is asked only on one branch of the previous answers.

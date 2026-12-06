@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 An eigenvector of a matrix is a direction that the matrix doesn't turn. As the [linear transformations note](/posts/linear-transformations/) showed, a matrix moves vectors around, and most vectors end up pointing in a new direction. But some special vectors stay on their own line, and the matrix only stretches, shrinks or flips them. Those are the eigenvectors, and the number they get multiplied by is the eigenvalue. ("Eigen" is German for "own", as in the matrix's own directions.)
 
 In symbols, a non-zero vector $\mathbf{v}$ is an eigenvector of $A$, with eigenvalue $\lambda$ (the Greek letter lambda), when

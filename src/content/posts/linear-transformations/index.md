@@ -8,16 +8,6 @@ stage: foundations
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 A transformation is a rule $T$ that takes a vector and returns another vector. The [matrices note](/posts/matrices/) already showed several of them. Multiplying by a $2 \times 2$ matrix stretched, rotated, flipped or sheared the plane, and every arrow moved to a new place.
 
 All of those moves have something in common. The origin stays where it is, and the grid lines stay straight, parallel and evenly spaced, even when the squares become slanted boxes. Transformations like this are called linear. But not every transformation is linear as you can see from the figure below.

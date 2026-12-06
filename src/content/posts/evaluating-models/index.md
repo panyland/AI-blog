@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Evaluating a model means measuring how well it does on new data, with a number that fits the task. The [previous note](/posts/regularization/) chose $\lambda$ by comparing errors on a validation set, and the [overfitting note](/posts/overfitting-and-generalization/) settled which data to measure on. This note is about which number to compare, and how to keep the measurement honest.
 
 The [what is machine learning note](/posts/what-is-machine-learning/) split tasks into two kinds. In regression, the target is a number, like a house price. In classification, it is a category, like spam or not spam. The [linear models note](/posts/linear-models/) had one of each, linear regression for prices and logistic regression for spam. The two kinds of task need different metrics, because "how far off" means something different for a number than for a category.

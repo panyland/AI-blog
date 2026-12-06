@@ -8,16 +8,6 @@ stage: optimization
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 Momentum and adaptive step sizes are two changes to gradient descent that help it through narrow valleys, and Adam combines both. The [gradient descent note](/posts/gradient-descent/) found that one step size has to serve every direction at once. The steepest direction sets the limit, and the flattest direction then crawls. Momentum fixes this by remembering past steps, and adaptive step sizes by giving every parameter its own step size.
 
 ## Narrow valleys

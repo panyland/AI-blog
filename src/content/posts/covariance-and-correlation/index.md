@@ -8,16 +8,6 @@ stage: statistics
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 The notes so far have looked at one random variable at a time. Data usually gives several numbers for each item, such as the width and height of an image, or the height and weight of a person. Often the interesting question is whether those numbers depend on each other: do taller people tend to weigh more? Looking at each variable on its own can't answer that, because its distribution says nothing about the other one. To see dependencies, the variables have to be looked at together, through their joint distribution. Covariance and correlation then sum up the dependency in a single number, much as the expected value and variance sum up one distribution.
 
 ## Joint distributions

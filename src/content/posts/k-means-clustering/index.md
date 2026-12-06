@@ -8,16 +8,6 @@ stage: classical-ml
 draft: false
 ---
 
-<!--
-Write prose normally. Where you want something generated, drop in a placeholder and run /fill in Claude Code:
-  [[math: softmax of z_i over K classes]]          display math ([[math inline: ...]] inside a sentence)
-  [[table: model vs parameters vs accuracy]]        markdown table
-  [[code python: stable softmax with numpy]]        code block
-  [[plot: three gaussians with different sigma]]    figure, drawn by figures/<name>.py
-  [[fig: ./photo.jpg, what the reader should see]]  existing image with a caption
-Published posts (draft: false) can't contain placeholders: the build stops and names them.
--->
-
 k-means clustering splits data into $k$ groups, called clusters, so that the points in each group are close to its centre. It is the first method on this blog without labels. Every earlier note had a target to predict, a price, a class or a digit. The [what is machine learning note](/posts/what-is-machine-learning/) called the other kind of task unsupervised learning, where there is no target at all and the job is to find structure in the inputs alone. Clustering looks for groups of similar examples that nobody has named.
 
 ## Customer segments

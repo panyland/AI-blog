@@ -1,11 +1,11 @@
 # Writing voice
 
-Read this before drafting any post, together with `docs/teaching.md` (how a note teaches: coherence, depth, figures, examples). This file is about how the text sounds. Add a rule each time a draft gets corrected.
+Read this before drafting any post, together with `docs/teaching.md` (how a note teaches: scope, steps, pace, maths, figures, examples). This file is about how the text sounds. Add a rule each time a draft gets corrected.
 
 ## The author's brief (wins over everything below)
 
 - Simple, straightforward, easy to follow.
-- Straight to the point. No fluff, no filler phrases, no warm-up sentences.
+- Straight to the point. No fluff, no filler phrases, no warm-up sentences. This is about filler, not about steps: a sentence that gives the reason for a step or works a formula with numbers is not fluff (see teaching.md).
 - Every sentence should carry information. Keep sentences clear, but don't chain many very short ones: join closely related statements with commas, "and", "so" or "but" so the text flows.
 - Go easy on colons. Use one to introduce a formula, a list or a table, but not as a general way to join two clauses. A full stop or a comma usually reads better.
 - Plain sentence structure: subject first, then verb. Avoid clauses as subjects ("Whether X is Y is already decided"); say it the way you would out loud.
@@ -25,7 +25,7 @@ Read this before drafting any post, together with `docs/teaching.md` (how a note
 
 Taken from their earlier sport-science blog (`~/Projects/bpa-blog/archive`, the 2024–2025 posts). Keep these, because they make the text sound like the author:
 
-- **Open with a plain definition.** "Heart rate variability (HRV) refers to the small fluctuations in the time intervals between consecutive heartbeats." Say what the thing is, then why it matters.
+- **Open with a plain definition.** "Heart rate variability (HRV) refers to the small fluctuations in the time intervals between consecutive heartbeats." Say what the thing is, then why it matters. A definition, not a compressed summary of the whole note.
 - **Define terms right where they appear**, in parentheses or after a dash: "isokinetic (constant velocity)", "running economy—a measure of oxygen consumption at a given speed". Never leave a term for later.
 - **"Simply put," followed by a concrete comparison.** "Simply put, when two athletes run at the same oxygen consumption level, the one with better running economy will be faster." One plain restatement after a technical sentence.
 - **Explain mechanisms as a chain of steps.** "As the foot strikes the ground, the foam compresses, absorbing some of the impact's kinetic energy. When it rebounds, the stored energy is returned to the foot, effectively acting like a spring." Cause, then effect, in the order things happen.
@@ -34,12 +34,12 @@ Taken from their earlier sport-science blog (`~/Projects/bpa-blog/archive`, the 
 - **Be honest about limits.** "although there is no rigorous evidence to prove it", "this evidence was deemed pretty weak". Say when something is a simplification or not the whole story. Don't oversell.
 - **Plain words now and then.** "just measure", "simply look at", "pretty weak". Emphasis by capitals is rare but theirs: "but NOT to the intracellular fluid".
 - **Real numbers.** "up to a 13 % improvement", "a decrease of 2% of body weight". Prefer a specific number to "significant" or "a lot".
-- **One headline number per claim.** A result needs one clear contrast ("from 92 % to 61 %"), not a run of four percentages. Tables and figures hold the rest; don't repeat their numbers in the prose.
+- **One headline number per claim.** A reported result needs one clear contrast ("from 92 % to 61 %"), not a run of four percentages. Tables and figures hold the rest; don't repeat their numbers in the prose. This doesn't apply to worked examples, which show every number they need.
 - **One idea per paragraph**, with the point in the first sentence.
 
 ## Don't carry over
 
-The old posts are academic and longer than this blog should be. Drop these habits:
+The old posts are academic. Drop these habits:
 
 - Announcing the post: "This text explores…", "This article aims to…".
 - Stock connectors: "In conclusion", "It goes without saying", "Interestingly", "It's worth noting", "Additionally", "Furthermore".

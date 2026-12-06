@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import { remarkBaseLinks, remarkFigure, remarkNoPlaceholders } from './src/utils/remark-figure.mjs';
+import { remarkBaseLinks, remarkFigure } from './src/utils/remark-figure.mjs';
 
 // GitHub Pages:
 //   - User site (https://<user>.github.io):       site: 'https://<user>.github.io', base: '/'
@@ -22,7 +22,7 @@ export default defineConfig({
     '/topics/data-science': `${base}/path/`,
   },
   markdown: {
-    remarkPlugins: [remarkMath, remarkFigure, remarkNoPlaceholders, [remarkBaseLinks, base]],
+    remarkPlugins: [remarkMath, remarkFigure, [remarkBaseLinks, base]],
     rehypePlugins: [rehypeKatex],
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
