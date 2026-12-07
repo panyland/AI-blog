@@ -67,7 +67,7 @@ $$
 \end{aligned}
 $$
 
-These are exactly the two rules from the [linear transformations note](/posts/linear-transformations/), only for functions instead of vectors. So taking the derivative is itself a linear operation. In practice this means a function can be split into pieces, each piece differentiated on its own, and the results added back up. For example, the derivative of $3x^2 + 5x - 2$ is $3 \cdot 2x + 5 \cdot 1 - 0 = 6x + 5$.
+These are exactly the two rules of a [linear transformation](/posts/linear-transformations/), only for functions instead of vectors. So taking the derivative is itself a linear operation. In practice this means a function can be split into pieces, each piece differentiated on its own, and the results added back up. For example, the derivative of $3x^2 + 5x - 2$ is $3 \cdot 2x + 5 \cdot 1 - 0 = 6x + 5$.
 
 ## What the derivative tells
 

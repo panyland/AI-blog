@@ -12,7 +12,7 @@ Regularization means adding a penalty for large parameters to the loss, so that 
 
 ## Large weights are a sign of overfitting
 
-Go back to the degree-15 polynomial from the [overfitting note](/posts/overfitting-and-generalization/), fitted to 20 points. Its training error was 0.012 and its test error 2.242, worse than a straight line.
+Go back to the [degree-15 polynomial](/posts/overfitting-and-generalization/) from earlier, fitted to 20 points. Its training error was 0.012 and its test error 2.242, worse than a straight line.
 
 The weights of that fit tell what went wrong. The degree-3 fit, which did best, has weights no larger than 2.9. The degree-15 fit has weights up to 14,509, with signs that alternate from one power of $t$ to the next. Huge positive and negative terms cancel each other almost exactly, and what is left over bends the curve through every training point. Between the points and near the ends, the cancellation breaks down, and the curve swings far away from the data.
 
@@ -26,7 +26,7 @@ $$
 L(\mathbf{w}) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{d} w_j^2
 $$
 
-The first term rewards fitting the data, the second punishes large weights. The squared misses are summed here, not averaged as in the [what is machine learning note](/posts/what-is-machine-learning/), which only changes the scale of $\lambda$ by the factor $n$. The constant $w_0$ is left out of the penalty, because it only moves the whole curve up or down. Minimizing $L$ now means finding a balance. A weight only grows large if it reduces the squared error by more than its penalty costs.
+The first term rewards fitting the data, the second punishes large weights. The squared misses are summed here, not [averaged as before](/posts/what-is-machine-learning/), which only changes the scale of $\lambda$ by the factor $n$. The constant $w_0$ is left out of the penalty, because it only moves the whole curve up or down. Minimizing $L$ now means finding a balance. A weight only grows large if it reduces the squared error by more than its penalty costs.
 
 The number $\lambda$ (lambda) sets how much the penalty counts. With $\lambda = 0$ it is plain least squares. A large $\lambda$ makes every weight expensive, so they all shrink towards zero, and the curve flattens out.
 

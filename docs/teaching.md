@@ -73,11 +73,13 @@ Go through the note paragraph by paragraph and ask what the reader would wonder 
 
 - If the next sentence doesn't answer the question, there is a gap. Fill it with a step, or remove the thing that raised the question.
 - If a sentence answers a question nobody would ask, cut it.
+- **An addition is worked into the story, not dropped in.** When something is added to a written note, rewrite the sentences around it so it follows from what comes before and leads into what comes after. Put it where the example already shows it (after the numbers or the table it explains), not in a new paragraph that interrupts the thread. Reread the whole section afterwards.
 
 ## Coherence across notes
 
 - **Tie new ideas back to earlier ones.** Show how a new mechanism is built from what the reader already knows, e.g. queries, keys and values are just linear transformations of the embeddings; batch norm is the input standardization from the training note, applied inside the network. These links are often the most valuable sentences in a note.
 - **Link, don't re-explain.** If two notes explain the same thing, one of them should link to the other.
+- **Say what a network is built from.** Don't leave "a network" abstract. Where a note brings in a network that does some job (a reward model, a policy, a denoiser, an encoder), say what it could be, using what earlier notes taught: an MLP, a convolutional network, a transformer with a new output layer. If any kind would do, say so and still give one concrete example ("it could be an MLP that takes the vector in and gives one number out"), and say what goes in and what comes out.
 - **The story flows from note to note.** A note can open from what the previous one left open, and a phrase linking ahead is fine where it helps (see voice.md).
 - **The big picture is built into the story, never restated.** The series teaches a newcomer how modern AI systems and agents work under the hood, and every stage serves that. The stage pages tell each stage's part in that story (what it gives, what it grows out of, what it leaves open). Inside the notes, the thread is carried by the transitions: a stage's first note opens from what the previous stage left open, its last note names what is still missing, and a note opens from the limit the previous one hit where that is natural. Don't repeat the series goal or a "why this matters for agents" line in every note.
 - **Classical ML is part of the story, not a detour.** Each classical method solves something linear models can't, and each shows the limit (hand-chosen features, scaling) that makes learned features, and so deep learning, necessary.
@@ -87,6 +89,7 @@ Go through the note paragraph by paragraph and ask what the reader would wonder 
 
 - **No figure budget.** Choose figures and animations by what they teach, separately for each note. Use them wherever they help the reader understand, and especially for the key mechanism of the note.
 - **The key mechanism gets a visual.** A simple animation of the core mechanism is often the most valuable part of a note (e.g. the attention grid, batch vs layer norm, the skip connection). The author likes animations and 3D illustrations where they help intuition.
+- **Draw what the text describes.** When the text describes a system or a procedure (which model reads what, where the data comes from, who produces it, what is frozen and what is trained, what goes back as an update), a figure or an animation shows exactly that: the parts as boxes, the data moving between them, and the example's own values on the arrows. Every workflow a note explains gets such a picture. A bar chart or a table of numbers can back up a result, but it doesn't give the intuition and doesn't replace the picture of how the thing works.
 - **Don't repeat earlier notes' figures** or show what the text already makes obvious.
 - **One point per figure or animation.** Don't add a second row or panel that compares against something else unless the comparison is the point. A comparison the reader has to work out is confusing.
 - **Slow enough to read.** When panels or labels appear in turn, the reader needs time to read each one. About ten seconds for a row of five panels, not four.

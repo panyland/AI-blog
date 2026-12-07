@@ -10,7 +10,7 @@ draft: false
 
 The bias-variance tradeoff splits the test error of a model into three parts. Bias is how far the model's average prediction is from the truth. Variance is how much the prediction changes when the model is trained on a different training set. Noise is the randomness in the data itself, which no model can remove. The [previous note](/posts/overfitting-and-generalization/) showed that the test error forms a U against model complexity. This note explains where the U comes from.
 
-The word bias here has nothing to do with the bias term $b$ in the [linear models note](/posts/linear-models/). It means a systematic error, the same kind of error a [biased sample](/posts/sampling-and-the-law-of-large-numbers/) makes.
+The word bias here has nothing to do with the bias term $b$ of a [linear model](/posts/linear-models/). It means a systematic error, the same kind of error a [biased sample](/posts/sampling-and-the-law-of-large-numbers/) makes.
 
 ## Two ways to miss
 

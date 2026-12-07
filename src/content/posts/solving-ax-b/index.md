@@ -10,7 +10,7 @@ draft: false
 
 In the previous note, a matrix $A$ was a way of moving vectors. Put in a vector $\mathbf{x}$, and $A$ moves it to a new vector $A\mathbf{x}$. The equation $A\mathbf{x} = \mathbf{b}$ asks the opposite question. The result $\mathbf{b}$ is known, and the task is to find the vector $\mathbf{x}$ that $A$ moved there.
 
-Take the matrix from the [matrices note](/posts/matrices/), which moved $(1, 2)$ to $(0, 3)$. Asked backwards, the question is which $\mathbf{x}$ lands on $(0, 3)$:
+Take the [matrix from earlier](/posts/matrices/), which moved $(1, 2)$ to $(0, 3)$. Asked backwards, the question is which $\mathbf{x}$ lands on $(0, 3)$:
 
 $$
 \begin{pmatrix} 2 & -1 \\ 1 & 1 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 3 \end{pmatrix}
@@ -41,11 +41,11 @@ $$
 <figcaption>A moves x = (1, 2) to b = (0, 3). Moving back is the inverse, A⁻¹.</figcaption>
 </figure>
 
-Most of the transformations from the [linear transformations note](/posts/linear-transformations/) can be undone like this, and their inverses are easy to guess. A rotation by $\theta$ is undone by rotating back by $-\theta$. Scaling an axis by 2 is undone by scaling it by $\tfrac{1}{2}$. A shear that tilts $(0, 1)$ to $(k, 1)$ is undone by the shear that tilts it to $(-k, 1)$. A reflection is undone by doing it again.
+Most of the [transformations](/posts/linear-transformations/) seen so far can be undone like this, and their inverses are easy to guess. A rotation by $\theta$ is undone by rotating back by $-\theta$. Scaling an axis by 2 is undone by scaling it by $\tfrac{1}{2}$. A shear that tilts $(0, 1)$ to $(k, 1)$ is undone by the shear that tilts it to $(-k, 1)$. A reflection is undone by doing it again.
 
 ## When the plane gets squashed
 
-The projection is different. In the [linear transformations note](/posts/linear-transformations/), the projection onto the line through $(2, 1)$ was
+The projection is different. The [projection](/posts/linear-transformations/) onto the line through $(2, 1)$ was
 
 $$
 P = \frac{1}{5} \begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}
@@ -53,7 +53,7 @@ $$
 
 It flattens the whole plane onto one line, so every $P\mathbf{x}$ lands somewhere on that line. This splits $P\mathbf{x} = \mathbf{b}$ into two cases.
 
-If $\mathbf{b}$ is not on the line, for example $(-1, 2)$, nothing lands there, so there is no solution. If $\mathbf{b}$ is on the line, for example $(2, 1)$, then far too many vectors land there. In the [linear transformations note](/posts/linear-transformations/), $(1, 3)$ and $(3, -1)$ both went to $(2, 1)$, and so does every other point on the line through those two. So there are infinitely many solutions.
+If $\mathbf{b}$ is not on the line, for example $(-1, 2)$, nothing lands there, so there is no solution. If $\mathbf{b}$ is on the line, for example $(2, 1)$, then far too many vectors land there. [Earlier](/posts/linear-transformations/), $(1, 3)$ and $(3, -1)$ both went to $(2, 1)$, and so does every other point on the line through those two. So there are infinitely many solutions.
 
 <figure>
 <div class="linear-maps single">
@@ -62,7 +62,7 @@ If $\mathbf{b}$ is not on the line, for example $(-1, 2)$, nothing lands there, 
 <figcaption>As the plane is squashed onto the line, a whole line of points lands on (2, 1), and a point off the line, like (−1, 2), is never reached.</figcaption>
 </figure>
 
-The column view from the [matrices note](/posts/matrices/) shows why. $P\mathbf{x}$ is always a combination of the columns of $P$, and here both columns, $(\tfrac{4}{5}, \tfrac{2}{5})$ and $(\tfrac{2}{5}, \tfrac{1}{5})$, point along the same line. Scaling and adding two vectors on one line never leaves that line. So $A\mathbf{x} = \mathbf{b}$ has a solution exactly when $\mathbf{b}$ can be built from the columns of $A$. And a squashed plane can't be undone, so $P$ has no inverse, because there is no way to tell which of the many vectors a point came from.
+The [column view](/posts/matrices/) shows why. $P\mathbf{x}$ is always a combination of the columns of $P$, and here both columns, $(\tfrac{4}{5}, \tfrac{2}{5})$ and $(\tfrac{2}{5}, \tfrac{1}{5})$, point along the same line. Scaling and adding two vectors on one line never leaves that line. So $A\mathbf{x} = \mathbf{b}$ has a solution exactly when $\mathbf{b}$ can be built from the columns of $A$. And a squashed plane can't be undone, so $P$ has no inverse, because there is no way to tell which of the many vectors a point came from.
 
 ## The determinant
 

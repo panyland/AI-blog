@@ -12,7 +12,7 @@ The notes so far have looked at one random variable at a time. Data usually give
 
 ## Joint distributions
 
-The joint distribution of two random variables $X$ and $Y$ gives the probability of every combination of their values, written $P(X = x, Y = y)$. For discrete variables, it is a table. The image dataset from the [probability note](/posts/probability/) already was one. Dividing its counts by 1,000 gives the joint distribution of label and source:
+The joint distribution of two random variables $X$ and $Y$ gives the probability of every combination of their values, written $P(X = x, Y = y)$. For discrete variables, it is a table. The [image dataset](/posts/probability/) from earlier already was one. Dividing its counts by 1,000 gives the joint distribution of label and source:
 
 | | cat | dog | total |
 | --- | ---: | ---: | ---: |
@@ -28,7 +28,7 @@ Two random variables are independent when every entry of the table is the produc
 
 ## Continuous joint distributions
 
-For two continuous random variables, the table becomes a joint density $f(x, y)$, a surface over the $x$–$y$ plane. The probability that the pair lands in some region is the volume under the surface over that region, a double integral as in the [integrals note](/posts/integrals/#volume-under-a-surface):
+For two continuous random variables, the table becomes a joint density $f(x, y)$, a surface over the $x$–$y$ plane. The probability that the pair lands in some region is the volume under the surface over that region, a [double integral](/posts/integrals/#volume-under-a-surface):
 
 $$
 P\big((X, Y) \text{ in } R\big) = \iint_R f(x, y) \, dA
@@ -42,7 +42,7 @@ The running example in this note is the height and weight of adult women. Height
 
 ## Covariance
 
-The tilt in the figure is the dependency, and covariance measures it. It is built in the same steps as the variance in the [expectation and variance note](/posts/expectation-and-variance/):
+The tilt in the figure is the dependency, and covariance measures it. It is built in the same steps as the [variance](/posts/expectation-and-variance/):
 
 1. Take the distance of each variable from its mean, $x - \mu_X$ and $y - \mu_Y$.
 2. Multiply the two distances together. The variance squared a single distance, and the covariance multiplies one distance by the other.
@@ -104,7 +104,7 @@ $$
 
 The matrix is written $\Sigma$, a capital sigma. It is symmetric, because $\operatorname{Cov}(X, Y) = \operatorname{Cov}(Y, X)$. With 10 variables, it would be a 10 × 10 matrix holding all 10 variances and 45 different covariances.
 
-The covariance matrix is a matrix like any other from the [matrices note](/posts/matrices/), and its eigenvectors have a direct meaning. As the [eigenvectors note](/posts/eigenvectors-and-eigenvalues/) showed, a symmetric matrix has perpendicular eigenvectors. For a covariance matrix, they point along the main directions of spread in the data, and each eigenvalue is the variance along its eigenvector. Here the eigenvalues are about 118 and 31. The first eigenvector points along the tilt of the cloud, where the data varies most, and the second one points across it.
+The covariance matrix is a [matrix](/posts/matrices/) like any other, and its eigenvectors have a direct meaning. A symmetric matrix has [perpendicular eigenvectors](/posts/eigenvectors-and-eigenvalues/). For a covariance matrix, they point along the main directions of spread in the data, and each eigenvalue is the variance along its eigenvector. Here the eigenvalues are about 118 and 31. The first eigenvector points along the tilt of the cloud, where the data varies most, and the second one points across it.
 
 ![The height and weight scatter with a tilted ellipse around most of the points. A long red arrow from the centre points up and to the right along the ellipse, and a shorter yellow arrow points perpendicular to it](./figures/covariance-ellipse.svg "The eigenvectors of the covariance matrix point along the longest and shortest directions of the cloud. Their eigenvalues are the variances in those directions.")
 

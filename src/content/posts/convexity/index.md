@@ -14,7 +14,7 @@ The [previous note](/posts/optimization-problems/) found that the sum of squared
 
 ## The second derivative
 
-The derivative of a function is its slope. The second derivative, written $f''(x)$, is the derivative of the derivative, so it says how fast the slope itself changes as you move to the right. The [derivatives note](/posts/derivatives/) mentioned it briefly, and it deserves a closer look here.
+The derivative of a function is its slope. The second derivative, written $f''(x)$, is the derivative of the derivative, so it says how fast the slope itself changes as you move to the right. It was [mentioned briefly](/posts/derivatives/) earlier, and it deserves a closer look here.
 
 Take $f(x) = x^2$. Its slope is $f'(x) = 2x$, which is $-2$ at $x = -1$, $0$ at $x = 0$ and $2$ at $x = 1$. The slope keeps increasing, and its derivative is $f''(x) = 2$. For $-x^2$ it is the other way round, the slope goes from $2$ to $0$ to $-2$, and $f''(x) = -2$. For a straight line, the slope never changes, and $f'' = 0$.
 
@@ -58,7 +58,7 @@ The reason convexity guarantees a global minimum follows from this. If $f'' \ge 
 
 ## Second partial derivatives
 
-Most objective functions have several variables, and the [gradient note](/posts/partial-derivatives-and-the-gradient/) handled the first derivatives of such functions with partial derivatives. The second derivatives work the same way. Take a partial derivative, and then take a partial derivative of that.
+Most objective functions have several variables, and the first derivatives of such functions are the [partial derivatives](/posts/partial-derivatives-and-the-gradient/). The second derivatives work the same way. Take a partial derivative, and then take a partial derivative of that.
 
 For the bowl $f(x, y) = x^2 + 3y^2$ from the gradient note, the partial derivatives were $\frac{\partial f}{\partial x} = 2x$ and $\frac{\partial f}{\partial y} = 6y$. Differentiating each again with respect to the same variable gives
 

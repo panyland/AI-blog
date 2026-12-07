@@ -38,7 +38,7 @@ $$
 
 Each factor is the derivative of one simple step, called a local derivative. The loss $(a - y)^2$ has the derivative $2(a - y)$ with respect to $a$. Differentiating $1/(1 + e^{-z})$ shows that the sigmoid has the derivative $\sigma(z)\big(1 - \sigma(z)\big) = a(1 - a)$, and $z = wx + b$ has the derivative $x$ with respect to $w$ and 1 with respect to $b$.
 
-As in the [chain rule note](/posts/the-chain-rule/), the local derivatives depend on the values, so the forward pass comes first. Take $x = 1.5$, $w = 0.8$, $b = -0.2$ and the target $y = 1$:
+As with the [chain rule](/posts/the-chain-rule/) itself, the local derivatives depend on the values, so the forward pass comes first. Take $x = 1.5$, $w = 0.8$, $b = -0.2$ and the target $y = 1$:
 
 | Step | Value | Local derivative |
 | --- | ---: | ---: |
@@ -63,7 +63,7 @@ Simply put, each node only needs two things, the gradient arriving from the node
 
 ## Branches add up
 
-In a network, a neuron's output usually goes to several neurons in the next layer, so it reaches the loss along several paths. If a hidden value $h$ feeds two outputs $\hat{y}_1$ and $\hat{y}_2$, a small change in $h$ changes the loss through each path, and the [gradient note](/posts/partial-derivatives-and-the-gradient/) showed that small changes like these simply add up. So the gradients from the paths are summed:
+In a network, a neuron's output usually goes to several neurons in the next layer, so it reaches the loss along several paths. If a hidden value $h$ feeds two outputs $\hat{y}_1$ and $\hat{y}_2$, a small change in $h$ changes the loss through each path, and small changes like these [simply add up](/posts/partial-derivatives-and-the-gradient/). So the gradients from the paths are summed:
 
 $$
 \frac{\partial L}{\partial h} = \frac{\partial L}{\partial \hat{y}_1} \cdot \frac{\partial \hat{y}_1}{\partial h} + \frac{\partial L}{\partial \hat{y}_2} \cdot \frac{\partial \hat{y}_2}{\partial h}

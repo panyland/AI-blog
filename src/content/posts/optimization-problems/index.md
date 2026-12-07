@@ -60,7 +60,7 @@ $$
 \hat p = \arg\min_p \big(-7 \ln p - 3 \ln(1 - p)\big)
 $$
 
-At $\hat p = 0.7$ its value is $6.11$, and every other $p$ gives more. The [entropy note](/posts/entropy/) showed that this negative log-likelihood, divided by the number of images, is the cross-entropy (in natural log units rather than bits) between the data and the guess. So maximum likelihood is also a cross-entropy minimisation, and least squares, as the negative log-likelihood under normal noise, is one too. All of them are the same kind of problem, find the $\theta$ that makes a loss as small as possible.
+At $\hat p = 0.7$ its value is $6.11$, and every other $p$ gives more. This negative log-likelihood, divided by the number of images, is the [cross-entropy](/posts/entropy/) (in natural log units rather than bits) between the data and the guess. So maximum likelihood is also a cross-entropy minimisation, and least squares, as the negative log-likelihood under normal noise, is one too. All of them are the same kind of problem, find the $\theta$ that makes a loss as small as possible.
 
 ## Local and global minima
 
@@ -70,7 +70,7 @@ Take $f(\theta) = \theta^4 - 4\theta^2 + \theta$. It has two valleys. The one on
 
 ![The curve f(θ) = θ⁴ − 4θ² + θ with two valleys and a hill between them. A dot at the bottom of the deep left valley is labelled global minimum, a dot at the top of the hill local maximum, and a dot at the bottom of the shallower right valley local minimum. A short dashed horizontal line at each dot shows that the curve is flat there](./figures/local-global.svg "The curve is flat at all three points, but only one of them is the global minimum.")
 
-At all three points the curve is flat, so its derivative is zero. As the [derivatives note](/posts/derivatives/) showed, a zero derivative only says that the curve is flat. It can be a minimum, a maximum, or neither, and here it is two minima and one maximum. Solving $f'(\theta) = 0$ gives the candidates, and to find the global minimum, you compare their values.
+At all three points the curve is flat, so its derivative is zero. A zero derivative [only says](/posts/derivatives/) that the curve is flat. It can be a minimum, a maximum, or neither, and here it is two minima and one maximum. Solving $f'(\theta) = 0$ gives the candidates, and to find the global minimum, you compare their values.
 
 The two earlier problems were kinder. The sum of squared misses and the negative log-likelihood each had exactly one flat point, and it was the global minimum. That made them easy, but most functions don't behave that way.
 

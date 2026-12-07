@@ -8,7 +8,7 @@ stage: classical-ml
 draft: false
 ---
 
-k-means clustering splits data into $k$ groups, called clusters, so that the points in each group are close to its centre. It is the first method on this blog without labels. Every earlier note had a target to predict, a price, a class or a digit. The [what is machine learning note](/posts/what-is-machine-learning/) called the other kind of task unsupervised learning, where there is no target at all and the job is to find structure in the inputs alone. Clustering looks for groups of similar examples that nobody has named.
+k-means clustering splits data into $k$ groups, called clusters, so that the points in each group are close to its centre. It is the first method on this blog without labels. Every earlier note had a target to predict, a price, a class or a digit. The other kind of task is [unsupervised learning](/posts/what-is-machine-learning/), where there is no target at all and the job is to find structure in the inputs alone. Clustering looks for groups of similar examples that nobody has named.
 
 ## Customer segments
 
@@ -65,7 +65,7 @@ Real data rarely has such a clear elbow. Without labels, there is no test set to
 
 ## Limits
 
-k-means assigns each point to its nearest centre, so the boundaries between clusters are always straight, and the clusters come out roughly round and of similar spread. Long, curved or nested groups, like the ring in the [support vector machines note](/posts/support-vector-machines/), get cut into pieces. The clusters depend on the scaling, as in kNN, so a different choice of units gives different segments. More generally, the clusters are only as good as the features someone chose to describe the customers with, since k-means only sees distances between them. And since each centre is a mean, a few extreme customers can pull a centre away from the bulk of its group.
+k-means assigns each point to its nearest centre, so the boundaries between clusters are always straight, and the clusters come out roughly round and of similar spread. Long, curved or nested groups, like the [ring](/posts/support-vector-machines/) from earlier, get cut into pieces. The clusters depend on the scaling, as in kNN, so a different choice of units gives different segments. More generally, the clusters are only as good as the features someone chose to describe the customers with, since k-means only sees distances between them. And since each centre is a mean, a few extreme customers can pull a centre away from the bulk of its group.
 
 ## Summary
 

@@ -196,7 +196,7 @@ A [large language model](/posts/large-language-models/) fits this picture. Its s
 
 A reward doesn't have to score every token. It can score the whole answer at the end, for example whether a solution to a maths problem is correct, and the policy gradient pushes up all the tokens of the answers that scored well. Credit assignment, exploration and baselines then work exactly as on the grid, only with a vocabulary instead of four moves and a transformer with billions of weights as the policy network.
 
-The reward can also come from people. Annotators compare two answers to the same prompt, a second network, the reward model, learns to predict which one they prefer, and its score becomes the reward. This is the step that turns a [base model](/posts/large-language-models/#a-base-model-continues-text), which only continues text, into an assistant that answers.
+The reward can also come from people. Annotators compare two answers to the same prompt, a second network, the reward model, learns to predict which one they prefer, and its score becomes the reward. This is the step that turns a [base model](/posts/large-language-models/#a-base-model-continues-text), which only continues text, into an assistant that answers, and [instruction tuning](/posts/instruction-tuning/) goes through it step by step.
 
 ## Summary
 

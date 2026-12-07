@@ -42,7 +42,7 @@ No labels are needed. The input is its own target, so an autoencoder can learn f
 
 The two are closely related. An autoencoder with linear layers only, no activations, trained with squared error, ends up describing the data with the same $k$-dimensional subspace as PCA. Its $k$ directions may be tilted or stretched versions of the principal components, but they span the same flat space.
 
-The activations are what make the difference. The [PCA note](/posts/principal-component-analysis/) listed as a limit that PCA only finds straight directions, so data along a curve needs as many components as the curve bends through. With ReLU layers in the encoder and decoder, the autoencoder can bend its description to follow the data. Simply put, an autoencoder is a nonlinear PCA. It still squeezes the data into a few numbers, but the surface it keeps no longer has to be flat.
+The activations are what make the difference. One limit of [PCA](/posts/principal-component-analysis/) was that it only finds straight directions, so data along a curve needs as many components as the curve bends through. With ReLU layers in the encoder and decoder, the autoencoder can bend its description to follow the data. Simply put, an autoencoder is a nonlinear PCA. It still squeezes the data into a few numbers, but the surface it keeps no longer has to be flat.
 
 The blob images show why this matters. Sliding a blob one pixel to the right changes a whole edge of dark pixels at once, and the average of two blob images is two faint blobs, not one blob in between. So the images of all positions lie on a curved surface inside the 256 dimensions, not on a flat one. PCA needs many components to follow it, while a nonlinear encoder can, in principle, describe the position with a single number.
 
@@ -100,7 +100,7 @@ where $\odot$ means multiplying coordinate by coordinate. The result has exactly
 
 The randomness alone isn't enough. The encoder could make every $\sigma$ tiny, so the clouds shrink back to points, or push the means far apart, so the clouds never overlap. The second change stops this. A second term in the loss pulls each image's cloud towards a standard normal in every coordinate, written $\mathcal{N}(0, I)$, two independent standard normal numbers in the 2D case.
 
-The pull is measured with the [KL divergence](/posts/entropy/), the extra cost of expecting one distribution while the data follows another. The [entropy note](/posts/entropy/) computed it for discrete distributions, and the same definition works for densities. For a normal with mean $\mu$ and variance $\sigma^2$, written $\mathcal{N}(\mu, \sigma^2)$, against a standard normal, it has a short formula, with the natural logarithm:
+The pull is measured with the [KL divergence](/posts/entropy/), the extra cost of expecting one distribution while the data follows another. It was [computed earlier](/posts/entropy/) for discrete distributions, and the same definition works for densities. For a normal with mean $\mu$ and variance $\sigma^2$, written $\mathcal{N}(\mu, \sigma^2)$, against a standard normal, it has a short formula, with the natural logarithm:
 
 $$
 D_{\mathrm{KL}}\big(\mathcal{N}(\mu, \sigma^2) \,\|\, \mathcal{N}(0, 1)\big) = \tfrac{1}{2} \left( \mu^2 + \sigma^2 - 1 - \ln \sigma^2 \right)
@@ -169,7 +169,7 @@ In the generator step, [backpropagation](/posts/backpropagation/) passes the gra
 
 If training goes well, the generated images become so close to the real ones that the discriminator can do no better than guessing, $D = 0.5$ for every image. GANs make much sharper images than VAEs, because a blurry image is exactly what a discriminator learns to spot, so nothing rewards averaging.
 
-The training is the weak point. There is no single loss that goes steadily down, only two networks chasing each other, and the balance is fragile. If the discriminator gets too good too early, its sigmoid saturates on every generated image and the generator gets almost no gradient. And the generator can fall into mode collapse, making only a few kinds of images that reliably fool the discriminator, for example only large circles, and never squares. Many tricks were found to keep the two in balance, and by the late 2010s GANs made convincing photos of faces, but the [diffusion models note](/posts/diffusion-models/) shows the approach that has largely replaced them.
+The training is the weak point. There is no single loss that goes steadily down, only two networks chasing each other, and the balance is fragile. If the discriminator gets too good too early, its sigmoid saturates on every generated image and the generator gets almost no gradient. And the generator can fall into mode collapse, making only a few kinds of images that reliably fool the discriminator, for example only large circles, and never squares. Many tricks were found to keep the two in balance, and by the late 2010s GANs made convincing photos of faces, but [diffusion models](/posts/diffusion-models/) have largely replaced them.
 
 ## Summary
 

@@ -8,9 +8,9 @@ stage: classical-ml
 draft: false
 ---
 
-Evaluating a model means measuring how well it does on new data, with a number that fits the task. The [previous note](/posts/regularization/) chose $\lambda$ by comparing errors on a validation set, and the [overfitting note](/posts/overfitting-and-generalization/) settled which data to measure on. This note is about which number to compare, and how to keep the measurement honest.
+Evaluating a model means measuring how well it does on new data, with a number that fits the task. The [previous note](/posts/regularization/) chose $\lambda$ by comparing errors on a validation set, and it was [settled earlier](/posts/overfitting-and-generalization/) which data to measure on. This note is about which number to compare, and how to keep the measurement honest.
 
-The [what is machine learning note](/posts/what-is-machine-learning/) split tasks into two kinds. In regression, the target is a number, like a house price. In classification, it is a category, like spam or not spam. The [linear models note](/posts/linear-models/) had one of each, linear regression for prices and logistic regression for spam. The two kinds of task need different metrics, because "how far off" means something different for a number than for a category.
+Tasks come in [two kinds](/posts/what-is-machine-learning/). In regression, the target is a number, like a house price. In classification, it is a category, like spam or not spam. The [linear models](/posts/linear-models/) had one of each, linear regression for prices and logistic regression for spam. The two kinds of task need different metrics, because "how far off" means something different for a number than for a category.
 
 ## Regression metrics
 

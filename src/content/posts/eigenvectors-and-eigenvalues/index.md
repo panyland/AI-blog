@@ -8,7 +8,7 @@ stage: foundations
 draft: false
 ---
 
-An eigenvector of a matrix is a direction that the matrix doesn't turn. As the [linear transformations note](/posts/linear-transformations/) showed, a matrix moves vectors around, and most vectors end up pointing in a new direction. But some special vectors stay on their own line, and the matrix only stretches, shrinks or flips them. Those are the eigenvectors, and the number they get multiplied by is the eigenvalue. ("Eigen" is German for "own", as in the matrix's own directions.)
+An eigenvector of a matrix is a direction that the matrix doesn't turn. A matrix [moves vectors around](/posts/linear-transformations/), and most vectors end up pointing in a new direction. But some special vectors stay on their own line, and the matrix only stretches, shrinks or flips them. Those are the eigenvectors, and the number they get multiplied by is the eigenvalue. ("Eigen" is German for "own", as in the matrix's own directions.)
 
 In symbols, a non-zero vector $\mathbf{v}$ is an eigenvector of $A$, with eigenvalue $\lambda$ (the Greek letter lambda), when
 
@@ -35,7 +35,7 @@ It moves $(1, 0)$ to $(2, 1)$, which points in a new direction. But $(1, 1)$ goe
 
 ## The examples we already know
 
-The transformations from the [linear transformations note](/posts/linear-transformations/) show the different things that can happen. In each case, the eigenvectors can be found just by thinking about what the transformation does.
+The [transformations](/posts/linear-transformations/) from earlier show the different things that can happen. In each case, the eigenvectors can be found just by thinking about what the transformation does.
 
 - **Scaling** with a diagonal matrix stretches the $x$ axis by $a$ and the $y$ axis by $b$. The axes don't turn, so $(1, 0)$ and $(0, 1)$ are eigenvectors, with eigenvalues $a$ and $b$.
 - **Reflection** across the line $y = x$ leaves the vectors on that line alone, so $(1, 1)$ has eigenvalue 1. The vectors perpendicular to the line, like $(1, -1)$, flip to point the opposite way and stay on their line, so they have eigenvalue $-1$.
@@ -53,7 +53,7 @@ The transformations from the [linear transformations note](/posts/linear-transfo
 <figcaption>Eigenvector lines are highlighted. Blue arrows stay on their line after the transformation, red ones are turned.</figcaption>
 </figure>
 
-The projection connects to the [Ax = b note](/posts/solving-ax-b/). An eigenvalue of 0 means some non-zero vector is squashed to zero, so the matrix squashes the plane, its determinant is 0, and it can't be undone. A rotation shows that eigenvectors aren't guaranteed. With ordinary real numbers there are none, and the only way to get eigenvalues for it is with complex numbers, which aren't needed here.
+The projection connects to [matrices that can't be undone](/posts/solving-ax-b/). An eigenvalue of 0 means some non-zero vector is squashed to zero, so the matrix squashes the plane, its determinant is 0, and it can't be undone. A rotation shows that eigenvectors aren't guaranteed. With ordinary real numbers there are none, and the only way to get eigenvalues for it is with complex numbers, which aren't needed here.
 
 ## A matrix in its own directions
 
@@ -100,7 +100,7 @@ The size of the eigenvalues tells the rest of the story. An eigenvalue above 1 m
 
 ## Finding eigenvalues
 
-The equation $A\mathbf{v} = \lambda \mathbf{v}$ can be rewritten as $(A - \lambda I)\mathbf{v} = \mathbf{0}$. A non-zero $\mathbf{v}$ goes to zero, so the matrix $A - \lambda I$ must squash the plane, and by the [Ax = b note](/posts/solving-ax-b/) that means its determinant is zero:
+The equation $A\mathbf{v} = \lambda \mathbf{v}$ can be rewritten as $(A - \lambda I)\mathbf{v} = \mathbf{0}$. A non-zero $\mathbf{v}$ goes to zero, so the matrix $A - \lambda I$ must squash the plane, which means [its determinant is zero](/posts/solving-ax-b/):
 
 $$
 \det(A - \lambda I) = 0

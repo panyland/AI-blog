@@ -27,7 +27,7 @@ $$
 \frac{d}{dx} f(g(x)) = f'(g(x)) \cdot g'(x)
 $$
 
-In words, the derivative of the outer function, taken at the inner function's value, times the derivative of the inner function. With the $\frac{dy}{dx}$ notation from the [derivatives note](/posts/derivatives/), the rule looks almost too simple:
+In words, the derivative of the outer function, taken at the inner function's value, times the derivative of the inner function. With the $\frac{dy}{dx}$ [notation](/posts/derivatives/), the rule looks almost too simple:
 
 $$
 \frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
@@ -37,9 +37,9 @@ It reads as if the $du$ cancels like in a fraction. That is not a proof, since $
 
 ## Why the rates multiply
 
-The [derivatives note](/posts/derivatives/) ended with the idea of zooming in. Close enough to a point, a smooth function looks like a straight line, and its derivative is the slope of that line. So near $x$, $g$ acts like "multiply a small step by $g'(x)$", and near $u = g(x)$, $f$ acts like "multiply a small step by $f'(u)$". Doing one after the other multiplies the step by both slopes, which is exactly what the figure shows.
+The derivative came with the idea of [zooming in](/posts/derivatives/). Close enough to a point, a smooth function looks like a straight line, and its derivative is the slope of that line. So near $x$, $g$ acts like "multiply a small step by $g'(x)$", and near $u = g(x)$, $f$ acts like "multiply a small step by $f'(u)$". Doing one after the other multiplies the step by both slopes, which is exactly what the figure shows.
 
-This is the same idea as the matrix product in the [linear transformations note](/posts/linear-transformations/), where applying $B$ and then $A$ was the single transformation $AB$. Here each "matrix" is just one number, a slope, and applying one slope after another multiplies them.
+This is the same idea as the [matrix product](/posts/linear-transformations/), where applying $B$ and then $A$ was the single transformation $AB$. Here each "matrix" is just one number, a slope, and applying one slope after another multiplies them.
 
 ## Examples
 

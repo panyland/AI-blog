@@ -8,7 +8,7 @@ stage: optimization
 draft: false
 ---
 
-Constrained optimization looks for the minimum of a function when the parameters aren't free to take any value, but have to satisfy a condition. The [optimization problems note](/posts/optimization-problems/) let $\theta$ go anywhere. Often it can't. Probabilities must add up to 1, and a direction must be a vector of length 1. The condition is called a constraint, and the problem is written as
+Constrained optimization looks for the minimum of a function when the parameters aren't free to take any value, but have to satisfy a condition. The [optimization problems](/posts/optimization-problems/) so far let $\theta$ go anywhere. Often it can't. Probabilities must add up to 1, and a direction must be a vector of length 1. The condition is called a constraint, and the problem is written as
 
 $$
 \min_\theta f(\theta) \quad \text{subject to} \quad g(\theta) = 0
@@ -59,7 +59,7 @@ Setting its partial derivatives with respect to the parameters to zero gives $\n
 
 ## Shares that add up to 1
 
-[Maximum likelihood](/posts/maximum-likelihood-estimation/) for a yes/no value had one parameter $p$, with $1 - p$ for the other outcome, so the constraint was built in. With more outcomes, it has to be added. Take 100 images from four sources, the phone, AI, scanner and screenshot from the [entropy note](/posts/entropy/), with counts 52, 23, 15 and 10. The log-likelihood is $\sum_i k_i \ln p_i$, and the shares must add up to 1. The Lagrangian is
+[Maximum likelihood](/posts/maximum-likelihood-estimation/) for a yes/no value had one parameter $p$, with $1 - p$ for the other outcome, so the constraint was built in. With more outcomes, it has to be added. Take 100 images from four sources, the [phone, AI, scanner and screenshot](/posts/entropy/) from earlier, with counts 52, 23, 15 and 10. The log-likelihood is $\sum_i k_i \ln p_i$, and the shares must add up to 1. The Lagrangian is
 
 $$
 L = \sum_i k_i \ln p_i - \lambda \Big( \sum_i p_i - 1 \Big)
@@ -73,7 +73,7 @@ The multiplier also says how much the constraint costs. If the constraint is loo
 
 ## The direction of largest variance
 
-The [covariance note](/posts/covariance-and-correlation/) said that the eigenvectors of the covariance matrix point along the directions where the data spreads most and least. Lagrange multipliers show why.
+The eigenvectors of the [covariance matrix](/posts/covariance-and-correlation/) point along the directions where the data spreads most and least. Lagrange multipliers show why.
 
 Take a direction $\mathbf{u} = (a, b)$ and project every data point onto it. For height $X$ and weight $Y$, the projection is $aX + bY$, and its variance is $a^2 \operatorname{Var}(X) + 2ab \operatorname{Cov}(X, Y) + b^2 \operatorname{Var}(Y)$, which is $\mathbf{u} \cdot \Sigma \mathbf{u}$ with the covariance matrix $\Sigma$. The direction of largest spread maximises this. Without a constraint, making $\mathbf{u}$ longer makes the variance as large as you like, so $\mathbf{u}$ must have length 1, $g(\mathbf{u}) = \mathbf{u} \cdot \mathbf{u} - 1 = 0$.
 

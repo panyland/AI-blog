@@ -16,7 +16,7 @@ kNN, trees and ensembles got curved boundaries by giving up the straight line. T
 
 The running example is a dataset of 569 breast tumours, labelled benign or malignant. Two measurements of the cell nuclei in a microscope image already separate the classes well, the worst radius (the average size of the three largest nuclei) and the worst concave points (how many dents their outlines have). Malignant tumours tend to have larger nuclei with more irregular outlines. 400 tumours are used for training, 149 of them malignant, and 169 for testing.
 
-The boundary is a line where the linear score from the [linear models note](/posts/linear-models/) is zero:
+The boundary is a line where the [linear score](/posts/linear-models/) is zero:
 
 $$
 \mathbf{w} \cdot \mathbf{x} + b = 0
@@ -34,7 +34,7 @@ $$
 \min_{\mathbf{w}, b} \ \tfrac{1}{2} \|\mathbf{w}\|^2 \quad \text{subject to} \quad y_i (\mathbf{w} \cdot \mathbf{x}_i + b) \ge 1 \ \text{for every } i
 $$
 
-This is a problem from the [constrained optimization note](/posts/constrained-optimization/), with one inequality constraint per training point. That note showed that an inequality constraint is either active, with the point right on the boundary, or inactive, with its Lagrange multiplier equal to zero. Here, the active constraints belong to the points on the edges of the street. These are the support vectors. Every other point has a multiplier of zero and doesn't affect the solution at all, so it could move or be deleted without changing the boundary.
+This is a [constrained optimization](/posts/constrained-optimization/) problem, with one inequality constraint per training point. That note showed that an inequality constraint is either active, with the point right on the boundary, or inactive, with its Lagrange multiplier equal to zero. Here, the active constraints belong to the points on the edges of the street. These are the support vectors. Every other point has a multiplier of zero and doesn't affect the solution at all, so it could move or be deleted without changing the boundary.
 
 Since the margin is a distance, the features are standardized first, as in [k-nearest neighbors](/posts/k-nearest-neighbors/). Otherwise the radius, which runs from 8 to 36, would dominate the concave points, which run from 0 to 0.29.
 
@@ -69,7 +69,7 @@ Some classes can't be separated by any line. In the left panel below, one class 
 
 ![Left: 60 blue points in a disc at the centre and 60 red points in a ring around them, with a dashed circle between the two classes. Right: the same points lifted into 3D with the height x₁² + x₂², the blue points low near the bottom of a bowl and the red points higher up its sides, with a flat yellow plane between them](./figures/kernel-lift.svg "Adding the feature x₁² + x₂² lifts the points onto a bowl, and the circle in 2D becomes a flat plane in 3D.")
 
-Adding the feature $x_1^2 + x_2^2$, the squared distance from the centre, lifts every point onto a bowl. The inner class stays low and the ring ends up higher, so a flat plane separates them. A linear boundary in the lifted space is a circle back in the original one. This is the hand-made feature from the [linear models note](/posts/linear-models/), a square that bends a straight boundary.
+Adding the feature $x_1^2 + x_2^2$, the squared distance from the centre, lifts every point onto a bowl. The inner class stays low and the ring ends up higher, so a flat plane separates them. A linear boundary in the lifted space is a circle back in the original one. This is the [hand-made feature](/posts/linear-models/) of linear models again, a square that bends a straight boundary.
 
 This trick works with any classifier, but SVMs make it cheap. The derivation is longer than this note, but the solution of the SVM can be written using only dot products between training points, $\mathbf{x}_i \cdot \mathbf{x}_j$, never the points themselves. A kernel is a function that gives the dot product in some lifted space directly from the original points, without ever building the lifted features. The most common one, the RBF kernel,
 

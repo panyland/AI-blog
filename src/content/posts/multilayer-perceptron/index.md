@@ -12,9 +12,9 @@ Deep learning is machine learning with models built from many layers, where each
 
 ## Why deep learning
 
-The [previous note](/posts/principal-component-analysis/) ended the classical stage with PCA, which builds new features from the data, but only straight mixes of the old ones and without looking at the labels. Every other classical model worked on features that someone chose. For the 8×8 digits in the [k-nearest neighbors note](/posts/k-nearest-neighbors/), the raw pixels were good enough, and kNN read 98.3 % of the test images correctly. But a colour photo of 1000×1000 pixels is 3 million numbers, and raw pixels say very little about what the photo shows. The same cat, moved ten pixels to the left, has dark pixels in different places, so its vector is far from the original one.
+The [previous note](/posts/principal-component-analysis/) ended the classical stage with PCA, which builds new features from the data, but only straight mixes of the old ones and without looking at the labels. Every other classical model worked on features that someone chose. For the [8×8 digits](/posts/k-nearest-neighbors/) seen earlier, the raw pixels were good enough, and kNN read 98.3 % of the test images correctly. But a colour photo of 1000×1000 pixels is 3 million numbers, and raw pixels say very little about what the photo shows. The same cat, moved ten pixels to the left, has dark pixels in different places, so its vector is far from the original one.
 
-The classical answer was feature engineering. Experts designed features by hand, such as edge detectors and texture measures for images, or word counts for text, and fed those to a linear model, an [SVM](/posts/support-vector-machines/) or a [forest](/posts/random-forests-and-boosting/). This took years of work in each field, and the model could never be better than its features. The [linear models note](/posts/linear-models/) ran into the same wall on a small scale, where new features could bend the boundary, but they had to be chosen by hand.
+The classical answer was feature engineering. Experts designed features by hand, such as edge detectors and texture measures for images, or word counts for text, and fed those to a linear model, an [SVM](/posts/support-vector-machines/) or a [forest](/posts/random-forests-and-boosting/). This took years of work in each field, and the model could never be better than its features. [Linear models](/posts/linear-models/) ran into the same wall on a small scale, where new features could bend the boundary, but they had to be chosen by hand.
 
 Deep learning learns the features too. The model is a stack of layers, and each layer computes new features from the previous layer's output. In a network trained on photos, the first layers end up responding to edges and colour blobs, the middle layers to textures and parts like eyes or wheels, and the last layers to whole objects. Nobody tells the network to do this. It happens because these features help to lower the loss. This is called representation learning, and "deep" simply refers to the number of layers.
 
@@ -81,7 +81,7 @@ $$
 W^{(2)}\big(W^{(1)}\mathbf{x} + \mathbf{b}^{(1)}\big) + \mathbf{b}^{(2)} = \big(W^{(2)}W^{(1)}\big)\mathbf{x} + \big(W^{(2)}\mathbf{b}^{(1)} + \mathbf{b}^{(2)}\big)
 $$
 
-which is again one matrix times $\mathbf{x}$ plus one vector. As the [linear transformations note](/posts/linear-transformations/) showed, a chain of linear maps is a single linear map, the product of their matrices. A hundred layers without activations can do no more than one. The activation between the layers is what lets the network bend.
+which is again one matrix times $\mathbf{x}$ plus one vector. A chain of linear maps is a [single linear map](/posts/linear-transformations/), the product of their matrices. A hundred layers without activations can do no more than one. The activation between the layers is what lets the network bend.
 
 ## Stacking layers
 
@@ -103,7 +103,7 @@ Each circle in the diagram is the neuron from the beginning of this note, with i
 
 ## The output layer and the loss
 
-The output layer and the loss come straight from the [linear models note](/posts/linear-models/), as the last layer of the network:
+The output layer and the loss come straight from [linear models](/posts/linear-models/), as the last layer of the network:
 
 | task | output layer | loss |
 | :--- | :--- | :--- |

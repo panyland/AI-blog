@@ -80,7 +80,7 @@ $$
 \nabla_{\mathbf{w}} L = \frac{1}{n} \sum_{i=1}^{n} (p_i - y_i) \, \mathbf{x}_i
 $$
 
-the error times the input, averaged over the data. This is the same form as the gradient of least squares in the [SGD note](/posts/stochastic-gradient-descent/). Each email pushes the weights in the direction of its own features, harder the more wrong the prediction is. The cross-entropy of logistic regression is also [convex](/posts/convexity/), so gradient descent can't get stuck in a wrong valley, and it always finds the best weights.
+the error times the input, averaged over the data. This is the same form as the [gradient of least squares](/posts/stochastic-gradient-descent/). Each email pushes the weights in the direction of its own features, harder the more wrong the prediction is. The cross-entropy of logistic regression is also [convex](/posts/convexity/), so gradient descent can't get stuck in a wrong valley, and it always finds the best weights.
 
 <figure>
 <div class="linear-maps single"><logistic-plot label="60 emails plotted by number of links and share of capital letters, red for spam and blue for normal. A black decision line starts in a wrong position and turns and moves as gradient descent runs, until it separates the mostly red upper right from the mostly blue lower left. The background is shaded red where the model predicts spam and blue where it predicts normal email, stronger farther from the line."></logistic-plot></div>

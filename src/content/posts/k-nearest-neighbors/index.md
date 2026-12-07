@@ -30,7 +30,7 @@ This simple rule works remarkably well. On the 400 test images, $k = 1$ reads 98
 
 ## No training step
 
-kNN doesn't fit any parameters. The models in the [linear models note](/posts/linear-models/) were trained by minimizing a loss, and after training the data could be thrown away, since the weights held everything the model had learned. kNN does the opposite. Its training step is just storing the data, and all the work happens at prediction time.
+kNN doesn't fit any parameters. The [linear models](/posts/linear-models/) were trained by minimizing a loss, and after training the data could be thrown away, since the weights held everything the model had learned. kNN does the opposite. Its training step is just storing the data, and all the work happens at prediction time.
 
 A model like this is called non-parametric, since there is no fixed set of parameters, and the model grows with the data. This is why kNN needs no assumed boundary shape. Wherever similar examples have the same label, kNN gets it right, however twisted the boundary is.
 
@@ -46,7 +46,7 @@ Here the features have a problem that the pixels didn't have. Pixels are all mea
 
 That is exactly what happens. The 5 nearest neighbours by raw numbers are all between 81 and 95 m², but they are 4.5 to 8.3 km from the centre. Their average price is 205 thousand euros, 60 thousand too low, because the model compared a central house with suburban ones.
 
-The fix is to standardize each feature before measuring distances, subtracting its mean and dividing by its standard deviation, here 37.6 m² for size and 3.1 km for distance. After that, one standard deviation of size counts as much as one of distance. The new 5 nearest neighbours are 71 to 101 m² and 0.7 to 2.9 km from the centre, and their average price is 244 thousand euros. The scaling is worked out on the training data only, as the [evaluating models note](/posts/evaluating-models/) warned.
+The fix is to standardize each feature before measuring distances, subtracting its mean and dividing by its standard deviation, here 37.6 m² for size and 3.1 km for distance. After that, one standard deviation of size counts as much as one of distance. The new 5 nearest neighbours are 71 to 101 m² and 0.7 to 2.9 km from the centre, and their average price is 244 thousand euros. The scaling is worked out on the training data only, as [warned earlier](/posts/evaluating-models/).
 ## Choosing k
 
 The only real choice in kNN is $k$, and it controls how flexible the model is. The animation uses size alone, so that the prediction can be drawn as a curve.

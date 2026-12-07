@@ -8,7 +8,7 @@ stage: classical-ml
 draft: false
 ---
 
-Machine learning is a way of building programs where the behaviour comes from examples instead of from rules a person writes. You show the program many inputs together with the right answers, and it adjusts itself until its own answers match. The [optimization notes](/posts/optimization-problems/) always started from a function to minimise that was simply given. In machine learning, that function comes from data. It measures how wrong the program's answers are on the examples, and minimising it is the learning. The foundations notes gave the language of vectors, functions and derivatives, the statistics notes a way to reason about noisy data, and this note puts all three together.
+Machine learning is a way of building programs where the behaviour comes from examples instead of from rules a person writes. You show the program many inputs together with the right answers, and it adjusts itself until its own answers match. The [optimization problems](/posts/optimization-problems/) so far always started from a function to minimise that was simply given. In machine learning, that function comes from data. It measures how wrong the program's answers are on the examples, and minimising it is the learning. The foundations notes gave the language of vectors, functions and derivatives, the statistics notes a way to reason about noisy data, and this note puts all three together.
 
 ## Programs written by hand
 
@@ -34,7 +34,7 @@ The examples are the data, a list of pairs $(\mathbf{x}, y)$. The input $\mathbf
 
 When the target is a number, like the price of a house or tomorrow's temperature, the task is called regression. When the target is a category, like 7 or not 7, cat or dog, the task is called classification. Both work the same way, and only the loss changes, as shown below. In unsupervised learning there is no target at all, and the task is to find structure in the inputs alone, such as groups of similar examples.
 
-The running example here is the data from the [SGD note](/posts/stochastic-gradient-descent/): 1,000 points scattered around the line $y = 1 + 0.5t$, with $t$ between $-1$ and $2$ and normal noise with standard deviation 0.5. Each input is a single number $t$, and each target is the $y$ that was measured with it. Seen this way, it is a regression problem, predicting $y$ from $t$.
+The running example here is the [data used for SGD](/posts/stochastic-gradient-descent/): 1,000 points scattered around the line $y = 1 + 0.5t$, with $t$ between $-1$ and $2$ and normal noise with standard deviation 0.5. Each input is a single number $t$, and each target is the $y$ that was measured with it. Seen this way, it is a regression problem, predicting $y$ from $t$.
 
 Besides the data, learning needs three things, a model, a loss and a way to train, and each one comes from an earlier stage.
 
@@ -54,7 +54,7 @@ $$
 L(c, m) = \frac{1}{n} \sum_{i=1}^{n} (c + m t_i - y_i)^2
 $$
 
-Squaring is not an arbitrary choice. The [maximum likelihood note](/posts/maximum-likelihood-estimation/) showed that if the noise around the line is normal, the line that makes the data most likely is the one with the smallest sum of squared misses. So minimising this loss is the same as finding the most likely line.
+Squaring is not an arbitrary choice. By [maximum likelihood](/posts/maximum-likelihood-estimation/), if the noise around the line is normal, the line that makes the data most likely is the one with the smallest sum of squared misses. So minimising this loss is the same as finding the most likely line.
 
 For classification, the model gives a probability for each class, and the loss is the [cross-entropy](/posts/entropy/), the average surprise of the model at the true labels. A model that gives the right class probability 0.9 is surprised a little, and one that gives it 0.01 is surprised a lot. Minimising the cross-entropy is again maximum likelihood. So the loss is not something made up for machine learning, since it comes straight from probability.
 

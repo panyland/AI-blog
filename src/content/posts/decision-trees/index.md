@@ -41,7 +41,7 @@ Training means trying every possible question and keeping the one with the lowes
 
 The curves show that the choice isn't arbitrary. For the root, the income curve never gets below 0.85 bits, while the debt curve dips to 0.70 at 40 %. On the low-debt side, the dip moves to the income axis at 35k, because there, income is what separates the defaults. The 7 splits of the depth-3 tree take 7 such searches.
 
-Entropy here is closely tied to the cross-entropy loss from the [linear models note](/posts/linear-models/). A leaf predicts the share of defaults among its training applicants as the probability of default, 9 of 10 for the leaf above. The average cross-entropy of that prediction over the applicants in the leaf is exactly the leaf's entropy. So a split that lowers the entropy lowers the tree's cross-entropy on the training data, the same loss that logistic regression minimizes.
+Entropy here is closely tied to the [cross-entropy loss](/posts/linear-models/) from earlier. A leaf predicts the share of defaults among its training applicants as the probability of default, 9 of 10 for the leaf above. The average cross-entropy of that prediction over the applicants in the leaf is exactly the leaf's entropy. So a split that lowers the entropy lowers the tree's cross-entropy on the training data, the same loss that logistic regression minimizes.
 
 The search is greedy. It picks the best split now and never goes back to change it, even if a different first split would have allowed a better tree later. Finding the truly best tree is far too slow, and the greedy tree is usually good enough.
 
@@ -49,7 +49,7 @@ The search is greedy. It picks the best split now and never goes back to change 
 
 For a number target, the same search uses squared error instead of entropy. A leaf predicts the average of its training examples, and the best split is the one that makes the total squared error of the two halves smallest.
 
-The 60 house sales from the [k-nearest neighbors note](/posts/k-nearest-neighbors/) are an example. Predicting their average price for every house leaves a large squared error. The best first question is "is the size below 115.5 m²?". The 31 smaller houses average 183 thousand euros and the 29 larger ones 352 thousand, and the squared error drops to 31 % of what it was. The best question about the distance to the centre would only bring it to 82 %. A regression tree's prediction is a step function, one flat value per leaf.
+The [60 house sales](/posts/k-nearest-neighbors/) from earlier are an example. Predicting their average price for every house leaves a large squared error. The best first question is "is the size below 115.5 m²?". The 31 smaller houses average 183 thousand euros and the 29 larger ones 352 thousand, and the squared error drops to 31 % of what it was. The best question about the distance to the centre would only bring it to 82 %. A regression tree's prediction is a step function, one flat value per leaf.
 
 ## How deep to grow
 

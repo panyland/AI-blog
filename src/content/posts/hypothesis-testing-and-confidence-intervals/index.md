@@ -12,13 +12,13 @@ An estimate on its own says too little. A cat share of 0.583 from 1,000 images i
 
 ## Confidence intervals
 
-Draw 1,000 images and find 583 cats, so $\hat p = 0.583$. The [law of large numbers note](/posts/sampling-and-the-law-of-large-numbers/) gave the standard error of a sample mean, here
+Draw 1,000 images and find 583 cats, so $\hat p = 0.583$. The [standard error](/posts/sampling-and-the-law-of-large-numbers/) of a sample mean is here
 
 $$
 \operatorname{SE} = \sqrt{\frac{\hat p (1 - \hat p)}{n}} = \sqrt{\frac{0.583 \times 0.417}{1000}} \approx 0.016
 $$
 
-The [central limit theorem note](/posts/central-limit-theorem/) added that $\hat p$ is approximately normal around the true $p$, so it lands within 2 standard errors of $p$ in about 95 % of samples. More exactly, the 95 % comes from 1.96 standard errors. Turned around, the true $p$ is within 1.96 standard errors of $\hat p$ in 95 % of samples, and that gives the 95 % confidence interval:
+By the [central limit theorem](/posts/central-limit-theorem/), $\hat p$ is also approximately normal around the true $p$, so it lands within 2 standard errors of $p$ in about 95 % of samples. More exactly, the 95 % comes from 1.96 standard errors. Turned around, the true $p$ is within 1.96 standard errors of $\hat p$ in 95 % of samples, and that gives the 95 % confidence interval:
 
 $$
 \hat p \pm 1.96 \cdot \operatorname{SE} = 0.583 \pm 0.031, \text{ from } 0.552 \text{ to } 0.614
@@ -30,7 +30,7 @@ The width shrinks as $1 / \sqrt{n}$, like the standard error. To pin $p$ down to
 
 ## What 95 % means
 
-The 95 % needs careful reading. The true $p$ is a fixed number, and a particular interval such as 0.552 to 0.614 either contains it or doesn't. What is random is the interval, since it comes from a random sample. So the 95 % describes the method, in the frequency sense from the [probability note](/posts/probability/): repeat the sampling many times, build an interval each time, and about 95 % of those intervals contain the true value.
+The 95 % needs careful reading. The true $p$ is a fixed number, and a particular interval such as 0.552 to 0.614 either contains it or doesn't. What is random is the interval, since it comes from a random sample. So the 95 % describes the method, in the [frequency sense](/posts/probability/) of probability: repeat the sampling many times, build an interval each time, and about 95 % of those intervals contain the true value.
 
 The animation does exactly that. Each row is a new sample of 100 images from a population with $p = 0.58$. The dot is the sample's cat share, and the line around it is its 95 % interval. Most intervals cross the dashed line at the true value, but now and then a sample comes out unusually high or low, and its interval misses.
 
@@ -65,7 +65,7 @@ That is below 0.05, so the claim is rejected. The data is hard to explain if the
 
 Step 3 is the only step that needs real work, and there are three ways to do it.
 
-**Exact counting.** The number of cats in 200 images is binomial, as in the [expectation and variance note](/posts/expectation-and-variance/). If $p = 0.5$, the probability of 117 or more cats, or 83 or fewer, can be added up exactly, and it gives a p-value of 0.019. This is always possible in principle, but for most statistics the exact distribution is hard to work out.
+**Exact counting.** The number of cats in 200 images is [binomial](/posts/expectation-and-variance/). If $p = 0.5$, the probability of 117 or more cats, or 83 or fewer, can be added up exactly, and it gives a p-value of 0.019. This is always possible in principle, but for most statistics the exact distribution is hard to work out.
 
 **An approximation from theory.** The central limit theorem gave the normal distribution above, and its p-value of 0.016 is close to the exact one. Most named tests work this way. Someone has worked out, once and for all, what distribution their statistic follows when the claim is true, at least approximately for large samples.
 
@@ -81,11 +81,11 @@ Statistics books list dozens of named tests. They can look like separate tools, 
 
 **The t-test** compares a mean with a claimed value, or the means of two groups. Its statistic is the same as above, the difference measured in standard errors. The only change is that the standard deviation is estimated from the sample, as $s$ from the law of large numbers note. This adds a little extra uncertainty, so the null distribution, called the t-distribution, has slightly heavier tails than the normal. For large samples the two are the same.
 
-**The chi-square test** checks whether two categorical variables are independent. The [covariance and correlation note](/posts/covariance-and-correlation/) had the full table of 1,000 images, 280 phone cats, 120 phone dogs, 300 AI cats and 300 AI dogs. If label and source were independent, each cell would hold its two marginal shares times 1,000, so 232 phone cats ($0.4 \times 0.58 \times 1000$), 168 phone dogs, 348 AI cats and 252 AI dogs. The statistic adds up how far each count is from this, as $(\text{observed} - \text{expected})^2 / \text{expected}$ summed over the four cells, which comes to 39.4. Its null distribution is called the chi-square distribution, and under it, 39.4 has a p-value of about 0.0000000003. Label and source are clearly dependent.
+**The chi-square test** checks whether two categorical variables are independent. The [full table of 1,000 images](/posts/covariance-and-correlation/) from earlier had 280 phone cats, 120 phone dogs, 300 AI cats and 300 AI dogs. If label and source were independent, each cell would hold its two marginal shares times 1,000, so 232 phone cats ($0.4 \times 0.58 \times 1000$), 168 phone dogs, 348 AI cats and 252 AI dogs. The statistic adds up how far each count is from this, as $(\text{observed} - \text{expected})^2 / \text{expected}$ summed over the four cells, which comes to 39.4. Its null distribution is called the chi-square distribution, and under it, 39.4 has a p-value of about 0.0000000003. Label and source are clearly dependent.
 
 **ANOVA** (analysis of variance) checks whether several groups have the same mean, for example the average response time of a website in three regions. Its statistic compares how far the group means are from each other with how much the values vary within each group. If the groups really have the same mean, the group means should differ only as much as the spread within the groups allows. The null distribution is called the F-distribution.
 
-**Regression coefficients** are tested the same way. The [least squares note](/posts/least-squares/) fitted the line $y = 0.9 + 0.9t$ to four points, and the previous note showed that this line is the maximum likelihood estimate. Is the slope really there, or could the true slope be 0? The statistic is the estimated slope divided by its standard error, $0.9 / 0.26 = 3.4$. With only four points, the null distribution is a t-distribution with very heavy tails, and the p-value comes out at 0.08. The line looks clear, but four points can't rule out chance at the 0.05 level.
+**Regression coefficients** are tested the same way. [Least squares](/posts/least-squares/) fitted the line $y = 0.9 + 0.9t$ to four points, and this line is also the [maximum likelihood estimate](/posts/maximum-likelihood-estimation/). Is the slope really there, or could the true slope be 0? The statistic is the estimated slope divided by its standard error, $0.9 / 0.26 = 3.4$. With only four points, the null distribution is a t-distribution with very heavy tails, and the p-value comes out at 0.08. The line looks clear, but four points can't rule out chance at the 0.05 level.
 
 | test | claim tested | statistic | null distribution |
 | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ The price is the other error, missing a real difference, a false negative. How o
 
 ## Misreadings and limits
 
-**A p-value is not the probability that the claim is true.** The p-value is $P(\text{data at least this extreme} \mid \text{claim})$, and the probability of the claim given the data is the other way round. The [Bayes' theorem note](/posts/bayes-theorem/) showed how different the two can be: an image without metadata had a 0.9 probability under "AI-generated", but was AI-generated with probability only 0.32. Turning a conditional probability around needs a prior, and a test doesn't use one. A p-value of 0.016 means the data would be surprising if the claim were true, not that the claim has a 1.6 % chance of being true.
+**A p-value is not the probability that the claim is true.** The p-value is $P(\text{data at least this extreme} \mid \text{claim})$, and the probability of the claim given the data is the other way round. [Bayes' theorem](/posts/bayes-theorem/) showed how different the two can be: an image without metadata had a 0.9 probability under "AI-generated", but was AI-generated with probability only 0.32. Turning a conditional probability around needs a prior, and a test doesn't use one. A p-value of 0.016 means the data would be surprising if the claim were true, not that the claim has a 1.6 % chance of being true.
 
 **Not rejecting is not proving.** The regression slope with a p-value of 0.08 was not rejected, but that doesn't show the slope is 0. Four points simply couldn't tell. The interval makes this visible, because it is very wide.
 

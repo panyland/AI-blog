@@ -8,7 +8,7 @@ stage: optimization
 draft: false
 ---
 
-Momentum and adaptive step sizes are two changes to gradient descent that help it through narrow valleys, and Adam combines both. The [gradient descent note](/posts/gradient-descent/) found that one step size has to serve every direction at once. The steepest direction sets the limit, and the flattest direction then crawls. Momentum fixes this by remembering past steps, and adaptive step sizes by giving every parameter its own step size.
+Momentum and adaptive step sizes are two changes to gradient descent that help it through narrow valleys, and Adam combines both. In [gradient descent](/posts/gradient-descent/), one step size has to serve every direction at once. The steepest direction sets the limit, and the flattest direction then crawls. Momentum fixes this by remembering past steps, and adaptive step sizes by giving every parameter its own step size.
 
 ## Narrow valleys
 

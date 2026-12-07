@@ -12,7 +12,7 @@ A function is a rule that takes an input and gives back exactly one output. The 
 
 The rule has to give one clear answer for every input, so the same input always gives the same output. Two different inputs can still share an output, as 2 and $-2$ both give 4. Some functions also only accept certain inputs. The square root, for example, only works for numbers that are 0 or larger.
 
-Functions are where calculus starts. The [least squares note](/posts/least-squares/) found its best line with geometry and mentioned that making the sum of squared misses as small as possible with calculus gives the same line. Calculus is the maths of how functions change, and the next notes build it up from here.
+Functions are where calculus starts. [Least squares](/posts/least-squares/) found its best line with geometry, and making the sum of squared misses as small as possible with calculus gives the same line. Calculus is the maths of how functions change, and the next notes build it up from here.
 
 A function of one number can be drawn as a graph. For every input $x$, mark the point $(x, f(x))$, and all these points together form a curve. To read the output for some input, go up from $x$ on the horizontal axis until you hit the curve, and read the height.
 
@@ -36,7 +36,7 @@ $$
 
 ## Vectors in, numbers or vectors out
 
-Inputs and outputs don't have to be single numbers. Many useful functions take a vector and return a number. The length $\|\mathbf{v}\|$ from the [vectors note](/posts/vectors/) is one, and so is the dot product $\mathbf{w} \cdot \mathbf{v}$ with a fixed vector $\mathbf{w}$, from the [dot product note](/posts/the-dot-product/). Both take a whole vector in and give back one number.
+Inputs and outputs don't have to be single numbers. Many useful functions take a vector and return a number. The [length](/posts/vectors/) $\|\mathbf{v}\|$ is one, and so is the [dot product](/posts/the-dot-product/) $\mathbf{w} \cdot \mathbf{v}$ with a fixed vector $\mathbf{w}$. Both take a whole vector in and give back one number.
 
 A function of two numbers can be drawn too, but its graph needs a third dimension. Take
 
@@ -52,16 +52,16 @@ A surface is hard to read on a flat page, so it is often drawn from above as a m
 
 With more than two inputs there is no picture left, but the idea stays the same. A function of $n$ numbers gives one value for every point of an $n$-dimensional space, and it can still be thought of as a landscape, with high and low places.
 
-Functions can also take a vector and return a vector. Every transformation in the [linear transformations note](/posts/linear-transformations/) was a function like that, with a vector in $\mathbb{R}^2$ going in and a vector in $\mathbb{R}^2$ coming out. The linear ones are a special, very well-behaved kind of function, the kind that keeps adding and scaling intact. The shift and the bend from the same note were functions too, just not linear ones.
+Functions can also take a vector and return a vector. Every [linear transformation](/posts/linear-transformations/) was a function like that, with a vector in $\mathbb{R}^2$ going in and a vector in $\mathbb{R}^2$ coming out. The linear ones are a special, very well-behaved kind of function, the kind that keeps adding and scaling intact. The shift and the bend from the same note were functions too, just not linear ones.
 
 To say which kind of input and output a function has, an arrow is often used. A function from $\mathbb{R}^n$ to $\mathbb{R}^m$, written $f: \mathbb{R}^n \to \mathbb{R}^m$, takes vectors with $n$ components and returns vectors with $m$ components. The length of a 3D vector is a function $\mathbb{R}^3 \to \mathbb{R}$, and a $3 \times 2$ matrix is a function $\mathbb{R}^2 \to \mathbb{R}^3$.
 
 ## One after another, and undoing
 
-Two functions can be applied one after the other, which is called composition. First apply $g$ to $x$, then apply $f$ to the result, and the combined function is written $f(g(x))$. As with the matrix product $AB$ in the [linear transformations note](/posts/linear-transformations/), it is read from the inside out, so $g$ acts first.
+Two functions can be applied one after the other, which is called composition. First apply $g$ to $x$, then apply $f$ to the result, and the combined function is written $f(g(x))$. As with the [matrix product](/posts/linear-transformations/) $AB$, it is read from the inside out, so $g$ acts first.
 
 The order matters here too. With $g(x) = x + 1$ and $f(x) = x^2$, adding first and squaring after turns 2 into $f(g(2)) = 3^2 = 9$. Squaring first and adding after turns it into $g(f(2)) = 4 + 1 = 5$.
 
-Some functions can also be undone. The inverse of $f$, written $f^{-1}$, takes each output back to the input it came from, so $f^{-1}(f(x)) = x$, just as $A^{-1}$ undid $A$ in the [Ax = b note](/posts/solving-ax-b/). The exponential and the logarithm are inverses of each other, which is why their graphs are mirror images across the line $y = x$, because swapping input and output swaps the two axes.
+Some functions can also be undone. The inverse of $f$, written $f^{-1}$, takes each output back to the input it came from, so $f^{-1}(f(x)) = x$, just as $A^{-1}$ [undid](/posts/solving-ax-b/) $A$. The exponential and the logarithm are inverses of each other, which is why their graphs are mirror images across the line $y = x$, because swapping input and output swaps the two axes.
 
 Not every function has an inverse, for the same reason a projection didn't. The function $x^2$ turns both 2 and $-2$ into 4, so given the output 4 there is no way to tell which input it came from. Simply put, a function can only be undone if no two inputs share an output.

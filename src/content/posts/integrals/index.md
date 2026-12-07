@@ -18,7 +18,7 @@ For simple shapes the area can be found directly. The line $f(x) = x$ from 0 to 
 
 ## Area from thin strips
 
-The trick is the same as in the [derivatives note](/posts/derivatives/), which is to approximate and then make the approximation better and better. Cut the area into thin vertical strips and treat each strip as a rectangle, as tall as the curve at its left edge. The area of a rectangle is just width times height, so the total is easy to add up.
+The trick is the same as for [derivatives](/posts/derivatives/), which is to approximate and then make the approximation better and better. Cut the area into thin vertical strips and treat each strip as a rectangle, as tall as the curve at its left edge. The area of a rectangle is just width times height, so the total is easy to add up.
 
 Take $f(x) = x^2$ from 0 to 1. With 4 strips, each is 0.25 wide, and their heights are $0$, $0.0625$, $0.25$ and $0.5625$, so the total is $0.25 \cdot (0 + 0.0625 + 0.25 + 0.5625) \approx 0.219$. The rectangles leave out the small curved pieces above them, so this is a bit too small. More strips leave out less:
 
@@ -50,13 +50,13 @@ $$
 
 ![The area under a curve from a up to x, shaded and labelled A(x), with a thin extra strip of width h and height f(x) just to the right of x](./figures/area-grows.svg "Moving x a small step h to the right adds a strip of width h and height f(x), so the area grows at the rate f(x).")
 
-Divide both sides by $h$, and the left side is exactly the slope from the [derivatives note](/posts/derivatives/). As $h$ goes to zero, the approximation becomes exact, and the derivative of the area is the height of the curve:
+Divide both sides by $h$, and the left side is exactly the [slope](/posts/derivatives/) that defines the derivative. As $h$ goes to zero, the approximation becomes exact, and the derivative of the area is the height of the curve:
 
 $$
 A'(x) = f(x)
 $$
 
-Simply put, the area grows fastest where the curve is tallest. This result is called the fundamental theorem of calculus, and it means that integrating is the opposite of taking the derivative, in the same way that $\ln x$ undoes $e^x$ in the [functions note](/posts/functions/).
+Simply put, the area grows fastest where the curve is tallest. This result is called the fundamental theorem of calculus, and it means that integrating is the opposite of taking the derivative, in the same way that $\ln x$ [undoes](/posts/functions/) $e^x$.
 
 ## Working it out
 
@@ -88,7 +88,7 @@ Better shapes help. Instead of flat-topped rectangles, the trapezoid rule joins 
 
 ## Volume under a surface
 
-So far the function had one input. A function of two numbers, $f(x, y)$, has a surface as its graph, as in the [functions note](/posts/functions/), and its integral over a region $R$ of the $x$–$y$ plane is the volume between that region and the surface above it. It is written with two integral signs:
+So far the function had one input. A function of two numbers, $f(x, y)$, has a [surface as its graph](/posts/functions/), and its integral over a region $R$ of the $x$–$y$ plane is the volume between that region and the surface above it. It is written with two integral signs:
 
 $$
 \iint_R f(x, y) \, dA

@@ -8,7 +8,7 @@ stage: classical-ml
 draft: false
 ---
 
-Overfitting is when a model fits the training data too closely, so it learns the noise of that particular sample along with the pattern, and does worse on new data. Underfitting is the opposite, a model too simple to follow the pattern at all. The [previous note](/posts/linear-models/) bent a straight line by adding features like $t^2$, and nothing stops you from adding $t^3$, $t^4$ and more. Each one makes the model more flexible, and the degree-7 curve in the [what is machine learning note](/posts/what-is-machine-learning/) showed where that ends, perfect on its 8 training points and more than twice as bad as a line on new ones. This note looks at why that happens and what controls how well a model [generalizes](/posts/what-is-machine-learning/), how well it does on new data.
+Overfitting is when a model fits the training data too closely, so it learns the noise of that particular sample along with the pattern, and does worse on new data. Underfitting is the opposite, a model too simple to follow the pattern at all. The [previous note](/posts/linear-models/) bent a straight line by adding features like $t^2$, and nothing stops you from adding $t^3$, $t^4$ and more. Each one makes the model more flexible, and the [degree-7 curve](/posts/what-is-machine-learning/) from earlier showed where that ends, perfect on its 8 training points and more than twice as bad as a line on new ones. This note looks at why that happens and what controls how well a model [generalizes](/posts/what-is-machine-learning/), how well it does on new data.
 
 ## Too simple and too flexible
 
@@ -59,7 +59,7 @@ The shares vary, and 60, 20 and 20 % is just a common choice. With little data, 
 
 ## Limits
 
-The U-shape is a useful guide, but it is not a law. The number of parameters is a rough measure of complexity, and some models with many parameters behave as if they had far fewer. Very large neural networks can memorise their whole training set and still generalize well, which the [bias-variance note](/posts/the-bias-variance-tradeoff/) comes back to. The basic lesson holds anyway, since the only way to know how a model does on new data is to measure it on data it hasn't seen.
+The U-shape is a useful guide, but it is not a law. The number of parameters is a rough measure of complexity, and some models with many parameters behave as if they had far fewer. Very large neural networks can memorise their whole training set and still generalize well, which the [bias-variance tradeoff](/posts/the-bias-variance-tradeoff/) comes back to. The basic lesson holds anyway, since the only way to know how a model does on new data is to measure it on data it hasn't seen.
 
 ## Summary
 

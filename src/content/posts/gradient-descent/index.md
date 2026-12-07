@@ -8,7 +8,7 @@ stage: optimization
 draft: false
 ---
 
-Gradient descent finds a minimum by walking downhill in small steps. Start from a guess, compute the gradient, take a step against it, and repeat. The [optimization problems note](/posts/optimization-problems/) described this search in words. This note writes it down as a rule, runs it, and looks at the one choice that decides whether it works, the size of the steps.
+Gradient descent finds a minimum by walking downhill in small steps. Start from a guess, compute the gradient, take a step against it, and repeat. This search was [described in words](/posts/optimization-problems/) earlier. This note writes it down as a rule, runs it, and looks at the one choice that decides whether it works, the size of the steps.
 
 ## The rule
 
@@ -22,7 +22,7 @@ Here $\theta_k$ is the guess after $k$ steps, and $\eta$ (eta) is the step size,
 
 ## One dimension first
 
-With one variable, the gradient is just the derivative. Take $f(x) = (x - 2)^2 + 1$ from the [derivatives note](/posts/derivatives/), whose minimum is at $x = 2$. Its derivative is $f'(x) = 2(x - 2)$. Start at $x_0 = 0$ with step size $\eta = 0.25$:
+With one variable, the gradient is just the derivative. Take $f(x) = (x - 2)^2 + 1$ [seen earlier](/posts/derivatives/), whose minimum is at $x = 2$. Its derivative is $f'(x) = 2(x - 2)$. Start at $x_0 = 0$ with step size $\eta = 0.25$:
 
 | step $k$ | $x_k$ | $f(x_k)$ | $f'(x_k)$ |
 | ---: | ---: | ---: | ---: |
@@ -51,7 +51,7 @@ A squared length is never negative, so as long as the gradient isn't zero, the s
 
 Too small a step size and the search crawls. Too large and each step overshoots the minimum, lands on the other side, and may end up higher than it started.
 
-The [convexity note](/posts/convexity/) gives the exact limit. Take a parabola with curvature $a$, so $f''(x) = a$ and the slope at distance $d$ from the minimum is $a d$. One step moves by $\eta a d$, which leaves a distance of
+[Convexity](/posts/convexity/) gives the exact limit. Take a parabola with curvature $a$, so $f''(x) = a$ and the slope at distance $d$ from the minimum is $a d$. One step moves by $\eta a d$, which leaves a distance of
 
 $$
 d - \eta a d = (1 - \eta a)\, d
@@ -82,7 +82,7 @@ The animation shows this on the bowl $f(x, y) = x^2 + 3y^2$ from the gradient no
 
 The line fit through $(0, 1)$, $(1, 2)$, $(2, 2)$ and $(3, 4)$ has the sum of squared misses $f(c, m)$ as its objective. The normal equations solved it with a formula, but gradient descent can solve it without one, which is what it would have to do if there were no formula.
 
-The gradient comes from the partial derivatives of the four squared misses, and it can be written as $2A^T(A\theta - \mathbf{b})$ with the matrix $A$ from the [least squares note](/posts/least-squares/). At the start $\theta_0 = (0, 0)$, it is $(-18, -36)$. The convexity note found the Hessian's eigenvalues to be 33.6 and 2.4, so the limit is $\eta < 2/33.6 \approx 0.06$. With $\eta = 0.05$:
+The gradient comes from the partial derivatives of the four squared misses, and it can be written as $2A^T(A\theta - \mathbf{b})$ with the matrix $A$ of [least squares](/posts/least-squares/). At the start $\theta_0 = (0, 0)$, it is $(-18, -36)$. The convexity note found the Hessian's eigenvalues to be 33.6 and 2.4, so the limit is $\eta < 2/33.6 \approx 0.06$. With $\eta = 0.05$:
 
 | step | $c$ | $m$ | $f(c, m)$ |
 | ---: | ---: | ---: | ---: |

@@ -8,7 +8,7 @@ stage: foundations
 draft: false
 ---
 
-The [derivatives note](/posts/derivatives/) was about functions of one number. But many functions take several numbers in, like the bowl from the [functions note](/posts/functions/),
+[Derivatives](/posts/derivatives/) so far were about functions of one number. But many functions take several numbers in, like the [bowl](/posts/functions/) from earlier,
 
 $$
 f(x, y) = x^2 + 3y^2
@@ -52,7 +52,7 @@ For example, from $(1, 1)$ to $(1.1, 1.05)$ the step is $(0.1, 0.05)$, so the es
 
 ## The steepest way up
 
-The dot product in the formula says how much $f$ changes for a step in any direction. Take a step of length 1 in the direction of a unit vector $\mathbf{u}$. By the [dot product note](/posts/the-dot-product/), the change is
+The dot product in the formula says how much $f$ changes for a step in any direction. Take a step of length 1 in the direction of a unit vector $\mathbf{u}$. As a [dot product](/posts/the-dot-product/), the change is
 
 $$
 \nabla f \cdot \mathbf{u} = \|\nabla f\| \cos \theta

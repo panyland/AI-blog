@@ -8,11 +8,11 @@ stage: statistics
 draft: false
 ---
 
-Bayesian inference treats an unknown parameter as something you can be more or less sure about, and describes that with a probability distribution over its possible values. The data then updates the distribution through Bayes' theorem. This is a different starting point from the last few notes. There, a parameter such as the cat share $p$ was a fixed number, and probabilities only described the data, in the frequency sense: how often a sample would come out a certain way. The [Bayes' theorem note](/posts/bayes-theorem/) introduced the second reading of probability, how sure you are about one particular case. Bayesian inference applies that reading to the parameter itself.
+Bayesian inference treats an unknown parameter as something you can be more or less sure about, and describes that with a probability distribution over its possible values. The data then updates the distribution through Bayes' theorem. This is a different starting point from the last few notes. There, a parameter such as the cat share $p$ was a fixed number, and probabilities only described the data, in the frequency sense: how often a sample would come out a certain way. [Bayes' theorem](/posts/bayes-theorem/) came with a second reading of probability, how sure you are about one particular case. Bayesian inference applies that reading to the parameter itself.
 
 ## Why another approach
 
-Say a new annotator has labelled a large batch of images, and you check 20 of their labels by hand. 3 are wrong. The [maximum likelihood note](/posts/maximum-likelihood-estimation/) gives the error rate estimate $\hat q = 3/20 = 0.15$, and the [hypothesis testing note](/posts/hypothesis-testing-and-confidence-intervals/) gives a 95 % confidence interval of $0.15 \pm 1.96 \sqrt{0.15 \times 0.85 / 20}$, from −0.006 to 0.306.
+Say a new annotator has labelled a large batch of images, and you check 20 of their labels by hand. 3 are wrong. [Maximum likelihood](/posts/maximum-likelihood-estimation/) gives the error rate estimate $\hat q = 3/20 = 0.15$, and the 95 % [confidence interval](/posts/hypothesis-testing-and-confidence-intervals/) is $0.15 \pm 1.96 \sqrt{0.15 \times 0.85 / 20}$, from −0.006 to 0.306.
 
 Two things are unsatisfying about this. First, you probably know more than these 20 labels. If the team has worked with dozens of annotators, their error rates were typically around 5 %, and rarely above 15 %. An estimate of 15 % from 20 labels could be a genuinely bad annotator, or just an unlucky sample, and the earlier methods have no way to use what you already know. With only 20 labels, the interval even reaches below 0, because the normal approximation behind it doesn't hold well for so little data.
 
@@ -32,7 +32,7 @@ A prior of this shape has a simple reading. It carries about as much information
 
 ## From prior to posterior
 
-The [Bayes' theorem note](/posts/bayes-theorem/) turned a prior $P(A)$ and a likelihood $P(B \mid A)$ into a posterior $P(A \mid B)$. Here the unknown is not one event but a whole range of values of $q$, so the probabilities become densities, as in the [random variables note](/posts/random-variables-and-distributions/), and the sum in the denominator becomes an integral, as in the [integrals note](/posts/integrals/):
+[Bayes' theorem](/posts/bayes-theorem/) turned a prior $P(A)$ and a likelihood $P(B \mid A)$ into a posterior $P(A \mid B)$. Here the unknown is not one event but a whole range of values of $q$, so the probabilities become [densities](/posts/random-variables-and-distributions/), and the sum in the denominator becomes an [integral](/posts/integrals/):
 
 $$
 f(q \mid \text{data}) = \frac{L(q) \, f(q)}{\int_0^1 L(q) \, f(q) \, dq}
@@ -102,7 +102,7 @@ Neither approach is wrong. They answer different questions, both rest on the sam
 
 The prior is a choice, and with little data it shapes the answer. Two people with different priors get different posteriors from the same data. That should be stated openly, and it is good practice to check whether a different reasonable prior would change the conclusion. When the conclusion depends heavily on the prior, the honest answer is that the data alone can't settle the question.
 
-The other cost is computation. For the annotator, the multiplication could be done by hand, because the prior and the likelihood had the same form. In general, the posterior needs the integral in the denominator, and with many parameters it becomes an integral in many dimensions. As the [integrals note](/posts/integrals/#any-number-of-variables) showed, a grid can't handle that. In practice, the posterior is explored by drawing random samples from it, and averages over those samples stand in for the integrals. This is Monte Carlo from the [law of large numbers note](/posts/sampling-and-the-law-of-large-numbers/), and it works for the same reason.
+The other cost is computation. For the annotator, the multiplication could be done by hand, because the prior and the likelihood had the same form. In general, the posterior needs the integral in the denominator, and with many parameters it becomes an integral in many dimensions. A grid [can't handle that](/posts/integrals/#any-number-of-variables). In practice, the posterior is explored by drawing random samples from it, and averages over those samples stand in for the integrals. This is [Monte Carlo](/posts/sampling-and-the-law-of-large-numbers/) again, and it works for the same reason.
 
 ## Summary
 

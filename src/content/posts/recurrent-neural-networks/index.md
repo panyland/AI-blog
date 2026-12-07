@@ -126,7 +126,7 @@ The first is speed. Step $t$ needs the hidden state from step $t - 1$, so the st
 
 The second is the memory itself. Everything the network knows about the past has to fit into one fixed-size state, here 16 numbers, however long the sequence. Gates let information last much longer, but very long sequences still push them to the limit, as the LSTM at a delay of 80 shows.
 
-The [attention note](/posts/attention-and-transformers/) removes both.
+[Attention](/posts/attention-and-transformers/) removes both.
 
 ## Summary
 

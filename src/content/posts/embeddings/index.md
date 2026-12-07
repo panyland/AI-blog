@@ -16,7 +16,7 @@ A network works with numbers, so text has to be turned into numbers first. The [
 
 The examples in this note use a small made-up language with 19 tokens. It has five animals (cat, dog, mouse, bird, fish), four foods (meat, cheese, seeds, milk), five verbs (chases, eats, sees, likes, drinks) and five function words (the, a, and, the full stop and `<end>`, which marks the end of a text). Fish is deliberately both an animal and a food. Typical sentences are "the cat chases the mouse" and "the dog eats meat".
 
-The index alone is a bad input. If cat is token 6 and dog is token 7, a network would treat dog as a slightly larger cat, which means nothing. The usual fix, already used in the [RNN note](/posts/recurrent-neural-networks/), is a one-hot vector, with one component per token, all 0 except a single 1 at the token's index. With 19 tokens, cat becomes a vector of 19 numbers with the 1 in position 6.
+The index alone is a bad input. If cat is token 6 and dog is token 7, a network would treat dog as a slightly larger cat, which means nothing. The usual fix, [already used](/posts/recurrent-neural-networks/) for the recurrent network, is a one-hot vector, with one component per token, all 0 except a single 1 at the token's index. With 19 tokens, cat becomes a vector of 19 numbers with the 1 in position 6.
 
 One-hot vectors are fair to every word, but they say nothing about meaning. The [dot product](/posts/the-dot-product/) of two different one-hot vectors is always 0, and the distance between any two of them is always $\sqrt{2}$. Cat is exactly as far from dog as from cheese or from the full stop. Whatever the network learns about cat, it can't pass on to dog, since the two inputs have nothing in common.
 
@@ -26,7 +26,7 @@ They are also big. A real vocabulary has tens of thousands of tokens, so each wo
 
 An embedding gives each token a short, dense vector instead, with $d$ numbers that can all be nonzero. The vectors of all tokens are stored as the rows of one matrix $E$, the embedding matrix, with one row per token and one column per dimension. For a vocabulary of $V$ tokens it is a $V \times d$ matrix. For the toy language with $d = 2$ it is $19 \times 2$. A real model might have 50,000 tokens and 300 dimensions, which makes 15 million numbers.
 
-To get the embedding of a token, simply read its row. This is called a lookup, and $E$ is often called a lookup table. The same thing can be written as a matrix product with the one-hot vector $\mathbf{x}$. The [transpose](/posts/least-squares/) $E^T$ has the rows of $E$ as its columns, so $E^T \mathbf{x}$ takes 1 times the token's column and 0 times all the others, by the column view of the [matrices note](/posts/matrices/). With four tokens, cat, dog, meat and the, and the one-hot vector of dog:
+To get the embedding of a token, simply read its row. This is called a lookup, and $E$ is often called a lookup table. The same thing can be written as a matrix product with the one-hot vector $\mathbf{x}$. The [transpose](/posts/least-squares/) $E^T$ has the rows of $E$ as its columns, so $E^T \mathbf{x}$ takes 1 times the token's column and 0 times all the others, by the [column view](/posts/matrices/) of a matrix. With four tokens, cat, dog, meat and the, and the one-hot vector of dog:
 
 $$
 \begin{aligned}
@@ -35,7 +35,7 @@ E^T \begin{pmatrix} 0 \\ 1 \\ 0 \\ 0 \end{pmatrix} &= 0 \begin{pmatrix} 1.7 \\ 1
 \end{aligned}
 $$
 
-The result is dog's row, $(3.4, 2.2)$. So an embedding layer is an ordinary layer from the [multilayer perceptron note](/posts/multilayer-perceptron/), without bias and activation, whose input happens to be one-hot. In practice, nobody multiplies by thousands of zeros. The row is read out directly, which gives the same result much faster, and every layer after it works with $d$ numbers instead of $V$.
+The result is dog's row, $(3.4, 2.2)$. So an embedding layer is an ordinary [layer of a multilayer perceptron](/posts/multilayer-perceptron/), without bias and activation, whose input happens to be one-hot. In practice, nobody multiplies by thousands of zeros. The row is read out directly, which gives the same result much faster, and every layer after it works with $d$ numbers instead of $V$.
 
 The entries of $E$ are parameters, like any weights. They start as small random numbers and are learned by gradient descent together with the rest of the network. The question is which task makes them meaningful.
 
@@ -86,7 +86,7 @@ Predicting the next word isn't the only task that works. A popular variant predi
 
 ## Cosine similarity
 
-Closeness between embeddings is usually measured by the angle, not by the distance. The measure is the cosine similarity from the [dot product note](/posts/the-dot-product/), the dot product divided by both lengths:
+Closeness between embeddings is usually measured by the angle, not by the distance. The measure is the [cosine similarity](/posts/the-dot-product/), the dot product divided by both lengths:
 
 $$
 \cos \theta = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\| \, \|\mathbf{b}\|}
@@ -114,13 +114,13 @@ Each word's neighbours are the other members of its group, except for fish. Its 
 
 Anything that comes from a fixed set can get an embedding, such as users, products or songs. A recommender gives each user a vector $\mathbf{u}$ and each song a vector $\mathbf{v}$, and predicts how much the user will like the song by their dot product $\mathbf{u} \cdot \mathbf{v}$. Both tables of vectors are learned from known ratings, by gradient descent on the squared error between predicted and real ratings.
 
-This is the listening example from the [dot product note](/posts/the-dot-product/) turned around. There, each user's vector held hours of rock and hours of jazz, chosen by hand. Here, nobody chooses the components. If many users like the same two songs, the two songs end up pointing the same way, and each user is recommended the songs that point the way they do. The directions often turn out to match things like genre, but no one has to name them.
+This is the [listening example](/posts/the-dot-product/) of the dot product turned around. There, each user's vector held hours of rock and hours of jazz, chosen by hand. Here, nobody chooses the components. If many users like the same two songs, the two songs end up pointing the same way, and each user is recommended the songs that point the way they do. The directions often turn out to match things like genre, but no one has to name them.
 
-For images, the embedding comes from a network instead of a table. In the [CNN note](/posts/convolutional-neural-networks/), the shapes went through convolutions and global max pooling into 16 numbers, and only then into the last layer that gave the class. Those 16 numbers are an image embedding, a description of the image that the network learned because it makes the class easy to read off. Images the network finds alike get nearby vectors, so finding similar images is a nearest-neighbour search in that space.
+For images, the embedding comes from a network instead of a table. In the [convolutional network](/posts/convolutional-neural-networks/), the shapes went through convolutions and global max pooling into 16 numbers, and only then into the last layer that gave the class. Those 16 numbers are an image embedding, a description of the image that the network learned because it makes the class easy to read off. Images the network finds alike get nearby vectors, so finding similar images is a nearest-neighbour search in that space.
 
 Such an embedding is useful beyond its own task. A large CNN trained on thousands of kinds of objects describes images well in general, so a new task often needs only a new last layer on top, which is called transfer learning.
 
-The [autoencoder note](/posts/autoencoders/) learned yet another kind, the code in the latent space, from the task of rebuilding the input, without any labels. Whatever the task, the recipe is the same. A network is trained on something that needs a good description of its input, and a vector inside the network ends up as that description.
+The [autoencoder](/posts/autoencoders/) learned yet another kind, the code in the latent space, from the task of rebuilding the input, without any labels. Whatever the task, the recipe is the same. A network is trained on something that needs a good description of its input, and a vector inside the network ends up as that description.
 
 ## One vector per word
 
@@ -128,7 +128,7 @@ An embedding table has one row per token, so each word has exactly one vector, w
 
 Training can only pull that one vector toward both uses at once, so it settles in between, as fish did in the toy example. It is a fair average of its two meanings and a good description of neither.
 
-Real languages are full of such words. Many words have several meanings, and even a word with a single meaning is used a little differently from one sentence to the next. A single vector per word can't show any of this, because the lookup never sees the other words in the sentence. The [attention note](/posts/attention-and-transformers/) shows how a network can mix them in.
+Real languages are full of such words. Many words have several meanings, and even a word with a single meaning is used a little differently from one sentence to the next. A single vector per word can't show any of this, because the lookup never sees the other words in the sentence. [Attention](/posts/attention-and-transformers/) is how a network mixes them in.
 
 ## Summary
 

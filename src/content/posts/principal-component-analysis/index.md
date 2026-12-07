@@ -12,7 +12,7 @@ Principal component analysis (PCA) describes data with fewer features while keep
 
 ## Why fewer dimensions
 
-Real data often has many features, and many of them say almost the same thing. A house's floor area and its number of rooms rise together, and so do the pixels next to each other in an image. As the [covariance note](/posts/covariance-and-correlation/) showed, such features are strongly correlated, so most of the information in them could be carried by fewer numbers.
+Real data often has many features, and many of them say almost the same thing. A house's floor area and its number of rooms rise together, and so do the pixels next to each other in an image. Such features are [strongly correlated](/posts/covariance-and-correlation/), so most of the information in them could be carried by fewer numbers.
 
 Fewer features help in several ways. Distance-based methods like [k-nearest neighbors](/posts/k-nearest-neighbors/) struggle in high dimensions, where every point is far from every other, the curse of dimensionality. Data with 64 features can't be plotted, but data with 2 can. Fewer features also mean faster training and less room to fit noise. PCA finds the few directions that carry most of the variation, and the data is then described by its position along those directions only.
 
@@ -33,7 +33,7 @@ Across the cloud, the line keeps only 9 % of the variance. Along the tilt it kee
 
 ## Finding the directions
 
-The [constrained optimization note](/posts/constrained-optimization/) already solved this problem. The variance along a direction $\mathbf{u}$ of length 1 is $\mathbf{u} \cdot \Sigma \mathbf{u}$, with the covariance matrix $\Sigma$, and maximizing it with a Lagrange multiplier gives $\Sigma \mathbf{u} = \lambda \mathbf{u}$. So the principal components are the [eigenvectors](/posts/eigenvectors-and-eigenvalues/) of the covariance matrix, and each eigenvalue is the variance along its eigenvector. The covariance matrix is symmetric, so the eigenvectors are perpendicular to each other.
+This problem was [already solved](/posts/constrained-optimization/). The variance along a direction $\mathbf{u}$ of length 1 is $\mathbf{u} \cdot \Sigma \mathbf{u}$, with the covariance matrix $\Sigma$, and maximizing it with a Lagrange multiplier gives $\Sigma \mathbf{u} = \lambda \mathbf{u}$. So the principal components are the [eigenvectors](/posts/eigenvectors-and-eigenvalues/) of the covariance matrix, and each eigenvalue is the variance along its eigenvector. The covariance matrix is symmetric, so the eigenvectors are perpendicular to each other.
 
 For the students, the covariance matrix has variances 235.2 for maths and 193.7 for physics, and a covariance of 172.9. Its eigenvalues are 388.6 and 40.2, which add up to the total 428.8, and 388.6 / 428.8 = 91 %. The first eigenvector, $(0.75, 0.66)$, weights both scores about equally, so PC1 is roughly the average score, a measure of overall ability. The second, $(0.66, -0.75)$, is maths minus physics, which says whether a student leans towards one or the other.
 
@@ -51,7 +51,7 @@ The share of the variance kept is the sum of the first $k$ eigenvalues divided b
 
 ## Handwritten digits
 
-The handwritten digits from the [k-nearest neighbors note](/posts/k-nearest-neighbors/) show what PCA does in high dimensions. Each image is 8×8 pixels, so it is a point in 64 dimensions, and the 1,797 images give a 64 × 64 covariance matrix.
+The [handwritten digits](/posts/k-nearest-neighbors/) from earlier show what PCA does in high dimensions. Each image is 8×8 pixels, so it is a point in 64 dimensions, and the 1,797 images give a 64 × 64 covariance matrix.
 
 The first two components keep 29 % of the variance, which is enough for a picture. Projecting every image onto them gives a 2D map:
 
@@ -71,7 +71,7 @@ The usual way to choose $k$ is the share of variance kept, often 90 % or 95 %, h
 
 ## Limits
 
-PCA only finds straight directions. Data that lies along a curve, like the ring in the [support vector machines note](/posts/support-vector-machines/), can't be flattened onto fewer dimensions by a straight projection without folding distant parts of the curve on top of each other.
+PCA only finds straight directions. Data that lies along a curve, like the [ring](/posts/support-vector-machines/) from earlier, can't be flattened onto fewer dimensions by a straight projection without folding distant parts of the curve on top of each other.
 
 Variance isn't the same as usefulness. PCA keeps the directions where the data varies most, but the feature that separates two classes may vary only a little. Dropping low-variance components can throw away exactly what a classifier needed, since PCA never looks at the labels.
 
@@ -79,7 +79,7 @@ The result depends on the units. A feature measured in larger numbers has a larg
 
 ## What the stage leaves open
 
-PCA builds new features from the data, but only straight combinations of the old ones, and without looking at the labels. Non-linear methods like t-SNE and UMAP draw better 2D maps, but only as pictures, not as features for a model. Every other method in this stage worked on features someone chose, the raw pixels, the words of an email, income and debt, and a kernel or a scaling on top of them. The next step is to learn the features themselves, curved and shaped by the task, which is what the [multilayer perceptron](/posts/multilayer-perceptron/) does. The [autoencoder note](/posts/autoencoders/) later returns to PCA and makes it non-linear.
+PCA builds new features from the data, but only straight combinations of the old ones, and without looking at the labels. Non-linear methods like t-SNE and UMAP draw better 2D maps, but only as pictures, not as features for a model. Every other method in this stage worked on features someone chose, the raw pixels, the words of an email, income and debt, and a kernel or a scaling on top of them. The next step is to learn the features themselves, curved and shaped by the task, which is what the [multilayer perceptron](/posts/multilayer-perceptron/) does. The [autoencoder](/posts/autoencoders/) later returns to PCA and makes it non-linear.
 
 ## Summary
 

@@ -51,7 +51,7 @@ With only 2 values per sample, the means still lean to the right, much like the 
 
 ## Using it
 
-Once the mean is normal, every question about it becomes a question about the normal distribution, and those all come down to $Z$. The [expectation and variance note](/posts/expectation-and-variance/) showed that 68 % of a normal distribution lies within one standard deviation of the mean. Two more numbers are worth knowing. Within two standard deviations lies 95 %, and within three lies 99.7 %.
+Once the mean is normal, every question about it becomes a question about the normal distribution, and those all come down to $Z$. As [seen earlier](/posts/expectation-and-variance/), 68 % of a normal distribution lies within one standard deviation of the mean. Two more numbers are worth knowing. Within two standard deviations lies 95 %, and within three lies 99.7 %.
 
 ![A standard normal curve with nested shaded bands from −1 to 1, −2 to 2 and −3 to 3, labelled 68 %, 95 % and 99.7 %](./figures/normal-rule.svg "68 % of a normal distribution lies within 1 standard deviation of its mean, 95 % within 2 and 99.7 % within 3.")
 

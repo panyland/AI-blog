@@ -8,7 +8,7 @@ stage: statistics
 draft: false
 ---
 
-In the [functions note](/posts/functions/), a variable such as $x$ stood for a number, and a function turned it into exactly one output, so the same input always gave the same result. A random variable is also a variable that stands for a number, and it can take a range of values or a set of separate values. The difference is that you don't choose its value. It is decided by chance, and each possible value comes with a probability.
+With [functions](/posts/functions/), a variable such as $x$ stood for a number, and a function turned it into exactly one output, so the same input always gave the same result. A random variable is also a variable that stands for a number, and it can take a range of values or a set of separate values. The difference is that you don't choose its value. It is decided by chance, and each possible value comes with a probability.
 
 Toss a coin three times and count the heads. The count is a random variable. It can be 0, 1, 2 or 3, and you don't know which until the tosses are done, but you can say how likely each value is. Random variables are usually written with capital letters, such as $X$, and the values they take with small letters, such as $x$. The list of possible values together with their probabilities is called the distribution of the random variable.
 
@@ -34,7 +34,7 @@ This changes how probabilities work. With infinitely many possible values, the p
 
 Measure the heights of 1,000 women and draw a histogram, a bar chart where each bar counts the heights that fall into one 2.5 cm wide bin. With more and more people and narrower and narrower bins, the tops of the bars settle into a smooth curve. That curve is the probability density function, usually written $f(x)$.
 
-The density works like the area under a curve in the [integrals note](/posts/integrals/). The probability that the height falls between $a$ and $b$ is the area under the density between those two points:
+The density works like the [area under a curve](/posts/integrals/). The probability that the height falls between $a$ and $b$ is the area under the density between those two points:
 
 $$
 P(a \le X \le b) = \int_a^b f(x) \, dx
@@ -64,7 +64,7 @@ $$
 F(x) = P(X \le x)
 $$
 
-It is a running total. For the three coin tosses, $F(1) = \tfrac{1}{8} + \tfrac{3}{8} = \tfrac{1}{2}$, the probability of at most one head. For a continuous variable, it is the area under the density from the far left up to $x$, and since the curve for height is symmetric around 165 cm, $F(165) = 0.5$. Going the other way, the slope of $F$ is the density, just as the [integrals note](/posts/integrals/) showed that differentiating an area gives back the curve.
+It is a running total. For the three coin tosses, $F(1) = \tfrac{1}{8} + \tfrac{3}{8} = \tfrac{1}{2}$, the probability of at most one head. For a continuous variable, it is the area under the density from the far left up to $x$, and since the curve for height is symmetric around 165 cm, $F(165) = 0.5$. Going the other way, the slope of $F$ is the density, just as differentiating an area [gives back the curve](/posts/integrals/).
 
 ![Two plots of the cumulative distribution function. Left: a staircase for the number of heads in three tosses, jumping to 1/8, 1/2, 7/8 and 1 at 0, 1, 2 and 3 heads. Right: a smooth S-shaped curve for height, passing 0.5 at 165 cm](./figures/cdf.svg "The cumulative distribution function only goes up. For a discrete variable it jumps at each value, by that value's probability, and for a continuous one it rises smoothly, steepest where the density is tallest.")
 

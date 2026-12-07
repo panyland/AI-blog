@@ -32,7 +32,7 @@ $$
 E[X] = 0 \cdot \tfrac{1}{8} + 1 \cdot \tfrac{3}{8} + 2 \cdot \tfrac{3}{8} + 3 \cdot \tfrac{1}{8} = \tfrac{12}{8} = 1.5
 $$
 
-For a continuous random variable, there are no separate values to add up. The sum becomes an integral, and the probability of each value becomes the density, the same switch as in the [integrals note](/posts/integrals/):
+For a continuous random variable, there are no separate values to add up. The sum becomes an integral, and the probability of each value becomes the density, the same switch as with [integrals](/posts/integrals/):
 
 $$
 E[X] = \int x \, f(x) \, dx
@@ -118,7 +118,7 @@ $$
 P(X = k) = \binom{n}{k} \, p^k (1 - p)^{n - k}
 $$
 
-The part $p^k (1 - p)^{n - k}$ is the probability of one particular order of $k$ yes outcomes and $n - k$ no outcomes, by the product rule from the [probability note](/posts/probability/). The binomial coefficient $\binom{n}{k}$, read "n choose k", counts how many such orders there are:
+The part $p^k (1 - p)^{n - k}$ is the probability of one particular order of $k$ yes outcomes and $n - k$ no outcomes, by the [product rule](/posts/probability/). The binomial coefficient $\binom{n}{k}$, read "n choose k", counts how many such orders there are:
 
 $$
 \binom{n}{k} = \frac{n!}{k! \, (n - k)!}

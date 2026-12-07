@@ -10,13 +10,13 @@ draft: false
 
 A residual network is a neural network in which each layer adds its output to its input instead of replacing it. These shortcuts are called skip connections. Together with normalization, which keeps the values inside the network at a steady size, they make it possible to train networks with dozens or even hundreds of layers.
 
-The [RNN note](/posts/recurrent-neural-networks/) fought vanishing gradients across many time steps, and the LSTM's answer was a cell state updated by adding instead of multiplying. Deep networks hit the same problem across many layers, and the fix is the same idea.
+[Recurrent networks](/posts/recurrent-neural-networks/) fought vanishing gradients across many time steps, and the LSTM's answer was a cell state updated by adding instead of multiplying. Deep networks hit the same problem across many layers, and the fix is the same idea.
 
 ## Deeper isn't automatically better
 
-The [CNN note](/posts/convolutional-neural-networks/) stacked layers so that later ones could see more of the image and combine simple features into complex ones. More layers should then mean a more capable network, and at worst one that is just as good, since extra layers could simply learn to pass their input through unchanged.
+[Convolutional networks](/posts/convolutional-neural-networks/) stacked layers so that later ones could see more of the image and combine simple features into complex ones. More layers should then mean a more capable network, and at worst one that is just as good, since extra layers could simply learn to pass their input through unchanged.
 
-In practice, plain networks stop improving after a certain depth and then get worse, which is called the degradation problem. The test is the toy problem from the [training note](/posts/training-neural-networks/), 150 points with two features, split by the wavy curve $x_2 = 0.8 \sin(2x_1)$, with 8 % of the labels flipped. Every network here has hidden layers of 32 ReLU neurons and is trained with the same data and settings as the first run in that note, with Adam, a learning rate of 0.01, mini-batches of 32 and 200 epochs. Every number here is an average over three runs, so it differs slightly from that note's single run (83.5 % of the validation points for 2 hidden layers here, 84.2 % there).
+In practice, plain networks stop improving after a certain depth and then get worse, which is called the degradation problem. The test is the [toy problem](/posts/training-neural-networks/) from earlier, 150 points with two features, split by the wavy curve $x_2 = 0.8 \sin(2x_1)$, with 8 % of the labels flipped. Every network here has hidden layers of 32 ReLU neurons and is trained with the same data and settings as the first run in that note, with Adam, a learning rate of 0.01, mini-batches of 32 and 200 epochs. Every number here is an average over three runs, so it differs slightly from that note's single run (83.5 % of the validation points for 2 hidden layers here, 84.2 % there).
 
 The network with 2 hidden layers classifies 91.8 % of the training points correctly, and the one with 50 layers only 60.7 %. The true curve itself gets 90.7 % of the training points, so the small network already fits a few of the flipped labels. At 50 layers, every run ends up giving every point the larger class.
 
@@ -24,9 +24,9 @@ This isn't [overfitting](/posts/overfitting-and-generalization/). An overfit net
 
 ## Why the deep network fails
 
-The [backpropagation note](/posts/backpropagation/) showed that the gradient travels from the output back through the layers, and at each layer it is multiplied by that layer's weights and the slope of its activation. The [RNN note](/posts/recurrent-neural-networks/) showed what many such factors in a row do: they shrink or grow the gradient exponentially. A network with 50 layers has the same problem in depth instead of in time.
+In [backpropagation](/posts/backpropagation/), the gradient travels from the output back through the layers, and at each layer it is multiplied by that layer's weights and the slope of its activation. Many such factors in a row [shrink or grow](/posts/recurrent-neural-networks/) the gradient exponentially. A network with 50 layers has the same problem in depth instead of in time.
 
-The scaled starting weights from the [training note](/posts/training-neural-networks/) are designed to keep the values and the gradients at about the same size from layer to layer, and at the start they do. At the first step of the 50-layer network, the weight gradient has about the same size in every layer. After 20 epochs, it is about 80,000 times smaller in the first layer than in the last.
+The [scaled starting weights](/posts/training-neural-networks/) are designed to keep the values and the gradients at about the same size from layer to layer, and at the start they do. At the first step of the 50-layer network, the weight gradient has about the same size in every layer. After 20 epochs, it is about 80,000 times smaller in the first layer than in the last.
 
 The chain of events goes like this. Early in training, a few steps push the scores of many ReLU neurons below zero. Such a neuron outputs 0 for every input, its slope is 0, so it is a factor of 0 in the chain and passes no gradient back. At the end of training, two thirds of the hidden neurons in the 50-layer network are dead in this way. Each layer lets less of the gradient through, and after 50 layers almost nothing reaches the early ones, so they stop learning, and the layers above them get no useful features to work with.
 
@@ -44,7 +44,7 @@ Here $F$ is an ordinary layer, $F(\mathbf{h}) = \varphi(W\mathbf{h} + \mathbf{b}
 
 Doing nothing is now easy. If $F$ outputs 0, the block passes its input through unchanged, so an extra block can't make the network much worse. A 50-layer residual network can always fall back to behaving like a shallower one and then use its extra layers where they help.
 
-The gradient gets an easy path too. Going back through a plain layer, the gradient is multiplied by a factor. Going back through a residual block, it is multiplied by 1 plus that factor, because the input reaches the output once directly and once through $F$. Even when the path through $F$ is almost dead, the direct path carries the gradient back unchanged. This is the same trick as the LSTM's cell state in the [RNN note](/posts/recurrent-neural-networks/), whose path has no weight matrix and no tanh, so the gradient can pass through many steps.
+The gradient gets an easy path too. Going back through a plain layer, the gradient is multiplied by a factor. Going back through a residual block, it is multiplied by 1 plus that factor, because the input reaches the output once directly and once through $F$. Even when the path through $F$ is almost dead, the direct path carries the gradient back unchanged. This is the same trick as the LSTM's [cell state](/posts/recurrent-neural-networks/), whose path has no weight matrix and no tanh, so the gradient can pass through many steps.
 
 The addition needs $\mathbf{h}^{(l)}$ and $F(\mathbf{h}^{(l)})$ to have the same size. Where a layer changes the size, for example from 2 inputs to 32 neurons in the first layer here, the skip path either is left out or multiplies $\mathbf{h}^{(l)}$ by a matrix that brings it to the new size.
 
@@ -52,7 +52,7 @@ Skip connections alone don't solve the problem, though. Each block adds an $F(\m
 
 ## Batch normalization
 
-The [training note](/posts/training-neural-networks/) standardized the input features, so that every feature had mean 0 and standard deviation 1. Batch normalization does the same for the scores inside the network, at every layer and every training step.
+The input features were [standardized earlier](/posts/training-neural-networks/), so that every feature had mean 0 and standard deviation 1. Batch normalization does the same for the scores inside the network, at every layer and every training step.
 
 For one neuron, take its scores $z_1, \dots, z_B$ for the $B$ examples in the mini-batch. Batch normalization subtracts their mean, divides by their standard deviation, and then scales and shifts the result:
 

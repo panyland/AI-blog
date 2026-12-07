@@ -12,7 +12,7 @@ A convolutional neural network (CNN) is a neural network built for images and ot
 
 ## Why images need something else
 
-The [multilayer perceptron note](/posts/multilayer-perceptron/) already ran into two problems with images. The first is size. A fully connected layer of 1,000 neurons on a 1000×1000 colour photo, 3 million numbers, needs 3 billion weights, one for every pixel and neuron.
+The [multilayer perceptron](/posts/multilayer-perceptron/) already ran into two problems with images. The first is size. In a layer of an MLP, every neuron has a weight for every input, which is why it is called a fully connected layer. Such a layer with 1,000 neurons on a 1000×1000 colour photo, 3 million numbers, needs 3 billion weights, one for every pixel and neuron.
 
 The second is position. A fully connected layer has a separate weight for every pixel, so a pattern it has learned in the top left corner means nothing to it in the bottom right. The same cat moved ten pixels to the side is, to the network, a different set of numbers, and the network has to learn the cat again at every position.
 
@@ -91,7 +91,7 @@ Stacking layers also lets each neuron see more of the image. A neuron after one 
 
 ## The whole network
 
-A CNN stacks these pieces into blocks of convolution, ReLU and pooling. Each block makes the maps smaller and adds channels, so the network trades position for meaning. Early layers keep a fine grid of simple features, and later layers have a coarse grid of complex ones. At the end, a fully connected layer with a softmax gives the class probabilities, as in the multilayer perceptron note, so the maps first have to become one vector. Flattening lines up all their numbers, which keeps the positions. Global max pooling keeps only the largest value of each map, which says how strongly each pattern appeared anywhere in the image.
+A CNN stacks these pieces into blocks of convolution, ReLU and pooling. Each block makes the maps smaller and adds channels, so the network trades position for meaning. Early layers keep a fine grid of simple features, and later layers have a coarse grid of complex ones. The convolutions only build the features. The decision is made at the end by a fully connected layer with a softmax, the [output layer of an MLP](/posts/multilayer-perceptron/), which turns the features into class probabilities. It takes one vector as its input, so the maps first have to become one vector. Flattening lines up all their numbers, which keeps the positions. Global max pooling keeps only the largest value of each map, which says how strongly each pattern appeared anywhere in the image.
 
 The figure shows the network used in the experiment below, with the shape of the data after every step. The images are 16×16 pixels in grey, so 1 channel, and the network uses global max pooling, for a reason the experiment shows.
 
